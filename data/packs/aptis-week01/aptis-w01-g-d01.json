@@ -1,0 +1,116 @@
+{
+  "id": "aptis-w01-g-d01",
+  "examId": "aptis",
+  "dayNumber": 1,
+  "slot": "morning",
+  "skill": "grammar",
+  "part": "Aptis Core Grammar · 10 câu A/B/C",
+  "level": "B2",
+  "title": "Tuần 1 · Core Grammar Bộ A: Vá lỗi Thừa To-be (G03), Giới từ + V-ing (G05) & Thì Hoàn Thành (G01)",
+  "summaryVi": "10 câu trắc nghiệm 3 phương án A/B/C thiết kế riêng theo các mã lỗi G03, G05, G01, G02 bạn hay gặp.",
+  "estimatedMinutes": 10,
+  "content": {
+    "mcqItems": [
+      {
+        "id": "w01-g01-q1",
+        "code": "G03",
+        "isDialogue": true,
+        "prompt": "A: 'Shall we move the club meeting to Friday evening?'\nB: 'Yes, I completely _______ with your suggestion.'",
+        "options": ["am agree", "agree", "was agreed"],
+        "correctIndex": 1,
+        "explainEn": "'Agree' is an ordinary verb, never preceded by 'am/is/are' ('I agree', NOT 'I am agree').",
+        "explainVi": "Lỗi G03 kinh điển: 'agree' là động từ thường nên đi trực tiếp với chủ ngữ ('I agree'), tuyệt đối KHÔNG thêm 'am' phía trước!"
+      },
+      {
+        "id": "w01-g01-q2",
+        "code": "G05",
+        "isDialogue": false,
+        "prompt": "Thank you for your assistance, and I look forward to _______ from you regarding the refund.",
+        "options": ["hear", "hearing", "heard"],
+        "correctIndex": 1,
+        "explainEn": "In 'look forward to', 'to' is a preposition, so it must be followed by V-ing ('hearing').",
+        "explainVi": "Trong cụm 'look forward to', chữ 'to' là giới từ nên bắt buộc theo sau là V-ing ('hearing') — câu chốt thư Part 4 luôn dùng!"
+      },
+      {
+        "id": "w01-g01-q3",
+        "code": "G01",
+        "isDialogue": true,
+        "prompt": "A: 'How long _______ a member of the City Cycling Club?'\nB: 'Since my cousin introduced me two years ago.'",
+        "options": ["are you", "have you been", "did you be"],
+        "correctIndex": 1,
+        "explainEn": "Use the Present Perfect ('have you been') for a state starting in the past and continuing up to now ('Since...').",
+        "explainVi": "Có mốc 'Since... two years ago' kéo dài tới hiện tại → bắt buộc dùng Hiện tại hoàn thành ('have you been')."
+      },
+      {
+        "id": "w01-g01-q4",
+        "code": "G03",
+        "isDialogue": false,
+        "prompt": "Joining weekend workshops _______ students build confidence in public speaking.",
+        "options": ["is help", "helps", "are helping"],
+        "correctIndex": 1,
+        "explainEn": "Gerund subject 'Joining weekend workshops' is singular and takes the main verb 'helps' without 'is'.",
+        "explainVi": "Chủ ngữ danh động từ 'Joining...' tính là ngôi thứ 3 số ít, đi thẳng với động từ thường chia '-s' ('helps'), không dùng 'is help' (G03)."
+      },
+      {
+        "id": "w01-g01-q5",
+        "code": "G05",
+        "isDialogue": false,
+        "prompt": "Several working members complained about _______ charged extra for online tutorials.",
+        "options": ["being", "be", "to be"],
+        "correctIndex": 0,
+        "explainEn": "After the preposition 'about', use the gerund ('being charged').",
+        "explainVi": "Sau giới từ 'about' bắt buộc dùng danh động từ V-ing (bị động: 'being charged')."
+      },
+      {
+        "id": "w01-g01-q6",
+        "code": "G02",
+        "isDialogue": false,
+        "prompt": "Neither the coordinator nor the trainers _______ aware of the sudden timetable change yesterday.",
+        "options": ["was", "were", "has been"],
+        "correctIndex": 1,
+        "explainEn": "With 'Neither A nor B', the verb agrees with the closer noun ('the trainers' → plural 'were' + 'yesterday').",
+        "explainVi": "Cấu trúc 'Neither A nor B' chia động từ theo chủ ngữ đứng gần hơn ('the trainers' số nhiều + 'yesterday' → 'were')."
+      },
+      {
+        "id": "w01-g01-q7",
+        "code": "G01",
+        "isDialogue": true,
+        "prompt": "A: 'The train left five minutes before we reached the station!'\nB: 'We really _______ an earlier taxi.'",
+        "options": ["should book", "should have booked", "must book"],
+        "correctIndex": 1,
+        "explainEn": "'Should have + past participle' expresses regret/criticism about a past action.",
+        "explainVi": "'Should have + V3/ed' diễn tả sự tiếc nuối lẽ ra đã nên làm gì trong quá khứ (đặt taxi sớm hơn)."
+      },
+      {
+        "id": "w01-g01-q8",
+        "code": "G05",
+        "isDialogue": false,
+        "prompt": "Who is responsible _______ locking the studio equipment cabinet on Sunday evenings?",
+        "options": ["to", "for", "with"],
+        "correctIndex": 1,
+        "explainEn": "Fixed adjective + preposition collocation: 'responsible for + V-ing'.",
+        "explainVi": "Cụm cố định: 'be responsible for + V-ing / Noun' (chịu trách nhiệm về việc gì)."
+      },
+      {
+        "id": "w01-g01-q9",
+        "code": "G01",
+        "isDialogue": true,
+        "prompt": "A: 'You haven't received the new membership card yet, _______?'\nB: 'No, the post seems delayed this week.'",
+        "options": ["have you", "haven't you", "did you"],
+        "correctIndex": 0,
+        "explainEn": "A negative Present Perfect statement ('haven't received') takes a positive question tag ('have you?').",
+        "explainVi": "Câu hỏi đuôi: mệnh đề chính phủ định ('haven't received') → phần đuôi khẳng định cùng trợ động từ ('have you?')."
+      },
+      {
+        "id": "w01-g01-q10",
+        "code": "G02",
+        "isDialogue": false,
+        "prompt": "The number of people working remotely from local cafés _______ risen noticeably since last spring.",
+        "options": ["have", "has", "are"],
+        "correctIndex": 1,
+        "explainEn": "'The number of + plural noun' takes a singular verb ('has risen'), unlike 'A number of'.",
+        "explainVi": "'The number of...' (Con số...) luôn chia động từ SỐ ÍT ('has risen'); phân biệt với 'A number of...' chia số nhiều."
+      }
+    ]
+  }
+}

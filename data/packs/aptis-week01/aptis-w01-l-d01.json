@@ -1,0 +1,136 @@
+{
+  "id": "aptis-w01-l-d01",
+  "examId": "aptis",
+  "dayNumber": 1,
+  "slot": "morning",
+  "skill": "listening",
+  "part": "Aptis Listening Part 1–2",
+  "level": "B1",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 1: CLB Nhiếp ảnh đổi điểm hẹn & Đánh giá Hội chợ Sách (UK / AU)",
+  "summaryVi": "5 câu nghe 2 lượt: Bắt bẫy đổi giờ/địa điểm phút chót trong tin nhắn thoại và khớp nhận xét của khách tham quan hội chợ sách.",
+  "estimatedMinutes": 12,
+  "audioUrl": "/api/tts/exercise/aptis-w01-l-d01",
+  "content": {
+    "maxExamPlays": 2,
+    "accentNoteVi": "Chủ đạo giọng Anh (UK) kết hợp 1 lượt giọng Úc (AU). Chú ý từ chuyển hướng 'instead' và 'actually'.",
+    "dictationIndices": [0, 2],
+    "segments": [
+      {
+        "speaker": "Voicemail (Hannah)",
+        "accent": "UK",
+        "gender": "female",
+        "textEn": "Hi everyone, it's Hannah from the Photography Club. We originally planned to meet outside the central museum at nine thirty this Saturday, but the square is closed for a charity run. Let's gather by the river café at ten fifteen instead, and bring a tripod if you own one.",
+        "textVi": "Chào mọi người, Hannah từ CLB Nhiếp ảnh đây. Ban đầu chúng ta định gặp nhau bên ngoài bảo tàng trung tâm lúc 9:30 sáng Thứ Bảy này, nhưng quảng trường bị đóng cho giải chạy từ thiện. Thay vào đó hãy tập trung cạnh quán cà phê bờ sông lúc 10:15 nhé, và mang theo chân máy nếu bạn có."
+      },
+      {
+        "speaker": "Customer Service (Liam)",
+        "accent": "UK",
+        "gender": "male",
+        "textEn": "Good morning, I'm calling about your optical glasses order. The frames arrived yesterday, though I'm afraid the anti-glare lenses won't be ready until Thursday afternoon. You're welcome to collect them any time after three o'clock.",
+        "textVi": "Chào buổi sáng, tôi gọi về đơn đặt kính mắt của bạn. Gọng kính đã về hôm qua, tuy nhiên tôi e là tròng chống chói phải tới chiều Thứ Năm mới xong. Bạn có thể ghé lấy bất cứ lúc nào sau 3 giờ chiều."
+      },
+      {
+        "speaker": "Visitor A (Chloe)",
+        "accent": "AU",
+        "gender": "female",
+        "textEn": "I went to the annual book fair mainly for the discounted travel guides. Surprisingly, the queues at the entrance moved really fast, although the hall itself felt terribly stuffy by midday because the air conditioning broke down.",
+        "textVi": "Tôi đến hội chợ sách thường niên chủ yếu để mua sách hướng dẫn du lịch giảm giá. Đáng ngạc nhiên là hàng xếp ở cổng di chuyển rất nhanh, mặc dù bên trong hội trường lại cực kỳ ngột ngạt vào buổi trưa vì máy lạnh bị hỏng."
+      },
+      {
+        "speaker": "Visitor B (Oliver)",
+        "accent": "UK",
+        "gender": "male",
+        "textEn": "Most people complained about the parking charges at the book fair, so I took the tram right to the venue. For me, the highlight was the Q and A session with crime novelists—I ended up staying two hours longer than planned.",
+        "textVi": "Hầu hết mọi người phàn nàn về phí gửi xe ở hội chợ sách, nên tôi đi tàu điện thẳng tới địa điểm. Với tôi, điểm nhấn tuyệt nhất là buổi hỏi đáp với các tiểu thuyết gia trinh thám — rốt cuộc tôi đã ở lại lâu hơn dự kiến tới hai tiếng."
+      }
+    ],
+    "questions": [
+      {
+        "id": "w01-l01-q1",
+        "segmentIndex": 0,
+        "prompt": "Where should the Photography Club members meet on Saturday?",
+        "options": [
+          "Outside the central museum",
+          "At the charity run finish line",
+          "By the river café",
+          "Inside the town square"
+        ],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "gather by the river café ... instead",
+          "inAnswer": "By the river café"
+        },
+        "explainEn": "The museum was the original plan, which was cancelled; they will gather by the river café instead.",
+        "explainVi": "Bảo tàng trung tâm là kế hoạch cũ đã hủy do giải chạy; từ khóa 'instead' chốt điểm hẹn mới ở cạnh quán cà phê bờ sông."
+      },
+      {
+        "id": "w01-l01-q2",
+        "segmentIndex": 0,
+        "prompt": "What time is the new meeting scheduled for?",
+        "options": ["9:00 a.m.", "9:30 a.m.", "10:00 a.m.", "10:15 a.m."],
+        "correctIndex": 3,
+        "paraphrase": {
+          "inText": "at ten fifteen instead",
+          "inAnswer": "10:15 a.m."
+        },
+        "explainEn": "9:30 was the original time; the updated meeting time is 10:15.",
+        "explainVi": "9:30 là bẫy giờ cũ; giờ chốt cuối cùng sau chữ 'instead' là 10:15."
+      },
+      {
+        "id": "w01-l01-q3",
+        "segmentIndex": 1,
+        "prompt": "When can the customer pick up the finished glasses?",
+        "options": [
+          "Yesterday evening",
+          "Wednesday morning",
+          "Thursday after 3:00 p.m.",
+          "Friday at midday"
+        ],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "Thursday afternoon ... any time after three o'clock",
+          "inAnswer": "Thursday after 3:00 p.m."
+        },
+        "explainEn": "Only the frames arrived yesterday; the complete glasses with lenses will be ready Thursday after 3 p.m.",
+        "explainVi": "Hôm qua mới chỉ có gọng kính về; tròng chống chói hoàn tất vào chiều Thứ Năm sau 3 giờ."
+      },
+      {
+        "id": "w01-l01-q4",
+        "segmentIndex": 2,
+        "prompt": "What did Chloe dislike about the book fair?",
+        "options": [
+          "The slow queues at the entrance",
+          "The lack of travel guides",
+          "The uncomfortable temperature inside the hall",
+          "The ticket price"
+        ],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "felt terribly stuffy ... air conditioning broke down",
+          "inAnswer": "uncomfortable temperature inside the hall"
+        },
+        "explainEn": "She said the hall felt terribly stuffy because the air conditioning broke down.",
+        "explainVi": "Hàng chờ ở cổng thực ra đi rất nhanh (bẫy); điều Chloe chê là hội trường ngột ngạt vì hỏng điều hòa."
+      },
+      {
+        "id": "w01-l01-q5",
+        "segmentIndex": 3,
+        "prompt": "What did Oliver enjoy most at the event?",
+        "options": [
+          "The cheap car park",
+          "The discussion with crime writers",
+          "The free tram ticket",
+          "The second-hand history stall"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "the highlight was the Q and A session with crime novelists",
+          "inAnswer": "discussion with crime writers"
+        },
+        "explainEn": "'Highlight' matches 'enjoyed most', and 'crime novelists' paraphrases 'crime writers'.",
+        "explainVi": "'The highlight' tương ứng điều thích nhất, và 'crime novelists' được paraphrase thành 'crime writers'."
+      }
+    ]
+  }
+}

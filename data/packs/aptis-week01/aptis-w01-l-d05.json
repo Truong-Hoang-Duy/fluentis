@@ -1,0 +1,137 @@
+{
+  "id": "aptis-w01-l-d05",
+  "examId": "aptis",
+  "dayNumber": 5,
+  "slot": "morning",
+  "skill": "listening",
+  "part": "Aptis Listening Part 1–3",
+  "level": "B2",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 5: Khiếu nại kiện hàng bị trễ & Tổ chức Triển lãm Nghệ thuật (UK / US)",
+  "summaryVi": "5 câu nghe thực chiến chủ đề Dịch vụ khách hàng & Sự kiện cộng đồng — chủ đề cực hay lặp lại ở cả Listening lẫn Writing Aptis.",
+  "estimatedMinutes": 13,
+  "audioUrl": "/api/tts/exercise/aptis-w01-l-d05",
+  "content": {
+    "maxExamPlays": 2,
+    "accentNoteVi": "Trộn giọng Anh (UK) và giọng Mỹ (US). Chú ý phân biệt phương án khách yêu cầu ban đầu với phương án hai bên chốt cuối cùng.",
+    "dictationIndices": [0, 2],
+    "segments": [
+      {
+        "speaker": "Customer (Arthur - UK)",
+        "accent": "UK",
+        "gender": "male",
+        "textEn": "Hello, I paid extra for next-day delivery on a desk lamp, reference number K-four-eight-nine, yet the tracking page says it's still sitting at your Midlands depot. If it doesn't arrive by tomorrow morning, I'd rather get a full refund.",
+        "textVi": "Xin chào, tôi đã trả thêm tiền cho gói giao hàng hỏa tốc ngày hôm sau với chiếc đèn bàn mã K489, vậy mà trang tra cứu báo nó vẫn nằm ở kho Midlands của các bạn. Nếu sáng mai chưa tới, tôi thà nhận hoàn tiền toàn bộ còn hơn."
+      },
+      {
+        "speaker": "Support Agent (Maya - US)",
+        "accent": "US",
+        "gender": "female",
+        "textEn": "I sincerely apologise, sir. A lorry breakdown delayed that batch, so I've upgraded your parcel to a courier bike leaving this afternoon—it'll reach you before seven p.m. today, and I've already refunded your express postage fee.",
+        "textVi": "Tôi thành thật xin lỗi quý khách. Một xe tải gặp sự cố làm trễ lô hàng đó, nên tôi đã nâng cấp kiện hàng của ông sang xe giao nhanh xuất phát chiều nay — hàng sẽ tới trước 7 giờ tối nay và tôi cũng đã hoàn lại phí vận chuyển hỏa tốc cho ông rồi."
+      },
+      {
+        "speaker": "Curator (Fiona - UK)",
+        "accent": "UK",
+        "gender": "female",
+        "textEn": "For Friday's community art exhibition, thirty local painters have submitted canvases. The main gallery wall only holds twenty pieces comfortably, though we could hang the watercolour sketches along the upstairs corridor where the natural skylight is lovely.",
+        "textVi": "Cho buổi triển lãm nghệ thuật cộng đồng Thứ Sáu tới, 30 họa sĩ địa phương đã gửi tranh. Bức tường phòng trưng bày chính chỉ treo vừa đẹp 20 tác phẩm, tuy nhiên mình có thể treo các bức ký họa màu nước dọc hành lang tầng trên nơi có giếng trời tự nhiên rất đẹp."
+      },
+      {
+        "speaker": "Coordinator (Ben - UK)",
+        "accent": "UK",
+        "gender": "male",
+        "textEn": "Clever idea—that way nobody's artwork gets turned away! Just make sure we put clear directional signs at the foot of the stairs, because last year half our visitors didn't even realise the upper floor was open to the public.",
+        "textVi": "Ý tưởng thông minh đấy — làm vậy sẽ không có tác phẩm của ai bị từ chối! Chỉ cần đảm bảo mình đặt biển chỉ dẫn rõ ràng ngay chân cầu thang, vì năm ngoái một nửa khách tham quan thậm chí không biết tầng trên mở cửa đón khách."
+      }
+    ],
+    "questions": [
+      {
+        "id": "w01-l05-q1",
+        "segmentIndex": 0,
+        "prompt": "Why is the customer phoning the company?",
+        "options": [
+          "His desk lamp arrived with a broken bulb",
+          "An express order has not been delivered on time",
+          "He typed the wrong delivery address",
+          "He wants to order a second lamp"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "paid extra for next-day delivery ... still sitting at your Midlands depot",
+          "inAnswer": "express order has not been delivered on time"
+        },
+        "explainEn": "He paid extra for next-day delivery, yet the lamp is still stuck at the depot.",
+        "explainVi": "Ông đã đóng thêm phí giao nhanh ngày hôm sau nhưng kiện hàng vẫn kẹt tại kho."
+      },
+      {
+        "id": "w01-l05-q2",
+        "segmentIndex": 1,
+        "prompt": "How does the support agent resolve the problem?",
+        "options": [
+          "She cancels the entire order immediately",
+          "She arranges same-day evening delivery and refunds the shipping charge",
+          "She asks him to collect it from the Midlands depot",
+          "She sends a voucher for his next purchase only"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "reach you before seven p.m. today, and I've already refunded your express postage fee",
+          "inAnswer": "same-day evening delivery and refunds the shipping charge"
+        },
+        "explainEn": "She sends it by courier before 7 p.m. today and refunds the express postage fee (not the whole lamp).",
+        "explainVi": "Nhân viên cho giao ngay trước 7h tối nay và hoàn lại phí ship hỏa tốc ('express postage fee')."
+      },
+      {
+        "id": "w01-l05-q3",
+        "segmentIndex": 2,
+        "prompt": "What problem does Fiona mention regarding the art exhibition?",
+        "options": [
+          "Too few artists entered paintings",
+          "The upstairs skylight is leaking",
+          "There is insufficient space in the main room for all thirty artworks",
+          "The watercolour frames were damaged"
+        ],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "thirty local painters ... main gallery wall only holds twenty pieces",
+          "inAnswer": "insufficient space in the main room for all thirty artworks"
+        },
+        "explainEn": "Thirty paintings were submitted, whereas the main gallery wall only holds twenty.",
+        "explainVi": "Có 30 tranh gửi về nhưng phòng chính chỉ treo vừa 20 bức."
+      },
+      {
+        "id": "w01-l05-q4",
+        "segmentIndex": 2,
+        "prompt": "Where will the watercolour sketches be displayed?",
+        "options": [
+          "In the entrance lobby",
+          "Along the upstairs corridor",
+          "In the garden marquee",
+          "In the basement café"
+        ],
+        "correctIndex": 1,
+        "explainEn": "Fiona suggests hanging the watercolour sketches along the upstairs corridor, and Ben agrees.",
+        "explainVi": "Fiona đề xuất treo tranh màu nước dọc hành lang tầng trên và Ben đồng tình ngay."
+      },
+      {
+        "id": "w01-l05-q5",
+        "segmentIndex": 3,
+        "prompt": "What happened at last year's exhibition?",
+        "options": [
+          "Tickets sold out within an hour",
+          "Many guests were unaware that the upper level was accessible",
+          "The stairs were closed for painting",
+          "Several artists withdrew their work"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "half our visitors didn't even realise the upper floor was open",
+          "inAnswer": "unaware that the upper level was accessible"
+        },
+        "explainEn": "'Didn't realise... was open' paraphrases 'unaware that the upper level was accessible'.",
+        "explainVi": "'Didn't realise... was open' = 'unaware that the upper level was accessible' (không biết tầng trên được phép lên xem)."
+      }
+    ]
+  }
+}

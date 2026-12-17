@@ -1,0 +1,78 @@
+{
+  "id": "aptis-w01-w-d07",
+  "examId": "aptis",
+  "dayNumber": 7,
+  "slot": "afternoon",
+  "skill": "writing",
+  "part": "Aptis Writing Full 4 Parts",
+  "level": "B2",
+  "title": "Tuần 1 · Ngày 7: CLB Kỹ Năng Số & Công Nghệ (Tech Club — Huỷ phần hỏi đáp trực tiếp với chuyên gia)",
+  "summaryVi": "Đề tổng duyệt cuối Tuần 1: Luyện phản biện sắc bén, dùng liên từ nhượng bộ 'While I appreciate...' & 'Nevertheless'.",
+  "estimatedMinutes": 35,
+  "content": {
+    "templateId": "aptis-part4-dual",
+    "minWords": 210,
+    "safeWords": 255,
+    "suggestedMinutes": 50,
+    "minParagraphs": 4,
+    "promptEn": "You are a member of the Digital Skills & Tech Club. Complete all four parts of the form and email tasks.",
+    "promptVi": "Đề tổng duyệt Chủ Nhật: Hoàn thành 4 phần của CLB Kỹ năng số, phản hồi việc hội thảo thường niên cắt toàn bộ phần thực hành & hỏi đáp trực tiếp mà vẫn giữ nguyên giá vé £40.",
+    "targetVocab": [
+      "interactive Q&A session",
+      "justify the ticket price",
+      "live webinar",
+      "networking opportunity",
+      "partial reimbursement"
+    ],
+    "aptisParts": [
+      {
+        "id": "p1",
+        "label": "Part 1 · Short Answers (1–5 từ/câu)",
+        "hintVi": "1–5 từ mỗi dòng.",
+        "minWords": 8,
+        "maxWords": 30,
+        "questions": [
+          "1. Which electronic device do you use most?",
+          "2. How many hours a day are you online?",
+          "3. What was the first computer game or app you loved?",
+          "4. Who do you message most often?",
+          "5. What skill do you want to learn next?"
+        ]
+      },
+      {
+        "id": "p2",
+        "label": "Part 2 · Form Filling (20–30 từ)",
+        "promptEn": "Explain how technology helps you in your daily study or work, and why you joined the Tech Club.",
+        "hintVi": "20–30 từ; chú ý giới từ đi kèm danh từ/tính từ (G05: 'useful for + V-ing').",
+        "minWords": 20,
+        "maxWords": 35
+      },
+      {
+        "id": "p3",
+        "label": "Part 3 · Club Chat Room (30–40 từ / câu × 3)",
+        "promptEn": "Reply to three members in the Tech Club chat room (30–40 words each):\n1) Liam: Hi there! What useful app or website have you discovered recently?\n2) Zara: My laptop battery dies so fast during lectures! Any tips for staying productive without relying too much on screens?\n3) Owen: We want to start a free weekend coding class for local teenagers. How could club members help?",
+        "hintVi": "3 đoạn 30–40 từ tự nhiên, rõ ý.",
+        "minWords": 90,
+        "maxWords": 130
+      },
+      {
+        "id": "p4_informal",
+        "register": "informal",
+        "label": "Part 4.1 · Email gửi Bạn thân (~50 từ · Thân mật)",
+        "promptEn": "Club Announcement: 'Dear Members, Our guest speaker for Saturday's £40 Annual Tech Workshop can no longer travel to London. Instead, we will screen a pre-recorded talk in the hall, and there will be no live Q&A or networking buffet.'\n\nTask 4.1: Email your friend Dan in the club. Share your disappointment about paying £40 for a video screening and ask what he plans to do. (~50 words)",
+        "hintVi": "Giọng thân mật ~50 từ, có viết tắt và từ cảm thán tự nhiên.",
+        "minWords": 40,
+        "maxWords": 65
+      },
+      {
+        "id": "p4_formal",
+        "register": "formal",
+        "label": "Part 4.2 · Email gửi Giám đốc Sự kiện CLB (120–150 từ · Trang trọng)",
+        "promptEn": "Task 4.2: Write a formal email to the Events Director. Explain why paying £40 merely to watch a pre-recorded video without a buffet or live Q&A is unfair, and suggest either hosting a live video call Q&A with the speaker or refunding half the ticket price. (120–150 words)",
+        "hintVi": "120–150 từ trang trọng, KHÔNG viết tắt, mở đầu 'Dear Sir or Madam,' và kết 'Yours faithfully,'.",
+        "minWords": 115,
+        "maxWords": 165
+      }
+    ]
+  }
+}

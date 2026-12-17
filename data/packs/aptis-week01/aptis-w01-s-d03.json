@@ -1,0 +1,42 @@
+{
+  "id": "aptis-w01-s-d03",
+  "examId": "aptis",
+  "dayNumber": 3,
+  "slot": "evening",
+  "skill": "speaking",
+  "part": "Aptis Speaking Part 3 · So sánh 2 Tranh 45s × 3",
+  "level": "B2",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 3: So sánh 2 Bức tranh — Làm việc nhóm ở Quán Cà phê vs Tập trung một mình Ban đêm",
+  "summaryVi": "Đan chéo 2 bức ảnh bằng 'Both pictures show...', 'Whereas...', 'In contrast...' để ăn điểm phân hóa B2.",
+  "estimatedMinutes": 14,
+  "content": {
+    "partType": "aptis_part3",
+    "prepSeconds": 0,
+    "speakSeconds": 135,
+    "topic": "Comparing Two Photographs — Daytime Café Collaboration vs Night-time Home Focus",
+    "visualScenes": [
+      {
+        "id": "cafe-teamwork",
+        "label": "Picture A · Collaborating in a Busy Café",
+        "captionVi": "Hai đồng nghiệp trẻ cười nói, chỉ vào biểu đồ trên laptop bên bàn gỗ cạnh cửa sổ nắng sáng trong quán cà phê.",
+        "imageUrl": "/images/aptis/cafe-teamwork.jpg"
+      },
+      {
+        "id": "home-online-study",
+        "label": "Picture B · Working Alone at Home at Night",
+        "captionVi": "Một người đeo tai nghe chụp tai ngồi làm việc độc lập dưới ánh đèn bàn ấm áp trong phòng riêng yên tĩnh buổi tối.",
+        "imageUrl": "/images/aptis/home-online-study.svg"
+      }
+    ],
+    "questions": [
+      "1. Tell me what you see in the two pictures. (Compare and contrast — 45 seconds)",
+      "2. Which of these two environments helps you concentrate better when tackling a difficult task? (45 seconds)",
+      "3. How has technology changed where and when people choose to work today? (45 seconds)"
+    ],
+    "ideaHints": [
+      "Câu 1 (So sánh): Điểm chung ('Both pictures depict people using laptops for work or study...') + 2 cặp đối lập: làm nhóm ban ngày ở quán đông vs làm độc lập ban đêm đeo tai nghe tại nhà.",
+      "Câu 2: Có thể dùng thành ngữ mới học ở bài Đọc: 'Personally, I split the difference—brainstorming with colleagues in cafés by day, but retreating to a quiet desk at night for deep focus.'"
+    ]
+  }
+}

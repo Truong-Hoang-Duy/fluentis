@@ -1,0 +1,78 @@
+{
+  "id": "aptis-w01-w-d01",
+  "examId": "aptis",
+  "dayNumber": 1,
+  "slot": "afternoon",
+  "skill": "writing",
+  "part": "Aptis Writing Full 4 Parts",
+  "level": "B2",
+  "title": "Tuần 1 · Ngày 1–2: CLB Ẩm Thực Quốc Tế (Cooking Club — Huỷ lớp bếp trực tiếp & Thu thêm phí nguyên liệu)",
+  "summaryVi": "Đề chuẩn 4 Parts (50p): Ngày 1 luyện nhanh Part 1–3, Ngày 2 dồn lực viết cặp Email Part 4 đối lập giọng văn 180 độ (G11).",
+  "estimatedMinutes": 35,
+  "content": {
+    "templateId": "aptis-part4-dual",
+    "minWords": 210,
+    "safeWords": 255,
+    "suggestedMinutes": 50,
+    "minParagraphs": 4,
+    "promptEn": "You have recently joined the International Cooking Club. Complete Parts 1 to 4 below. In Part 4, respond to the club's email announcement by writing both an informal email to a friend (~50 words) and a formal email to the Club Coordinator (120–150 words).",
+    "promptVi": "Bạn vừa gia nhập CLB Ẩm thực Quốc tế. Hoàn thành đủ 4 phần từ điền đơn, chat nhóm tới viết cặp Email phản hồi thông báo dời lớp thực hành vào bếp sang livestream và thu thêm phí nguyên liệu.",
+    "targetVocab": [
+      "with regard to",
+      "hands-on experience",
+      "I would be grateful if you could",
+      "partial fee reduction",
+      "look forward to hearing from you"
+    ],
+    "aptisParts": [
+      {
+        "id": "p1",
+        "label": "Part 1 · Short Answers (1–5 từ/câu)",
+        "hintVi": "Trả lời ngắn gọn 1–5 từ mỗi dòng, viết hoa đầu câu.",
+        "minWords": 8,
+        "maxWords": 30,
+        "questions": [
+          "1. What is your favourite dish to eat?",
+          "2. How often do you cook at home?",
+          "3. Who taught you how to cook?",
+          "4. What time do you usually have dinner?",
+          "5. Which country's cuisine would you like to try?"
+        ]
+      },
+      {
+        "id": "p2",
+        "label": "Part 2 · Form Filling (20–30 từ)",
+        "promptEn": "Please tell us why you decided to join the International Cooking Club and what dishes you hope to learn.",
+        "hintVi": "Viết 2 câu (20–30 từ). Tránh lỗi thừa to-be (G03: KHÔNG viết 'I am want to learn').",
+        "minWords": 20,
+        "maxWords": 35
+      },
+      {
+        "id": "p3",
+        "label": "Part 3 · Club Chat Room (30–40 từ / câu × 3)",
+        "promptEn": "Reply to three members in the Cooking Club chat room (30–40 words per reply):\n1) Elena: Hi! Welcome aboard! Do you prefer cooking alone or preparing meals with friends?\n2) Marcus: I burnt my first homemade bread yesterday! Tell me about a cooking mistake you once made.\n3) Sonia: We're planning a street-food tasting trip next month. Where do you think we should go and why?",
+        "hintVi": "Viết 3 đoạn trả lời đánh số 1), 2), 3), mỗi đoạn khoảng 32–38 từ, giọng thân thiện lịch sự.",
+        "minWords": 90,
+        "maxWords": 130
+      },
+      {
+        "id": "p4_informal",
+        "register": "informal",
+        "label": "Part 4.1 · Email gửi Bạn thân (~50 từ · Thân mật)",
+        "promptEn": "Club Announcement: 'Dear Members, Due to kitchen ventilation repairs, next month's four hands-on pastry classes will be replaced by pre-recorded video tutorials. In addition, an extra £15 ingredient surcharge will be billed to every member's account.'\n\nTask 4.1: Write an email to your friendJamie (who is also in the club). Express your feelings about the announcement and suggest what you both should do. (About 50 words)",
+        "hintVi": "BẮT BUỘC giọng thân mật: chào 'Hi Jamie,', dùng viết tắt (I'm, doesn't, let's) và hỏi ý bạn ('What do you reckon?').",
+        "minWords": 40,
+        "maxWords": 65
+      },
+      {
+        "id": "p4_formal",
+        "register": "formal",
+        "label": "Part 4.2 · Email gửi Quản lý CLB (120–150 từ · Trang trọng)",
+        "promptEn": "Task 4.2: Write an email to the Club Coordinator. Explain why members are dissatisfied with both changes and propose two constructive alternatives (e.g., waiving the £15 surcharge while classes are online, or hiring a school kitchen). (120–150 words)",
+        "hintVi": "TUYỆT ĐỐI KHÔNG viết tắt (G11)! Mở đầu 'Dear Sir or Madam,', kết thư 'Yours faithfully,'. Cẩn thận cấu trúc 'look forward to hearing' (G05: V-ing sau giới từ 'to').",
+        "minWords": 115,
+        "maxWords": 165
+      }
+    ]
+  }
+}

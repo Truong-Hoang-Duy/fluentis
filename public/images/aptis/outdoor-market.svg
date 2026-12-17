@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="sunnySky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="65%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </linearGradient>
+    <linearGradient id="parkGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d9f99d"/>
+      <stop offset="40%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky & Sun -->
+  <rect width="800" height="270" fill="url(#sunnySky)"/>
+  <circle cx="690" cy="78" r="38" fill="#fde047" opacity="0.85"/>
+  <circle cx="690" cy="78" r="56" fill="#fef08a" opacity="0.35"/>
+
+  <!-- Background Park Trees -->
+  <circle cx="105" cy="188" r="58" fill="#22c55e"/>
+  <circle cx="155" cy="198" r="46" fill="#16a34a"/>
+  <circle cx="645" cy="192" r="54" fill="#22c55e"/>
+  <circle cx="710" cy="182" r="62" fill="#15803d"/>
+
+  <!-- Ground -->
+  <rect y="245" width="800" height="205" fill="url(#parkGround)"/>
+
+  <!-- Background Stall Right -->
+  <rect x="520" y="155" width="180" height="120" fill="#fffbeb" opacity="0.85" rx="6"/>
+  <polygon points="508,155 712,155 692,118 528,118" fill="#0d9488"/>
+  <rect x="520" y="232" width="180" height="45" fill="#b45309" rx="4"/>
+
+  <!-- Main Foreground Farmers Market Canopy -->
+  <rect x="92" y="135" width="10" height="205" fill="#78350f"/>
+  <rect x="458" y="135" width="10" height="205" fill="#78350f"/>
+  <polygon points="68,142 492,142 462,86 98,86" fill="#ea580c"/>
+  <!-- Striped awning -->
+  <polygon points="118,142 165,142 155,86 125,86" fill="#fff7ed"/>
+  <polygon points="212,142 260,142 252,86 220,86" fill="#fff7ed"/>
+  <polygon points="306,142 354,142 346,86 314,86" fill="#fff7ed"/>
+  <polygon points="400,142 444,142 432,86 404,86" fill="#fff7ed"/>
+
+  <!-- Friendly Vendor behind stall -->
+  <circle cx="278" cy="202" r="28" fill="#fed7aa"/>
+  <path d="M250 196 C254 166, 302 166, 306 196 Z" fill="#78350f"/>
+  <path d="M235 288 C242 232, 314 232, 322 288 Z" fill="#166534"/>
+  <!-- Apron -->
+  <rect x="255" y="244" width="46" height="44" rx="4" fill="#fef3c7"/>
+
+  <!-- Shopper on right examining fresh produce -->
+  <circle cx="430" cy="212" r="28" fill="#fdba74"/>
+  <path d="M402 206 C408 175, 452 175, 458 206 Z" fill="#1e293b"/>
+  <path d="M392 340 C398 248, 466 248, 474 340 Z" fill="#2563eb"/>
+  <!-- Canvas tote bag -->
+  <rect x="452" y="295" width="44" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+
+  <!-- Wooden Produce Counter & Colorful Crates -->
+  <rect x="85" y="286" width="390" height="92" rx="8" fill="#92400e"/>
+  <rect x="102" y="256" width="106" height="36" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+  <circle cx="124" cy="262" r="11" fill="#ef4444"/>
+  <circle cx="145" cy="260" r="11" fill="#dc2626"/>
+  <circle cx="166" cy="262" r="11" fill="#ef4444"/>
+  <circle cx="186" cy="264" r="10" fill="#f87171"/>
+
+  <rect x="224" y="256" width="106" height="36" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+  <circle cx="246" cy="262" r="11" fill="#f59e0b"/>
+  <circle cx="268" cy="259" r="12" fill="#fb923c"/>
+  <circle cx="290" cy="262" r="11" fill="#facc15"/>
+  <circle cx="310" cy="264" r="10" fill="#f59e0b"/>
+
+  <rect x="346" y="256" width="106" height="36" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+  <circle cx="368" cy="261" r="12" fill="#22c55e"/>
+  <circle cx="392" cy="259" r="12" fill="#16a34a"/>
+  <circle cx="415" cy="262" r="11" fill="#4ade80"/>
+  <circle cx="434" cy="264" r="10" fill="#15803d"/>
+
+  <!-- Chalkboard price sign -->
+  <rect x="122" y="308" width="94" height="50" rx="5" fill="#1e293b" stroke="#fcd34d" stroke-width="2.5"/>
+  <line x1="136" y1="325" x2="198" y2="325" stroke="#fef08a" stroke-width="3"/>
+  <line x1="136" y1="340" x2="182" y2="340" stroke="#cbd5e1" stroke-width="2.5"/>
+</svg>

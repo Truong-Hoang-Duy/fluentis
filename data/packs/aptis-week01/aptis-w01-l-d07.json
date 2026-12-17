@@ -1,0 +1,150 @@
+{
+  "id": "aptis-w01-l-d07",
+  "examId": "aptis",
+  "dayNumber": 7,
+  "slot": "morning",
+  "skill": "listening",
+  "part": "Aptis Listening Full Mix (Part 1–4)",
+  "level": "B2",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 7: Tổng duyệt 3 giọng (UK / US / AU) — Chuyến bay, Tình nguyện & Tái chế Cà phê",
+  "summaryVi": "6 câu tổng hợp kết thúc Tuần 1: Rèn tai chuyển đổi linh hoạt giữa cả 3 giọng Anh – Mỹ – Úc trong cùng 1 đề.",
+  "estimatedMinutes": 15,
+  "audioUrl": "/api/tts/exercise/aptis-w01-l-d07",
+  "content": {
+    "maxExamPlays": 2,
+    "accentNoteVi": "Đề tổng duyệt Chủ Nhật trộn đủ 3 giọng UK, US và AU giống bài thi thật.",
+    "dictationIndices": [0, 3],
+    "segments": [
+      {
+        "speaker": "Airport Gate Agent (UK)",
+        "accent": "UK",
+        "gender": "female",
+        "textEn": "Passengers booked on flight BA-three-zero-two to Edinburgh, please note that boarding has been moved from Gate Twelve-B to Gate Nineteen-A. Because the overhead lockers are completely full on today's aircraft, cabin bags larger than a backpack will be placed in the hold free of charge.",
+        "textVi": "Hành khách đặt chuyến bay BA302 đi Edinburgh xin lưu ý cửa ra máy bay đã chuyển từ Cửa 12B sang Cửa 19A. Vì ngăn hành lý phía trên ghế đã kín chỗ trên máy bay hôm nay, vali xách tay lớn hơn ba lô sẽ được ký gửi xuống khoang hàng miễn phí."
+      },
+      {
+        "speaker": "Interviewer (US)",
+        "accent": "US",
+        "gender": "male",
+        "textEn": "Megan, you volunteered at the coastal wildlife rescue centre all summer. Was feeding the injured seabirds the toughest part of the job?",
+        "textVi": "Megan này, bạn đã làm tình nguyện tại trung tâm cứu hộ động vật hoang dã ven biển suốt mùa hè. Việc cho những chú chim biển bị thương ăn có phải phần vất vả nhất của công việc không?"
+      },
+      {
+        "speaker": "Megan (AU)",
+        "accent": "AU",
+        "gender": "female",
+        "textEn": "Actually, cleaning the saltwater tanks at six every morning was exhausting, though you soon get used to the physical routine. What genuinely caught me off guard was dealing with well-meaning tourists who tried to pet recovering seals despite warning signs everywhere.",
+        "textVi": "Thực ra cọ rửa bể nước mặn lúc 6 giờ sáng mỗi ngày rất mệt, dù bạn sẽ sớm quen với guồng tay chân đó thôi. Điều thực sự làm tôi bất ngờ nhất lại là xử lý những du khách có ý tốt nhưng cứ cố vuốt ve hải cẩu đang hồi phục bất chấp biển cảnh báo khắp nơi."
+      },
+      {
+        "speaker": "Founder Monologue (UK - Part 4)",
+        "accent": "UK",
+        "gender": "male",
+        "textEn": "Every day, London cafés throw away hundreds of tonnes of wet coffee grounds, which release methane in landfills. When my partner and I launched our bio-fuel startup, collecting waste from independent coffee shops seemed straightforward on paper. In reality, tiny storage rooms meant baristas couldn't keep separate bins for a weekly pickup, forcing us to redesign compact daily collection sacks delivered by electric cargo bikes.",
+        "textVi": "Mỗi ngày, các quán cà phê ở London vứt đi hàng trăm tấn bã cà phê ướt, thứ thải ra khí mê-tan tại bãi chôn lấp. Khi tôi và cộng sự mở công ty khởi nghiệp nhiên liệu sinh học, việc thu gom bã từ các quán cà phê độc lập nghe có vẻ đơn giản trên giấy tờ. Thực tế, kho chứa chật hẹp khiến nhân viên pha chế không thể đặt thùng riêng chờ thu gom theo tuần, buộc chúng tôi phải thiết kế lại túi thu gom nhỏ gọn hằng ngày chở bằng xe đạp điện chở hàng."
+      }
+    ],
+    "questions": [
+      {
+        "id": "w01-l07-q1",
+        "segmentIndex": 0,
+        "prompt": "Which gate should passengers for Edinburgh go to now?",
+        "options": ["Gate 3A", "Gate 12B", "Gate 19A", "Gate 20B"],
+        "correctIndex": 2,
+        "explainEn": "Boarding moved from Gate 12B (old gate) to Gate 19A.",
+        "explainVi": "12B là cửa cũ; cửa mới được chuyển sang là 19A."
+      },
+      {
+        "id": "w01-l07-q2",
+        "segmentIndex": 0,
+        "prompt": "What will happen to large cabin suitcases on this flight?",
+        "options": [
+          "Passengers must pay a £40 penalty",
+          "They will be stored in the aircraft hold at no cost",
+          "They will be sent on tomorrow's flight",
+          "They can fit under the middle seat"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "placed in the hold free of charge",
+          "inAnswer": "stored in the aircraft hold at no cost"
+        },
+        "explainEn": "'Free of charge' means 'at no cost'.",
+        "explainVi": "'Placed in the hold free of charge' = đưa xuống khoang hành lý ký gửi hoàn toàn miễn phí."
+      },
+      {
+        "id": "w01-l07-q3",
+        "segmentIndex": 2,
+        "prompt": "What did Megan find most unexpected during her volunteering?",
+        "options": [
+          "Feeding injured seabirds",
+          "Waking up at 6 a.m. to scrub tanks",
+          "Managing visitors who ignored safety signs around seals",
+          "Swimming in cold ocean water"
+        ],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "caught me off guard was dealing with well-meaning tourists who tried to pet recovering seals",
+          "inAnswer": "Managing visitors who ignored safety signs around seals"
+        },
+        "explainEn": "'Caught me off guard' means surprised/unexpected: handling tourists who ignored warning signs.",
+        "explainVi": "Thành ngữ B2 'caught me off guard' = làm tôi bất ngờ trở tay không kịp: cản du khách cố chạm vào hải cẩu."
+      },
+      {
+        "id": "w01-l07-q4",
+        "segmentIndex": 3,
+        "prompt": "Why are discarded coffee grounds an environmental issue?",
+        "options": [
+          "They block city water pipes",
+          "They produce harmful greenhouse gas in landfills",
+          "They poison urban foxes",
+          "They stain pavement stones"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "release methane in landfills",
+          "inAnswer": "produce harmful greenhouse gas in landfills"
+        },
+        "explainEn": "Wet coffee grounds release methane (a greenhouse gas) when dumped in landfills.",
+        "explainVi": "Bã cà phê ướt thải ra khí mê-tan (khí nhà kính) khi nằm ở bãi rác chôn lấp."
+      },
+      {
+        "id": "w01-l07-q5",
+        "segmentIndex": 3,
+        "prompt": "What unexpected obstacle did the bio-fuel startup encounter?",
+        "options": [
+          "Coffee shops refused to cooperate for free",
+          "Electric cargo bikes were banned in central London",
+          "Small cafés lacked space to store waste bins for a full week",
+          "Coffee grounds were too dry to process"
+        ],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "tiny storage rooms meant baristas couldn't keep separate bins for a weekly pickup",
+          "inAnswer": "Small cafés lacked space to store waste bins for a full week"
+        },
+        "explainEn": "Tiny storage rooms prevented cafés from holding separate waste bins for a weekly pickup.",
+        "explainVi": "Phòng kho của các quán cà phê nhỏ quá chật nên không có chỗ chứa thùng rác riêng suốt cả tuần."
+      },
+      {
+        "id": "w01-l07-q6",
+        "segmentIndex": 3,
+        "prompt": "How did the founders adapt their collection model?",
+        "options": [
+          "They switched to monthly lorry pickups",
+          "They introduced small bags collected daily by electric bikes",
+          "They only partnered with suburban supermarkets",
+          "They paid customers to bring coffee grounds by post"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "compact daily collection sacks delivered by electric cargo bikes",
+          "inAnswer": "small bags collected daily by electric bikes"
+        },
+        "explainEn": "'Compact daily collection sacks' + 'electric cargo bikes' matches option B.",
+        "explainVi": "'Compact sacks' = túi thu gom nhỏ gọn, thu hằng ngày bằng xe đạp điện chở hàng."
+      }
+    ]
+  }
+}

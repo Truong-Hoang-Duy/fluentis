@@ -1,0 +1,146 @@
+{
+  "id": "aptis-w01-r-d05",
+  "examId": "aptis",
+  "dayNumber": 5,
+  "slot": "afternoon",
+  "skill": "reading",
+  "part": "Aptis Reading Part 2 & Part 4 (Headings)",
+  "level": "B2",
+  "title": "Tuần 1 · Ngày 5: Phân loại rác khu dân cư (Part 2) & Matching Headings: Nông trại Sân thượng Đô thị (Part 4)",
+  "summaryVi": "Luyện né bẫy lặp từ đơn lẻ khi chọn Tiêu đề đoạn văn dài Part 4 chuẩn B2/C Hội đồng Anh.",
+  "estimatedMinutes": 22,
+  "content": {
+    "orderingTask": {
+      "title": "New Household Food-Waste Collection Rules",
+      "topicVi": "Quy định mới về thu gom rác hữu cơ hộ gia đình",
+      "firstSentenceFixed": "1. Starting next month, the council will introduce a separate weekly collection for kitchen food waste.",
+      "jumbledSentences": [
+        {
+          "id": "w1r5-s3",
+          "textEn": "Line this small caddy with the compostable starch bags supplied inside the starter pack—never use ordinary plastic.",
+          "textVi": "Hãy lót chiếc thùng nhỏ này bằng túi tinh bột tự hủy đi kèm trong bộ khởi động — tuyệt đối không dùng túi nilon thường."
+        },
+        {
+          "id": "w1r5-s2",
+          "textEn": "Every household will soon receive a silver indoor caddy along with a starter roll of liners.",
+          "textVi": "Mỗi hộ gia đình sẽ sớm nhận được một thùng nhỏ màu bạc đặt trong bếp kèm cuộn túi lót ban đầu."
+        },
+        {
+          "id": "w1r5-s5",
+          "textEn": "Collected organic matter from these roadside bins is then converted into clean biogas and farm compost.",
+          "textVi": "Chất hữu cơ thu gom từ các thùng ven đường này sau đó được chuyển hóa thành khí sinh học sạch và phân ủ nông nghiệp."
+        },
+        {
+          "id": "w1r5-s4",
+          "textEn": "Once full, tie the bag securely and transfer it into your larger lockable brown bin outside by 7 a.m. on Tuesdays.",
+          "textVi": "Khi túi đầy, hãy buộc chặt miệng túi và bỏ sang thùng lớn màu nâu có khóa bên ngoài trước 7 giờ sáng Thứ Ba."
+        }
+      ],
+      "correctOrder": ["w1r5-s2", "w1r5-s3", "w1r5-s4", "w1r5-s5"],
+      "explainEn": "Flow: 'a silver indoor caddy' (s2) → 'Line this small caddy with... bags' (s3) → 'Once full, tie the bag... brown bin outside' (s4) → 'from these roadside bins' (s5).",
+      "explainVi": "Chuỗi logic: nhận 'a silver indoor caddy' (s2) → lót 'this small caddy' bằng túi (s3) → đầy thì buộc 'the bag' bỏ ra thùng ngoài đường (s4) → thu từ 'these roadside bins' làm biogas (s5)."
+    },
+    "paragraphs": [
+      {
+        "id": "p1",
+        "label": "Paragraph 1",
+        "textEn": "Across major cities from Paris to Singapore, flat concrete warehouse roofs that once gathered dust are being transformed into productive vegetable farms. Rising transport fuel costs and growing consumer appetite for pesticide-free salad leaves have turned unused skyline square footage into valuable agricultural real estate.",
+        "textVi": "Khắp các thành phố lớn từ Paris tới Singapore, những mái bê tông phẳng của nhà kho từng phủ bụi nay đang được cải tạo thành trang trại rau năng suất cao. Giá nhiên liệu vận tải tăng cùng nhu cầu rau sạch không thuốc trừ sâu của người tiêu dùng đã biến diện tích mái nhà bỏ trống thành bất động sản nông nghiệp giá trị."
+      },
+      {
+        "id": "p2",
+        "label": "Paragraph 2",
+        "textEn": "Before a single seed can be planted sixty metres above street level, structural engineers must assess how much wet soil a century-old building can safely bear. Because saturated earth is remarkably heavy, rooftop pioneers rely on ultra-lightweight volcanic rock pellets or hydroponic water channels that weigh a fraction of traditional farmland topsoil.",
+        "textVi": "Trước khi gieo bất kỳ hạt giống nào ở độ cao 60 mét so với mặt đường, kỹ sư kết cấu phải đánh giá tải trọng đất ướt mà tòa nhà trăm tuổi chịu được an toàn. Vì đất ngậm nước cực nặng, những người tiên phong làm vườn sân thượng dùng viên đá núi lửa siêu nhẹ hoặc máng thủy canh chỉ nặng bằng một phần nhỏ đất ruộng truyền thống."
+      },
+      {
+        "id": "p3",
+        "label": "Paragraph 3",
+        "textEn": "Beyond supplying neighbourhood restaurants within hours of harvest, elevated gardens act as natural sponges during sudden summer cloudbursts. Conventional asphalt roofs dump rainwater straight into overloaded city drains, whereas planted beds absorb up to seventy percent of rainfall and insulate the offices directly beneath them.",
+        "textVi": "Ngoài việc cung cấp rau tươi cho nhà hàng lân cận chỉ vài giờ sau thu hoạch, khu vườn trên cao còn đóng vai trò như miếng bọt biển tự nhiên trong những trận mưa rào mùa hè. Mái nhựa đường thông thường xả thẳng nước mưa xuống cống đô thị quá tải, trong khi luống cây hấp thụ tới 70% lượng mưa và cách nhiệt cho tầng văn phòng ngay bên dưới."
+      },
+      {
+        "id": "p4",
+        "label": "Paragraph 4",
+        "textEn": "Critics rightly point out that rooftop lettuces and herbs will never replace vast rural wheat fields or feed an entire metropolis. High setup expenses also mean gourmet rooftop greens sometimes carry premium price tags. Even so, urban planners view skyline farms as vital educational hubs that reconnect city schoolchildren with how food is actually grown.",
+        "textVi": "Giới phê bình có lý khi chỉ ra rằng rau xà lách và thảo mộc sân thượng sẽ không bao giờ thay thế được những cánh đồng lúa mì rộng lớn ở nông thôn hay nuôi sống cả đại đô thị. Chi phí lắp đặt cao cũng khiến rau sân thượng đôi khi có giá bán đắt đỏ. Dù vậy, các nhà quy hoạch vẫn coi nông trại trên cao là trung tâm giáo dục thiết yếu kết nối học sinh thành phố với quy trình trồng trọt thực tế."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "phrase": "growing consumer appetite for",
+        "meaningVi": "nhu cầu ngày càng tăng của người tiêu dùng đối với...",
+        "noteEn": "Metaphorical B2/C1 use of 'appetite' (= market demand).",
+        "noteVi": "Cách dùng bóng bẩy bậc B2/C1 của 'appetite' (= sức cầu / sự ưa chuộng của thị trường)."
+      },
+      {
+        "phrase": "a fraction of",
+        "meaningVi": "chỉ bằng một phần rất nhỏ của...",
+        "noteEn": "Great quantifier for formal Writing comparisons.",
+        "noteVi": "Cụm định lượng rất hay để so sánh tiết kiệm chi phí/trọng lượng."
+      }
+    ],
+    "questions": [
+      {
+        "id": "w01-r05-q1",
+        "paragraphId": "p1",
+        "prompt": "Choose the most suitable heading for Paragraph 1:",
+        "options": [
+          "Economic drivers turning empty roofs into crop space",
+          "Why Singapore banned imported vegetables",
+          "How to clean dusty warehouse concrete",
+          "A decline in restaurant salad sales"
+        ],
+        "correctIndex": 0,
+        "evidence": "Rising transport fuel costs and growing consumer appetite for pesticide-free salad leaves have turned unused skyline square footage into valuable agricultural real estate.",
+        "explainEn": "Paragraph 1 explains the economic & consumer forces converting empty city roofs into farms.",
+        "explainVi": "Đoạn 1 giải thích động lực kinh tế (giá xăng vận tải + nhu cầu rau sạch) biến mái nhà trống thành đất trồng."
+      },
+      {
+        "id": "w01-r05-q2",
+        "paragraphId": "p2",
+        "prompt": "Choose the most suitable heading for Paragraph 2:",
+        "options": [
+          "The dangers of volcanic eruptions near cities",
+          "Overcoming weight limits through soil alternatives",
+          "Training century-old farmers in engineering",
+          "Why water channels leak in winter"
+        ],
+        "correctIndex": 1,
+        "evidence": "Because saturated earth is remarkably heavy, rooftop pioneers rely on ultra-lightweight volcanic rock pellets or hydroponic water channels that weigh a fraction of traditional farmland topsoil.",
+        "explainEn": "'Volcanic' is just a material detail—the paragraph's main idea is solving building weight limits with lightweight substitutes.",
+        "explainVi": "Cẩn thận bẫy từ lặp 'volcanic'! Ý bao quát của Đoạn 2 là giải bài toán giới hạn tải trọng mái nhà bằng giá thể siêu nhẹ thay đất."
+      },
+      {
+        "id": "w01-r05-q3",
+        "paragraphId": "p3",
+        "prompt": "Choose the most suitable heading for Paragraph 3:",
+        "options": [
+          "Menu prices at neighbourhood restaurants",
+          "Infrastructure benefits for flood control and building insulation",
+          "Replacing city drains with plastic sponges",
+          "Summer storms destroying rooftop crops"
+        ],
+        "correctIndex": 1,
+        "evidence": "Conventional asphalt roofs dump rainwater straight into overloaded city drains, whereas planted beds absorb up to seventy percent of rainfall and insulate the offices directly beneath them.",
+        "explainEn": "Paragraph 3 highlights two wider building/city benefits: absorbing stormwater and insulating offices below.",
+        "explainVi": "Đoạn 3 nêu lợi ích hạ tầng kép: hút 70% nước mưa chống ngập cống và cách nhiệt cho văn phòng tầng dưới."
+      },
+      {
+        "id": "w01-r05-q4",
+        "paragraphId": "p4",
+        "prompt": "Choose the most suitable heading for Paragraph 4:",
+        "options": [
+          "Plans to replace all rural wheat farms by 2030",
+          "Realistic limitations alongside community learning value",
+          "Free gourmet herbs for every city resident",
+          "Schoolchildren protesting against urban planners"
+        ],
+        "correctIndex": 1,
+        "evidence": "Even so, urban planners view skyline farms as vital educational hubs that reconnect city schoolchildren with how food is actually grown.",
+        "explainEn": "Paragraph 4 balances realistic limits (won't replace rural grain, high cost) with educational value.",
+        "explainVi": "Đoạn 4 nhìn nhận khách quan cả giới hạn thực tế (không thay được đồng lúa lớn, giá cao) lẫn giá trị giáo dục cộng đồng."
+      }
+    ]
+  }
+}

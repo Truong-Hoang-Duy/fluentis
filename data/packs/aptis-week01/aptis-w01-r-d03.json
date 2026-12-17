@@ -1,0 +1,162 @@
+{
+  "id": "aptis-w01-r-d03",
+  "examId": "aptis",
+  "dayNumber": 3,
+  "slot": "afternoon",
+  "skill": "reading",
+  "part": "Aptis Reading Part 2 & Part 3",
+  "level": "B2",
+  "title": "Tuần 1 · Ngày 3: Quy trình hoàn vé tàu trễ (Part 2) & 4 Quan điểm về Du lịch Độc hành (Part 3)",
+  "summaryVi": "Rèn kỹ năng nối đại từ chỉ định (such delays / they) ở Part 2 và phân biệt sắc thái quan điểm B2 ở Part 3.",
+  "estimatedMinutes": 20,
+  "content": {
+    "orderingTask": {
+      "title": "Claiming Compensation for a Delayed Train Journey",
+      "topicVi": "Hướng dẫn yêu cầu bồi thường khi tàu hỏa bị trễ giờ",
+      "firstSentenceFixed": "1. Passengers whose train arrives more than thirty minutes late are eligible for partial ticket compensation.",
+      "jumbledSentences": [
+        {
+          "id": "w1r3-s4",
+          "textEn": "Our customer team will verify those uploaded details against the national railway timetable within five working days.",
+          "textVi": "Đội ngũ chăm sóc khách hàng sẽ đối chiếu các thông tin tải lên đó với lịch chạy tàu quốc gia trong vòng 5 ngày làm việc."
+        },
+        {
+          "id": "w1r3-s2",
+          "textEn": "Before leaving the station after such a delay, make sure you keep your paper ticket or take a screenshot of your digital pass.",
+          "textVi": "Trước khi rời nhà ga sau sự cố trễ giờ như vậy, hãy nhớ giữ lại vé giấy hoặc chụp màn hình vé điện tử."
+        },
+        {
+          "id": "w1r3-s5",
+          "textEn": "Once verified, the refund will be transferred directly back to the bank card used for the original purchase.",
+          "textVi": "Sau khi xác minh xong, tiền hoàn sẽ được chuyển thẳng về thẻ ngân hàng đã dùng khi mua vé ban đầu."
+        },
+        {
+          "id": "w1r3-s3",
+          "textEn": "You will need to upload a clear photograph of this ticket onto our Delay Repay webpage within twenty-eight days.",
+          "textVi": "Bạn sẽ cần tải ảnh chụp rõ nét của tấm vé này lên trang web Bồi thường Trễ chuyến trong vòng 28 ngày."
+        }
+      ],
+      "correctOrder": ["w1r3-s2", "w1r3-s3", "w1r3-s4", "w1r3-s5"],
+      "explainEn": "Cohesion links: 'more than thirty minutes late' → 'such a delay ... keep your paper ticket' (s2) → 'this ticket ... upload' (s3) → 'verify those uploaded details' (s4) → 'Once verified' (s5).",
+      "explainVi": "Móc xích: 'trễ 30 phút' → 'such a delay... giữ vé' (s2) → 'upload... this ticket' (s3) → 'verify those uploaded details' (s4) → 'Once verified' (s5)."
+    },
+    "paragraphs": [
+      {
+        "id": "pA",
+        "label": "Person A — Nadia",
+        "textEn": "Travelling around Portugal on my own last autumn taught me how much time group holidays waste on endless compromises over where to eat. Being able to linger in an art gallery for four hours—or skip a famous monument altogether—felt liberating. Having dinner alone still feels slightly awkward, though bringing an e-reader largely solves that.",
+        "textVi": "Đi du lịch Bồ Đào Nha một mình mùa thu năm ngoái giúp tôi nhận ra các chuyến đi theo nhóm tốn biết bao thời gian chỉ để thỏa hiệp xem ăn ở đâu. Việc có thể nán lại phòng tranh suốt 4 tiếng — hoặc bỏ qua luôn một tượng đài nổi tiếng — mang lại cảm giác tự do tuyệt vời. Ăn tối một mình vẫn hơi ngượng một chút, dù mang theo máy đọc sách giải quyết được phần lớn chuyện đó."
+      },
+      {
+        "id": "pB",
+        "label": "Person B — Callum",
+        "textEn": "People assume solo travellers are anti-social, yet the exact opposite happened on my hiking trip in Scotland. When you travel with close friends, you stay inside your own bubble; when you're alone in a mountain hostel, strangers naturally invite you to join their card games. You do end up paying steep single-room supplements in hotels, however, which eats into your budget.",
+        "textVi": "Người ta hay tưởng dân du lịch bụi một mình là khép kín, nhưng điều ngược lại hoàn toàn đã xảy ra trong chuyến leo núi ở Scotland của tôi. Khi đi cùng bạn thân, bạn chỉ quanh quẩn trong nhóm riêng; còn khi ở một mình tại nhà nghỉ trên núi, người lạ tự nhiên mời bạn nhập hội chơi bài. Tuy nhiên bạn sẽ phải trả phụ phí phòng đơn khá đắt ở khách sạn, làm lẹm vào ngân sách."
+      },
+      {
+        "id": "pC",
+        "label": "Person C — Mei",
+        "textEn": "I tried a solo weekend break in Rome and honestly counted the hours until my flight home. Admiring the Colosseum at sunset lost half its magic when there was nobody beside me to share the moment with. Worse still, when I sprained my ankle on cobblestones, navigating a foreign pharmacy by myself was genuinely frightening.",
+        "textVi": "Tôi đã thử đi nghỉ cuối tuần một mình ở Rome và thật lòng chỉ đếm từng giờ chờ chuyến bay về nhà. Ngắm Đấu trường La Mã lúc hoàng hôn mất đi một nửa sự kỳ diệu khi chẳng có ai bên cạnh để sẻ chia khoảnh khắc ấy. Tệ hơn nữa, khi tôi bị trật cổ chân trên đường lát đá cuội, việc tự xoay xở ở hiệu thuốc nước ngoài thực sự đáng sợ."
+      },
+      {
+        "id": "pD",
+        "label": "Person D — Victor",
+        "textEn": "As a freelance photographer, I split the difference by booking small-group walking tours during the day and keeping my evenings to myself. That way, local guides handle tricky transport logistics and safety, while I still enjoy peace and quiet at night without having to share a twin room with a snoring roommate.",
+        "textVi": "Là một nhiếp ảnh gia tự do, tôi dung hòa cả hai bằng cách đặt các tour đi bộ nhóm nhỏ vào ban ngày và giữ buổi tối cho riêng mình. Bằng cách đó, hướng dẫn viên địa phương lo trọn khâu đi lại phức tạp và an toàn, trong khi tôi vẫn tận hưởng sự yên tĩnh ban đêm mà không phải ghép phòng đôi với một người bạn cùng phòng ngáy to."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "phrase": "endless compromises",
+        "meaningVi": "những cuộc thỏa hiệp không hồi kết",
+        "noteEn": "Compromise (n/v) = reaching middle ground by giving up part of what you want.",
+        "noteVi": "Từ B2 cực hay khi nói về làm việc nhóm hoặc đi du lịch chung."
+      },
+      {
+        "phrase": "eats into your budget",
+        "meaningVi": "ngốn / làm lẹm vào ngân sách của bạn",
+        "noteEn": "Idiomatic B2 phrasal verb: 'eat into' (savings/time/budget).",
+        "noteVi": "Cụm động từ B2 tự nhiên: 'eat into' (ngốn dần tiền tiết kiệm / thời gian)."
+      },
+      {
+        "phrase": "split the difference",
+        "meaningVi": "dung hòa / chọn giải pháp ở giữa hai thái cực",
+        "noteEn": "Useful idiom when combining two options.",
+        "noteVi": "Thành ngữ rất đắt giá cho Speaking Part 3 khi bạn thích kết hợp cả Tranh A và Tranh B!"
+      }
+    ],
+    "questions": [
+      {
+        "id": "w01-r03-q1",
+        "paragraphId": "pB",
+        "prompt": "Who argues that travelling alone actually makes it easier to meet new people?",
+        "options": ["Person A (Nadia)", "Person B (Callum)", "Person C (Mei)", "Person D (Victor)"],
+        "correctIndex": 1,
+        "evidence": "when you're alone in a mountain hostel, strangers naturally invite you to join their card games.",
+        "paraphrase": {
+          "inText": "strangers naturally invite you to join",
+          "inAnswer": "easier to meet new people"
+        },
+        "explainEn": "Callum explains that without a friend bubble, strangers naturally invite solo travellers to join in.",
+        "explainVi": "Callum chỉ ra khi đi một mình không bị khép kín trong nhóm riêng, người lạ dễ bắt chuyện hơn."
+      },
+      {
+        "id": "w01-r03-q2",
+        "paragraphId": "pA",
+        "prompt": "Who appreciates having total freedom over their daily sightseeing schedule?",
+        "options": ["Person A (Nadia)", "Person B (Callum)", "Person C (Mei)", "Person D (Victor)"],
+        "correctIndex": 0,
+        "evidence": "Being able to linger in an art gallery for four hours—or skip a famous monument altogether—felt liberating.",
+        "paraphrase": {
+          "inText": "linger in an art gallery ... or skip a famous monument ... felt liberating",
+          "inAnswer": "total freedom over their daily sightseeing schedule"
+        },
+        "explainEn": "Nadia loved lingering for hours or skipping monuments without group compromises.",
+        "explainVi": "Nadia thích cảm giác tự do quyết định ở lại bảo tàng 4 tiếng hay bỏ qua điểm tham quan tùy ý."
+      },
+      {
+        "id": "w01-r03-q3",
+        "paragraphId": "pC",
+        "prompt": "Who found dealing with a minor injury abroad scary without a companion?",
+        "options": ["Person A (Nadia)", "Person B (Callum)", "Person C (Mei)", "Person D (Victor)"],
+        "correctIndex": 2,
+        "evidence": "when I sprained my ankle on cobblestones, navigating a foreign pharmacy by myself was genuinely frightening.",
+        "paraphrase": {
+          "inText": "sprained my ankle ... genuinely frightening",
+          "inAnswer": "dealing with a minor injury abroad scary"
+        },
+        "explainEn": "Mei sprained her ankle in Rome and found visiting a foreign pharmacy alone frightening.",
+        "explainVi": "Mei bị trật cổ chân ở Rome và thấy rất sợ khi phải tự tìm mua thuốc một mình nơi đất khách."
+      },
+      {
+        "id": "w01-r03-q4",
+        "paragraphId": "pB",
+        "prompt": "Who points out the financial disadvantage of booking hotel rooms for one person?",
+        "options": ["Person A (Nadia)", "Person B (Callum)", "Person C (Mei)", "Person D (Victor)"],
+        "correctIndex": 1,
+        "evidence": "You do end up paying steep single-room supplements in hotels, however, which eats into your budget.",
+        "paraphrase": {
+          "inText": "paying steep single-room supplements ... eats into your budget",
+          "inAnswer": "financial disadvantage of booking hotel rooms for one person"
+        },
+        "explainEn": "'Steep single-room supplements' are extra charges solo guests pay in hotels.",
+        "explainVi": "'Single-room supplements' là khoản phụ thu phòng đơn đắt đỏ ở khách sạn."
+      },
+      {
+        "id": "w01-r03-q5",
+        "paragraphId": "pD",
+        "prompt": "Who combines organised daytime activities with private evenings?",
+        "options": ["Person A (Nadia)", "Person B (Callum)", "Person C (Mei)", "Person D (Victor)"],
+        "correctIndex": 3,
+        "evidence": "I split the difference by booking small-group walking tours during the day and keeping my evenings to myself.",
+        "paraphrase": {
+          "inText": "small-group walking tours during the day and keeping my evenings to myself",
+          "inAnswer": "combines organised daytime activities with private evenings"
+        },
+        "explainEn": "Victor joins guided small-group walks by day and enjoys private evenings alone.",
+        "explainVi": "Victor đặt tour đi bộ nhóm nhỏ ban ngày và giữ buổi tối yên tĩnh cho riêng mình."
+      }
+    ]
+  }
+}

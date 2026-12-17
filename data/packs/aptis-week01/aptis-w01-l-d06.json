@@ -1,0 +1,151 @@
+{
+  "id": "aptis-w01-l-d06",
+  "examId": "aptis",
+  "dayNumber": 6,
+  "slot": "morning",
+  "skill": "listening",
+  "part": "Aptis Listening Part 3–4",
+  "level": "B2",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 6: Học ngoại ngữ qua App & Chuyên gia Tâm lý về Cai nghiện Màn hình (UK / AU)",
+  "summaryVi": "6 câu phân hóa B2+: Luyện nhận diện thái độ hoài nghi / đồng tình tinh tế và bắt hàm ý trong bài nói học thuật Part 4.",
+  "estimatedMinutes": 15,
+  "audioUrl": "/api/tts/exercise/aptis-w01-l-d06",
+  "content": {
+    "maxExamPlays": 2,
+    "accentNoteVi": "Trộn giọng Anh (UK) và giọng Úc (AU). Cẩn thận các cụm nhượng bộ 'To be fair...', 'While apps are handy for...'.",
+    "dictationIndices": [0, 2],
+    "segments": [
+      {
+        "speaker": "Toby (UK)",
+        "accent": "UK",
+        "gender": "male",
+        "textEn": "I've kept a hundred-day streak on my Spanish phone app, Ruby, yet yesterday when a tourist asked me for directions to the cathedral, I completely froze! Tapping colourful word tiles on the bus clearly doesn't build real speaking reflexes.",
+        "textVi": "Mình đã giữ chuỗi 100 ngày trên app học tiếng Tây Ban Nha rồi Ruby ạ, vậy mà hôm qua khi một du khách hỏi đường tới nhà thờ lớn, mình đứng hình hoàn toàn! Việc chạm các ô từ đầy màu sắc trên xe buýt rõ ràng không tạo ra phản xạ nói thực tế."
+      },
+      {
+        "speaker": "Ruby (AU)",
+        "accent": "AU",
+        "gender": "female",
+        "textEn": "To be fair, apps are brilliant for building initial vocabulary without feeling intimidated. What's missing is spontaneous pressure—you should pair the app with a weekly thirty-minute language exchange where you're forced to improvise full sentences aloud.",
+        "textVi": "Công bằng mà nói, ứng dụng rất tuyệt để xây vốn từ ban đầu mà không bị tâm lý sợ sệt. Thứ còn thiếu là áp lực ứng biến tự nhiên — cậu nên kết hợp app với buổi trao đổi ngôn ngữ 30 phút mỗi tuần, nơi cậu buộc phải tự bật ra cả câu hoàn chỉnh."
+      },
+      {
+        "speaker": "Psychologist Lecture (Part 4 - Part A)",
+        "accent": "UK",
+        "gender": "female",
+        "textEn": "Many people attempt a weekend 'digital detox' by locking their smartphone in a drawer for forty-eight hours. Ironically, our clinic's research reveals that extreme abstinence often backfires: by Monday afternoon, participants check notifications even more compulsively than before, much like crash dieters.",
+        "textVi": "Nhiều người thử 'cai nghiện kỹ thuật số' cuối tuần bằng cách khóa điện thoại trong ngăn kéo suốt 48 giờ. Trớ trêu thay, nghiên cứu tại phòng khám của chúng tôi cho thấy việc kiêng khem cực đoan thường phản tác dụng: tới chiều Thứ Hai, người tham gia còn kiểm tra thông báo cuồng nhiệt hơn trước, giống hệt những người ăn kiêng ép cân cấp tốc."
+      },
+      {
+        "speaker": "Psychologist Lecture (Part 4 - Part B)",
+        "accent": "UK",
+        "gender": "female",
+        "textEn": "A far more sustainable habit is redesigning physical friction in your evening routine. Charging your phone in the hallway overnight and buying an inexpensive bedside alarm clock removes the temptation to scroll at midnight without triggering fear of missing out.",
+        "textVi": "Một thói quen bền vững hơn nhiều là thiết kế lại 'độ cản vật lý' trong sinh hoạt buổi tối. Cắm sạc điện thoại ngoài hành lang qua đêm và mua một chiếc đồng hồ báo thức đầu giường rẻ tiền sẽ loại bỏ cám dỗ lướt màn hình lúc nửa đêm mà không gây tâm lý bất an sợ bỏ lỡ thông tin."
+      }
+    ],
+    "questions": [
+      {
+        "id": "w01-l06-q1",
+        "segmentIndex": 0,
+        "prompt": "Why does Toby feel frustrated despite his 100-day app streak?",
+        "options": [
+          "The app deleted his progress",
+          "He was unable to respond naturally in a real-life conversation",
+          "The subscription fee doubled",
+          "He failed a written grammar exam"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "when a tourist asked me for directions ... I completely froze",
+          "inAnswer": "unable to respond naturally in a real-life conversation"
+        },
+        "explainEn": "'Completely froze' when asked for directions shows he could not respond in a real conversation.",
+        "explainVi": "'Completely froze' (đứng hình không nói được câu nào khi khách hỏi đường) = không phản xạ được trong giao tiếp thật."
+      },
+      {
+        "id": "w01-l06-q2",
+        "segmentIndex": 1,
+        "prompt": "What is Ruby's attitude towards language-learning apps?",
+        "options": [
+          "She thinks they are a complete waste of time",
+          "She believes they are useful for early vocabulary if combined with live speaking",
+          "She prefers them over speaking with native speakers",
+          "She only recommends them for children"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "brilliant for building initial vocabulary ... pair the app with a weekly thirty-minute language exchange",
+          "inAnswer": "useful for early vocabulary if combined with live speaking"
+        },
+        "explainEn": "Ruby praises apps for initial vocabulary and advises pairing them with live speaking exchanges.",
+        "explainVi": "Ruby đánh giá công bằng: app rất tốt để nạp từ vựng nền nhưng cần ghép thêm buổi nói chuyện trực tiếp hằng tuần."
+      },
+      {
+        "id": "w01-l06-q3",
+        "segmentIndex": 2,
+        "prompt": "What did the clinic's research discover about 48-hour weekend digital detoxes?",
+        "options": [
+          "They permanently cure phone addiction",
+          "They improve Monday morning productivity by 50%",
+          "They frequently lead to heavier phone use once the detox ends",
+          "They help people lose weight"
+        ],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "extreme abstinence often backfires ... check notifications even more compulsively than before",
+          "inAnswer": "frequently lead to heavier phone use once the detox ends"
+        },
+        "explainEn": "'Backfires' and 'check notifications even more compulsively' mean heavier phone use afterwards. 'Crash dieters' is only a comparison!",
+        "explainVi": "Chú ý bẫy 'crash dieters' chỉ là phép so sánh ví von! Kết quả thật là kiêng 48h gây phản tác dụng khiến Thứ Hai dùng điện thoại nhiều hơn."
+      },
+      {
+        "id": "w01-l06-q4",
+        "segmentIndex": 2,
+        "prompt": "Why does the psychologist mention 'crash dieters'?",
+        "options": [
+          "To warn that phone light causes late-night snacking",
+          "To illustrate how strict short-term bans fail to build lasting habits",
+          "To promote a fitness application",
+          "To explain why people feel hungry on Mondays"
+        ],
+        "correctIndex": 1,
+        "explainEn": "She compares extreme digital abstinence to crash dieting to show how drastic restrictions rebound.",
+        "explainVi": "Bà ví việc khóa máy cực đoan với ăn kiêng cấp tốc để minh họa sự dội ngược khi cấm đoán quá gắt trong ngắn hạn."
+      },
+      {
+        "id": "w01-l06-q5",
+        "segmentIndex": 3,
+        "prompt": "What practical solution does the speaker recommend?",
+        "options": [
+          "Deleting all social media accounts permanently",
+          "Switching to a black-and-white phone screen",
+          "Keeping the phone outside the bedroom at night and using a separate alarm clock",
+          "Leaving the phone at the office overnight"
+        ],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "Charging your phone in the hallway overnight and buying an inexpensive bedside alarm clock",
+          "inAnswer": "Keeping the phone outside the bedroom at night and using a separate alarm clock"
+        },
+        "explainEn": "Charging the phone in the hallway + using a bedside alarm clock keeps it out of the bedroom.",
+        "explainVi": "Sạc máy ngoài hành lang + dùng đồng hồ báo thức rời chính là để điện thoại bên ngoài phòng ngủ ban đêm."
+      },
+      {
+        "id": "w01-l06-q6",
+        "segmentIndex": 3,
+        "prompt": "What does the phrase 'physical friction' refer to in the talk?",
+        "options": [
+          "Screen scratches caused by keys",
+          "Small environmental barriers that make mindless scrolling less convenient",
+          "Eye strain from reading small text",
+          "Arguments between family members at dinner"
+        ],
+        "correctIndex": 1,
+        "explainEn": "Putting the charger in the hallway adds a small physical barrier ('friction') against midnight scrolling.",
+        "explainVi": "'Physical friction' ở đây là rào cản khoảng cách vật lý nhỏ khiến việc tiện tay lướt máy lúc nửa đêm không còn dễ dàng."
+      }
+    ]
+  }
+}

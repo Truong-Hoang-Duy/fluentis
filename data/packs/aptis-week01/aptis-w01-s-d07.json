@@ -1,0 +1,42 @@
+{
+  "id": "aptis-w01-s-d07",
+  "examId": "aptis",
+  "dayNumber": 7,
+  "slot": "evening",
+  "skill": "speaking",
+  "part": "Aptis Speaking Part 3 · So sánh 2 Tranh 45s × 3",
+  "level": "B2",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 7: So sánh 2 Bức tranh — Giao tiếp ngoài trời ở Chợ vs Thảo luận công việc trong Quán Cà phê",
+  "summaryVi": "Bài tổng duyệt phản xạ so sánh không gian mở ngoài trời và không gian làm việc hiện đại trong nhà.",
+  "estimatedMinutes": 14,
+  "content": {
+    "partType": "aptis_part3",
+    "prepSeconds": 0,
+    "speakSeconds": 135,
+    "topic": "Comparing Two Photographs — Socialising at an Outdoor Market vs Working in a Café",
+    "visualScenes": [
+      {
+        "id": "outdoor-market",
+        "label": "Picture A · Open-Air Weekend Market",
+        "captionVi": "Người mua và người bán trò chuyện bên quầy trái cây rau củ tươi ngoài trời dưới nắng ấm.",
+        "imageUrl": "/images/aptis/outdoor-market.svg"
+      },
+      {
+        "id": "cafe-teamwork",
+        "label": "Picture B · Business Meeting in a Café",
+        "captionVi": "Hai đồng nghiệp trẻ thảo luận biểu đồ công việc trên laptop bên bàn gỗ trong quán cà phê.",
+        "imageUrl": "/images/aptis/cafe-teamwork.jpg"
+      }
+    ],
+    "questions": [
+      "1. Compare what the people are doing in these two pictures. (45 seconds)",
+      "2. How would you prefer to spend a sunny Saturday morning—browsing a local market or catching up in a café? (45 seconds)",
+      "3. Why are public third places like cafés and markets vital for community spirit in big cities? (45 seconds)"
+    ],
+    "ideaHints": [
+      "Câu 1: Điểm chung ('Both photographs show friendly face-to-face human interaction...') + Đối lập ('In Picture A, people are outdoors buying fresh produce, whereas in Picture B, two professionals are indoors collaborating on digital work.').",
+      "Câu 3: Cụm ăn điểm B2+: 'prevent urban isolation', 'foster a sense of belonging', 'support small local businesses'."
+    ]
+  }
+}

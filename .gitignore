@@ -1,0 +1,11 @@
+node_modules
+dist
+.vercel
+.env
+.env.local
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/audio-cache/
+data/speaking-recordings/
+.DS_Store

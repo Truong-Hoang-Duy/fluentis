@@ -1,0 +1,162 @@
+{
+  "id": "aptis-w01-r-d01",
+  "examId": "aptis",
+  "dayNumber": 1,
+  "slot": "afternoon",
+  "skill": "reading",
+  "part": "Aptis Reading Part 2 & Part 3",
+  "level": "B1",
+  "title": "Tuần 1 · Ngày 1: Quy trình mượn máy ảnh CLB (Part 2) & 4 Quan điểm về Lớp học Cuối tuần (Part 3)",
+  "summaryVi": "Luyện săn móc xích mạo từ a/this trong xếp câu và kỹ thuật quét từng người A–D không lẫn ý.",
+  "estimatedMinutes": 18,
+  "content": {
+    "orderingTask": {
+      "title": "Borrowing Camera Equipment from the Club Studio",
+      "topicVi": "Quy trình mượn thiết bị máy ảnh tại phòng Studio của CLB",
+      "firstSentenceFixed": "1. All full members of the Photography Club are entitled to borrow studio cameras free of charge.",
+      "jumbledSentences": [
+        {
+          "id": "w1r1-s3",
+          "textEn": "In this booking form, you must specify the exact lens model and the date you intend to return it.",
+          "textVi": "Trong biểu mẫu đặt mượn này, bạn phải ghi rõ mẫu ống kính cụ thể và ngày dự định trả."
+        },
+        {
+          "id": "w1r1-s2",
+          "textEn": "To reserve an item, first log into the member portal and complete an equipment booking form.",
+          "textVi": "Để đặt giữ thiết bị, trước tiên hãy đăng nhập cổng hội viên và điền một biểu mẫu đặt mượn thiết bị."
+        },
+        {
+          "id": "w1r1-s5",
+          "textEn": "Finally, bring that confirmation code along with your photo ID to the technician's desk on Saturday morning.",
+          "textVi": "Cuối cùng, hãy mang mã xác nhận đó kèm giấy tờ tùy thân có ảnh tới bàn kỹ thuật viên vào sáng Thứ Bảy."
+        },
+        {
+          "id": "w1r1-s4",
+          "textEn": "Once your request is approved, the system will email you a six-digit confirmation code.",
+          "textVi": "Ngay khi yêu cầu được duyệt, hệ thống sẽ gửi email cho bạn một mã xác nhận gồm 6 chữ số."
+        }
+      ],
+      "correctOrder": ["w1r1-s2", "w1r1-s3", "w1r1-s4", "w1r1-s5"],
+      "explainEn": "Chain: 'an equipment booking form' (s2) → 'In this booking form' (s3) → 'a six-digit confirmation code' (s4) → 'Finally, bring that confirmation code' (s5).",
+      "explainVi": "Chuỗi móc xích kinh điển: 'an equipment booking form' (s2) → 'In this booking form' (s3) → 'a six-digit confirmation code' (s4) → 'Finally, bring that confirmation code' (s5)."
+    },
+    "paragraphs": [
+      {
+        "id": "pA",
+        "label": "Person A — Gemma (Pottery Class)",
+        "textEn": "I signed up for Saturday morning pottery because staring at spreadsheets all week left me mentally drained. Working with wet clay forces me to put my phone away for three solid hours. My early bowls looked lopsided, yet our tutor encouraged us to laugh at mistakes rather than aiming for perfection. My only gripe is that kiln firing costs extra on top of the tuition fee.",
+        "textVi": "Tôi đăng ký lớp gốm sáng Thứ Bảy vì nhìn bảng tính cả tuần khiến đầu óc tôi kiệt sức. Nhào nặn đất sét ướt buộc tôi cất điện thoại suốt 3 tiếng liền. Mấy chiếc bát đầu tay méo mó, nhưng giáo viên khuyến khích cả lớp cười xòa trước lỗi sai thay vì cầu toàn. Điều duy nhất tôi phàn nàn là phí nung lò lại tính riêng ngoài học phí."
+      },
+      {
+        "id": "pB",
+        "label": "Person B — Tariq (First-Aid Course)",
+        "textEn": "My employer actually paid for my weekend first-aid certificate because our warehouse needed a trained safety officer. I expected dry textbook lectures, so I was pleasantly surprised when we spent eighty percent of the weekend practising resuscitation on lifelike mannequins. Passing the practical assessment gave me genuine confidence to handle workplace emergencies.",
+        "textVi": "Thực ra công ty đã đài thọ chứng chỉ sơ cứu cuối tuần này vì kho hàng của chúng tôi cần một nhân viên an toàn qua đào tạo. Tôi từng nghĩ sẽ phải nghe giảng sách vở khô khan, nên rất bất ngờ thích thú khi 80% thời gian cuối tuần được thực hành hồi sức trên mô hình như thật. Vượt qua bài thi thực hành giúp tôi thực sự tự tin xử lý sự cố tại chỗ làm."
+      },
+      {
+        "id": "pC",
+        "label": "Person C — Harriet (Choir Workshop)",
+        "textEn": "Joining the Sunday community choir was my sister's idea—she practically dragged me along after I moved to Manchester and knew nobody. Half the singers can't even read musical notation, myself included, as the conductor teaches harmonies purely by ear. Within a month, a group of us started going for soup together after rehearsals, which cured my homesickness.",
+        "textVi": "Tham gia dàn hợp xướng cộng đồng Chủ Nhật là ý của chị gái tôi — chị ấy gần như kéo tôi đi sau khi tôi mới chuyển tới Manchester và chẳng quen ai. Một nửa thành viên thậm chí không biết đọc nốt nhạc, kể cả tôi, vì nhạc trưởng dạy bè hoàn toàn bằng tai nghe. Chỉ sau một tháng, nhóm chúng tôi đã rủ nhau đi ăn súp sau buổi tập, giúp tôi hết hẳn nỗi nhớ nhà."
+      },
+      {
+        "id": "pD",
+        "label": "Person D — Lewis ( Bicycle Mechanics)",
+        "textEn": "After paying a local repair shop fifty pounds just to adjust my brakes and gears, I enrolled in a two-day bike maintenance workshop. The instructor moved far too quickly through wheel alignment, leaving beginners struggling to keep up. Nevertheless, the printed manual we took home is crystal clear, and I've already recouped the course fee by servicing my own commuter bike.",
+        "textVi": "Sau khi tốn 50 bảng cho tiệm sửa xe chỉ để chỉnh phanh và líp, tôi đăng ký lớp bảo dưỡng xe đạp 2 ngày. Giảng viên dạy phần cân vành quá nhanh khiến người mới chật vật theo kịp. Dù vậy, cuốn cẩm nang in phát mang về lại cực kỳ rõ ràng, và tôi đã thu hồi đủ tiền học phí nhờ tự bảo dưỡng chiếc xe đi làm của mình."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "phrase": "left me mentally drained",
+        "meaningVi": "khiến đầu óc tôi kiệt sức",
+        "noteEn": "Great B2 expression for work fatigue.",
+        "noteVi": "Cụm B2 rất tự nhiên để tả sự mệt mỏi trí óc do công việc."
+      },
+      {
+        "phrase": "recouped the course fee",
+        "meaningVi": "thu hồi lại được tiền học phí (nhờ tiết kiệm chi phí)",
+        "noteEn": "To recoup money = to get back an amount you spent.",
+        "noteVi": "Động từ B2/C1 'recoup' = lấy lại/bù lại được khoản tiền đã bỏ ra."
+      },
+      {
+        "phrase": "pleasantly surprised",
+        "meaningVi": "bất ngờ một cách thích thú",
+        "noteEn": "Strong positive collocation for Writing & Speaking.",
+        "noteVi": "Collocation ăn điểm khi kể trải nghiệm vượt mong đợi."
+      }
+    ],
+    "questions": [
+      {
+        "id": "w01-r01-q1",
+        "paragraphId": "pA",
+        "prompt": "Who mentions an unexpected additional cost on top of the course price?",
+        "options": ["Person A (Gemma)", "Person B (Tariq)", "Person C (Harriet)", "Person D (Lewis)"],
+        "correctIndex": 0,
+        "evidence": "My only gripe is that kiln firing costs extra on top of the tuition fee.",
+        "paraphrase": {
+          "inText": "costs extra on top of the tuition fee",
+          "inAnswer": "additional cost on top of the course price"
+        },
+        "explainEn": "Gemma complains ('gripe') that kiln firing costs extra beyond the tuition fee.",
+        "explainVi": "'Gripe' = lời phàn nàn; Gemma nêu phí nung gốm tính thêm ngoài học phí."
+      },
+      {
+        "id": "w01-r01-q2",
+        "paragraphId": "pB",
+        "prompt": "Who attended the course for professional reasons funded by their company?",
+        "options": ["Person A (Gemma)", "Person B (Tariq)", "Person C (Harriet)", "Person D (Lewis)"],
+        "correctIndex": 1,
+        "evidence": "My employer actually paid for my weekend first-aid certificate because our warehouse needed a trained safety officer.",
+        "paraphrase": {
+          "inText": "My employer actually paid for my weekend first-aid certificate",
+          "inAnswer": "funded by their company"
+        },
+        "explainEn": "Tariq's employer paid for his certificate to fulfil a warehouse safety role.",
+        "explainVi": "'My employer paid for...' khớp hoàn toàn với 'funded by their company'."
+      },
+      {
+        "id": "w01-r01-q3",
+        "paragraphId": "pC",
+        "prompt": "Who overcame loneliness in a new city thanks to friendships made in the class?",
+        "options": ["Person A (Gemma)", "Person B (Tariq)", "Person C (Harriet)", "Person D (Lewis)"],
+        "correctIndex": 2,
+        "evidence": "Within a month, a group of us started going for soup together after rehearsals, which cured my homesickness.",
+        "paraphrase": {
+          "inText": "cured my homesickness",
+          "inAnswer": "overcame loneliness in a new city"
+        },
+        "explainEn": "Harriet moved to Manchester knowing nobody, and post-rehearsal outings cured her homesickness.",
+        "explainVi": "Harriet mới chuyển tới Manchester chưa quen ai; việc đi ăn súp cùng nhóm bạn tập hát đã chữa khỏi nỗi nhớ nhà."
+      },
+      {
+        "id": "w01-r01-q4",
+        "paragraphId": "pD",
+        "prompt": "Who felt the tutor taught one topic too fast for newcomers?",
+        "options": ["Person A (Gemma)", "Person B (Tariq)", "Person C (Harriet)", "Person D (Lewis)"],
+        "correctIndex": 3,
+        "evidence": "The instructor moved far too quickly through wheel alignment, leaving beginners struggling to keep up.",
+        "paraphrase": {
+          "inText": "moved far too quickly ... beginners struggling to keep up",
+          "inAnswer": "taught one topic too fast for newcomers"
+        },
+        "explainEn": "Lewis says the instructor rushed through wheel alignment, leaving beginners struggling.",
+        "explainVi": "Lewis nhận xét giảng viên đi qua phần cân bánh xe quá nhanh khiến người mới không theo kịp."
+      },
+      {
+        "id": "w01-r01-q5",
+        "paragraphId": "pD",
+        "prompt": "Who has already saved enough money to cover what they spent on the workshop?",
+        "options": ["Person A (Gemma)", "Person B (Tariq)", "Person C (Harriet)", "Person D (Lewis)"],
+        "correctIndex": 3,
+        "evidence": "I've already recouped the course fee by servicing my own commuter bike.",
+        "paraphrase": {
+          "inText": "recouped the course fee",
+          "inAnswer": "saved enough money to cover what they spent"
+        },
+        "explainEn": "'Recouped the course fee' means recovered the money spent on the workshop.",
+        "explainVi": "'Recouped the course fee' = gỡ lại đủ tiền học phí nhờ tự sửa xe đi làm."
+      }
+    ]
+  }
+}

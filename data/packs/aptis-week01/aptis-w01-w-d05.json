@@ -1,0 +1,78 @@
+{
+  "id": "aptis-w01-w-d05",
+  "examId": "aptis",
+  "dayNumber": 5,
+  "slot": "afternoon",
+  "skill": "writing",
+  "part": "Aptis Writing Full 4 Parts",
+  "level": "B2",
+  "title": "Tuần 1 · Ngày 5–6: CLB Làm Vườn & Sống Xanh (Gardening Club — Đóng cửa nhà kính & Hủy hội chợ đổi cây)",
+  "summaryVi": "Chủ đề Môi trường & Cộng đồng: Rèn dùng câu bị động & câu điều kiện loại 2 lịch sự (G09) trong Email kiến nghị.",
+  "estimatedMinutes": 35,
+  "content": {
+    "templateId": "aptis-part4-dual",
+    "minWords": 210,
+    "safeWords": 255,
+    "suggestedMinutes": 50,
+    "minParagraphs": 4,
+    "promptEn": "You have joined the Green Thumbs Community Gardening Club. Complete Parts 1 to 4 below.",
+    "promptVi": "Bạn tham gia CLB Làm vườn Cộng đồng. Hoàn thành 4 phần, trong đó Part 4 phản hồi thông báo đóng cửa nhà kính suốt mùa xuân và hủy ngày hội trao đổi hạt giống hằng năm.",
+    "targetVocab": [
+      "express my concern regarding",
+      "annual seed swap",
+      "temporary marquee",
+      "community spirit",
+      "be granted access to"
+    ],
+    "aptisParts": [
+      {
+        "id": "p1",
+        "label": "Part 1 · Short Answers (1–5 từ/câu)",
+        "hintVi": "Trả lời ngắn 1–5 từ/dòng.",
+        "minWords": 8,
+        "maxWords": 30,
+        "questions": [
+          "1. What is your favourite flower or plant?",
+          "2. Do you live in a house or a flat?",
+          "3. What is the weather like today?",
+          "4. Which park do you visit most often?",
+          "5. What outdoor activity do you enjoy?"
+        ]
+      },
+      {
+        "id": "p2",
+        "label": "Part 2 · Form Filling (20–30 từ)",
+        "promptEn": "Tell us why you are interested in gardening and what you would like to grow.",
+        "hintVi": "Viết 20–30 từ, chú ý dùng 'would like to grow' thay vì 'want grow'.",
+        "minWords": 20,
+        "maxWords": 35
+      },
+      {
+        "id": "p3",
+        "label": "Part 3 · Club Chat Room (30–40 từ / câu × 3)",
+        "promptEn": "Reply to three members in the Gardening Club chat room (30–40 words each):\n1) Arthur: Welcome! Have you ever tried growing herbs or vegetables at home before?\n2) Nina: Many young people in cities spend too little time outdoors. How can we attract more students to our garden?\n3) Paul: It rained heavily all weekend! What do you usually do when bad weather ruins your outdoor plans?",
+        "hintVi": "3 đoạn 30–40 từ, chú ý chia quá khứ đơn chuẩn ở câu kể chuyện (G01).",
+        "minWords": 90,
+        "maxWords": 130
+      },
+      {
+        "id": "p4_informal",
+        "register": "informal",
+        "label": "Part 4.1 · Email gửi Bạn thân (~50 từ · Thân mật)",
+        "promptEn": "Club Announcement: 'Dear Members, Due to roof maintenance, the main greenhouse will remain locked for three months, and this spring's Annual Seed & Plant Swap Day has been cancelled completely.'\n\nTask 4.1: Write an email to your friend Lucy in the club, who has been growing seedlings for the swap day. Tell her how you feel and suggest hosting an informal swap. (~50 words)",
+        "hintVi": "Giọng thân mật ~50 từ: chia sẻ sự tiếc nuối cho đống cây giống của Lucy và gợi ý tự đổi cây ở công viên/sân nhà.",
+        "minWords": 40,
+        "maxWords": 65
+      },
+      {
+        "id": "p4_formal",
+        "register": "formal",
+        "label": "Part 4.2 · Email gửi Chủ tịch CLB (120–150 từ · Trang trọng)",
+        "promptEn": "Task 4.2: Write a formal email to the Club President. Explain why locking the greenhouse during peak spring planting season is problematic for members' seedlings, and suggest holding the Plant Swap outdoors in the park courtyard instead of cancelling it. (120–150 words)",
+        "hintVi": "Trang trọng 120–150 từ: dùng bị động B2 ('could be held outdoors', 'if designated hours were arranged') để nâng điểm Grammar G09.",
+        "minWords": 115,
+        "maxWords": 165
+      }
+    ]
+  }
+}

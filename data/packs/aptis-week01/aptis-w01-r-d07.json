@@ -1,0 +1,136 @@
+{
+  "id": "aptis-w01-r-d07",
+  "examId": "aptis",
+  "dayNumber": 7,
+  "slot": "afternoon",
+  "skill": "reading",
+  "part": "Aptis Reading Part 3 & Part 4",
+  "level": "B2",
+  "title": "Tuần 1 · Ngày 7: 4 Đánh giá về Không gian Coworking & Sự lột xác của Thư viện Công cộng",
+  "summaryVi": "Bài đọc tổng hợp Chủ Nhật rèn tốc độ quét thông tin đối lập giữa 4 thành viên làm việc tự do.",
+  "estimatedMinutes": 20,
+  "content": {
+    "orderingTask": {
+      "title": "Setting Up Visitor Wi-Fi at the Innovation Hub",
+      "topicVi": "Cách kết nối Wi-Fi khách tại Trung tâm Sáng tạo",
+      "firstSentenceFixed": "1. Guests attending workshops at the Innovation Hub can enjoy high-speed wireless internet throughout the building.",
+      "jumbledSentences": [
+        {
+          "id": "w1r7-s3",
+          "textEn": "Clicking that network name will automatically open a browser welcome screen asking for your mobile number.",
+          "textVi": "Bấm vào tên mạng đó sẽ tự động mở màn hình chào trên trình duyệt yêu cầu nhập số điện thoại di động."
+        },
+        {
+          "id": "w1r7-s2",
+          "textEn": "To connect, open your device settings and select the network labelled 'Hub-Guest-Access'.",
+          "textVi": "Để kết nối, hãy mở cài đặt thiết bị và chọn mạng có tên 'Hub-Guest-Access'."
+        },
+        {
+          "id": "w1r7-s5",
+          "textEn": "Please note that this temporary session expires after eight hours, though you may request a fresh pass if needed.",
+          "textVi": "Xin lưu ý phiên truy cập tạm thời này sẽ hết hạn sau 8 tiếng, dù bạn có thể yêu cầu cấp mã mới nếu cần."
+        },
+        {
+          "id": "w1r7-s4",
+          "textEn": "Enter the four-digit passkey sent via text message to activate your temporary browsing session.",
+          "textVi": "Nhập mã khóa 4 số gửi qua tin nhắn văn bản để kích hoạt phiên duyệt web tạm thời của bạn."
+        }
+      ],
+      "correctOrder": ["w1r7-s2", "w1r7-s3", "w1r7-s4", "w1r7-s5"],
+      "explainEn": "Sequence: 'select the network...' (s2) → 'Clicking that network name... mobile number' (s3) → 'sent via text message... temporary browsing session' (s4) → 'this temporary session expires' (s5).",
+      "explainVi": "Móc xích: chọn mạng 'Hub-Guest-Access' (s2) → 'Clicking that network name' nhập SĐT (s3) → nhận SMS kích hoạt 'temporary browsing session' (s4) → 'this temporary session expires' (s5)."
+    },
+    "paragraphs": [
+      {
+        "id": "pA",
+        "label": "Person A —ieran (Graphic Designer)",
+        "textEn": "Working from my kitchen table blurred the boundary between work and rest—I'd find myself editing logos at eleven at night. Renting a hot-desk fifteen minutes away gave me back a healthy psychological commute. Plus, chatting by the coffee machine landed me two web-design contracts from a marketing startup sitting opposite me!",
+        "textVi": "Làm việc trên bàn ăn ở bếp xóa nhòa ranh giới giữa công việc và nghỉ ngơi — tôi hay thấy mình vẫn ngồi sửa logo lúc 11 giờ đêm. Thuê một chỗ ngồi linh hoạt cách nhà 15 phút trả lại cho tôi quãng đi làm phân tách tâm lý lành mạnh. Chưa kể, tán gẫu bên máy pha cà phê còn mang về cho tôi hai hợp đồng thiết kế web từ một startup marketing ngồi đối diện!"
+      },
+      {
+        "id": "pB",
+        "label": "Person B — Priya (Tax Accountant)",
+        "textEn": "I bought a ten-day pass at a trendy coworking loft, lured by photos of velvet sofas and free artisan tea. In practice, constant phone calls around the open-plan tables made concentrating on confidential tax figures impossible, and the private soundproof booths were permanently booked out by sales teams.",
+        "textVi": "Tôi mua gói 10 ngày tại một không gian coworking thời thượng vì mê mấy bức ảnh ghế sofa nhung và trà thảo mộc miễn phí. Thực tế, tiếng gọi điện thoại liên hồi quanh dãy bàn mở khiến việc tập trung vào số liệu thuế bảo mật là bất khả thi, còn các buồng cách âm riêng thì lúc nào cũng bị đội kinh doanh đặt kín."
+      },
+      {
+        "id": "pC",
+        "label": "Person C — Dominic (Software Tutor)",
+        "textEn": "Before spending two hundred pounds a month on commercial coworking, people ought to check their refurbished central library. Mine now offers quiet study carrels with power sockets on the third floor, alongside a ground-floor media lab where you can record podcasts for a nominal five-pound booking fee.",
+        "textVi": "Trước khi chi 200 bảng mỗi tháng cho coworking thương mại, mọi người nên ghé xem thư viện trung tâm vừa tân trang của thành phố. Thư viện chỗ tôi nay có các bàn học yên tĩnh kèm ổ điện ở tầng ba, cùng phòng thu đa phương tiện ở tầng trệt nơi bạn có thể thu podcast với mức phí tượng trưng chỉ 5 bảng."
+      },
+      {
+        "id": "pD",
+        "label": "Person D — Simone (Startup Founder)",
+        "textEn": "Signing a three-year traditional office lease would have been reckless when our team only had four staff—and now that we've grown to eleven, our coworking provider simply unlocked an adjacent glass room for us last month. Having reception staff sign for parcels and handle printer repairs frees me to focus on product launches.",
+        "textVi": "Ký hợp đồng thuê văn phòng truyền thống 3 năm sẽ là quá liều lĩnh khi nhóm chúng tôi mới có 4 nhân sự — và giờ khi tăng lên 11 người, bên coworking chỉ việc mở thêm phòng kính kế bên cho chúng tôi tháng trước. Có lễ tân ký nhận bưu kiện và lo sửa máy in giúp tôi rảnh tay tập trung ra mắt sản phẩm."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "phrase": "blurred the boundary between",
+        "meaningVi": "làm mờ / xóa nhòa ranh giới giữa...",
+        "noteEn": "Top-tier B2/C1 phrase for remote work & technology topics.",
+        "noteVi": "Cụm từ B2/C1 cực đắt giá cho chủ đề Làm việc từ xa & Công nghệ."
+      },
+      {
+        "phrase": "a nominal five-pound booking fee",
+        "meaningVi": "mức phí đặt chỗ mang tính tượng trưng (rất rẻ) là 5 bảng",
+        "noteEn": "Nominal fee = a very small symbolic charge.",
+        "noteVi": "'Nominal fee' = khoản phí rất nhỏ, mang tính tượng trưng — rất hay gặp trong đề Hội đồng Anh."
+      }
+    ],
+    "questions": [
+      {
+        "id": "w01-r07-q1",
+        "paragraphId": "pA",
+        "prompt": "Who gained new paying clients through casual conversations in the shared workspace?",
+        "options": ["Person A (Kieran)", "Person B (Priya)", "Person C (Dominic)", "Person D (Simone)"],
+        "correctIndex": 0,
+        "evidence": "chatting by the coffee machine landed me two web-design contracts from a marketing startup sitting opposite me!",
+        "explainEn": "'Landed me two web-design contracts' means winning new business from casual coffee chats.",
+        "explainVi": "'Landed me two contracts' = kiếm được 2 hợp đồng khách hàng nhờ trò chuyện bên máy pha cà phê."
+      },
+      {
+        "id": "w01-r07-q2",
+        "paragraphId": "pB",
+        "prompt": "Who struggled with noise levels and lack of privacy for sensitive tasks?",
+        "options": ["Person A (Kieran)", "Person B (Priya)", "Person C (Dominic)", "Person D (Simone)"],
+        "correctIndex": 1,
+        "evidence": "In practice, constant phone calls around the open-plan tables made concentrating on confidential tax figures impossible, and the private soundproof booths were permanently booked out by sales teams.",
+        "explainEn": "Priya couldn't focus on confidential tax work due to phone noise and unavailable soundproof booths.",
+        "explainVi": "Priya không thể tập trung xử lý số liệu thuế bảo mật vì tiếng điện thoại ồn ào và buồng cách âm luôn kín chỗ."
+      },
+      {
+        "id": "w01-r07-q3",
+        "paragraphId": "pC",
+        "prompt": "Who recommends a public civic facility as a much cheaper alternative?",
+        "options": ["Person A (Kieran)", "Person B (Priya)", "Person C (Dominic)", "Person D (Simone)"],
+        "correctIndex": 2,
+        "evidence": "Before spending two hundred pounds a month on commercial coworking, people ought to check their refurbished central library.",
+        "explainEn": "Dominic points to the refurbished public library instead of £200/month commercial spaces.",
+        "explainVi": "Dominic khuyên tận dụng thư viện công cộng trung tâm với chi phí rẻ hơn nhiều so với thuê coworking 200 bảng/tháng."
+      },
+      {
+        "id": "w01-r07-q4",
+        "paragraphId": "pD",
+        "prompt": "Who values the ability to expand office space easily as employee numbers rise?",
+        "options": ["Person A (Kieran)", "Person B (Priya)", "Person C (Dominic)", "Person D (Simone)"],
+        "correctIndex": 3,
+        "evidence": "now that we've grown to eleven, our coworking provider simply unlocked an adjacent glass room for us last month.",
+        "explainEn": "Simone avoided a risky 3-year lease and expanded seamlessly from 4 to 11 staff.",
+        "explainVi": "Simone đánh giá cao sự linh hoạt mở rộng thêm phòng kính kế bên khi nhân sự tăng từ 4 lên 11 người."
+      },
+      {
+        "id": "w01-r07-q5",
+        "paragraphId": "pA",
+        "prompt": "Who wanted to stop working late into the evening at home?",
+        "options": ["Person A (Kieran)", "Person B (Priya)", "Person C (Dominic)", "Person D (Simone)"],
+        "correctIndex": 0,
+        "evidence": "Working from my kitchen table blurred the boundary between work and rest—I'd find myself editing logos at eleven at night.",
+        "explainEn": "Kieran rented a hot-desk to restore the boundary between work and rest after editing at 11 p.m.",
+        "explainVi": "Kieran muốn tách biệt giờ làm và giờ nghỉ sau khi hay ngồi sửa logo trên bàn bếp lúc 11h đêm."
+      }
+    ]
+  }
+}

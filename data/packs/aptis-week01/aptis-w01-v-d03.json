@@ -1,0 +1,124 @@
+{
+  "id": "aptis-w01-v-d03",
+  "examId": "aptis",
+  "dayNumber": 3,
+  "slot": "morning",
+  "skill": "vocab",
+  "part": "Aptis Core Vocab · Matching 5 chọn 10",
+  "level": "B2",
+  "title": "Tuần 1 · Core Vocab Bộ A: Đồng nghĩa Động từ B2 & Kết hợp từ Công sở – CLB",
+  "summaryVi": "2 Task nối 5 câu với 10 từ chuẩn Part 2 Core Test: Luyện loại trừ phương án nhiễu theo Từ loại.",
+  "estimatedMinutes": 10,
+  "content": {
+    "matchingSets": [
+      {
+        "id": "w01-vm-a1",
+        "taskTitle": "Tuần 1 · Task A1: Nối Động từ Đồng nghĩa B2 (Word Matching)",
+        "instructionVi": "Chọn 1 động từ trong 10 từ bên phải có nghĩa tương đương nhất với từng cụm động từ bên trái.",
+        "wordBank": [
+          "purchase",
+          "verify",
+          "notify",
+          "hesitate",
+          "eliminate",
+          "boast",
+          "wander",
+          "spill",
+          "fold",
+          "whisper"
+        ],
+        "pairs": [
+          {
+            "id": "w01-vma1-p1",
+            "prompt": "to buy something",
+            "correctWord": "purchase",
+            "explainEn": "'Purchase' is the formal B2 synonym of 'buy'.",
+            "explainVi": "'Purchase' là động từ trang trọng tương đương 'buy' (mua)."
+          },
+          {
+            "id": "w01-vma1-p2",
+            "prompt": "to check that information is true or accurate",
+            "correctWord": "verify",
+            "explainEn": "'Verify' means confirm/check accuracy.",
+            "explainVi": "'Verify' = kiểm chứng, xác minh tính chính xác."
+          },
+          {
+            "id": "w01-vma1-p3",
+            "prompt": "to officially inform someone",
+            "correctWord": "notify",
+            "explainEn": "'Notify' means inform someone officially.",
+            "explainVi": "'Notify' = thông báo chính thức cho ai biết."
+          },
+          {
+            "id": "w01-vma1-p4",
+            "prompt": "to pause before acting because you feel uncertain",
+            "correctWord": "hesitate",
+            "explainEn": "'Hesitate' means pause due to doubt or uncertainty.",
+            "explainVi": "'Hesitate' = chần chừ, do dự chưa quyết."
+          },
+          {
+            "id": "w01-vma1-p5",
+            "prompt": "to remove or get rid of something completely",
+            "correctWord": "eliminate",
+            "explainEn": "'Eliminate' means remove completely.",
+            "explainVi": "'Eliminate' = loại bỏ hoàn toàn."
+          }
+        ]
+      },
+      {
+        "id": "w01-vm-a2",
+        "taskTitle": "Tuần 1 · Task A2: Kết hợp từ tự nhiên Công việc & Sự kiện (Collocations)",
+        "instructionVi": "Chọn danh từ đi kèm tự nhiên nhất với động từ/tính từ ở mỗi dòng.",
+        "wordBank": [
+          "deadline",
+          "compromise",
+          "shortage",
+          "venue",
+          "rehearsal",
+          "pillow",
+          "ankle",
+          "kettle",
+          "pavement",
+          "sleeve"
+        ],
+        "pairs": [
+          {
+            "id": "w01-vma2-p1",
+            "prompt": "meet a tight _______",
+            "correctWord": "deadline",
+            "explainEn": "Collocation: 'meet a tight deadline' = finish work on time.",
+            "explainVi": "'Meet a tight deadline' = kịp hạn chót gấp gáp."
+          },
+          {
+            "id": "w01-vma2-p2",
+            "prompt": "reach a fair _______",
+            "correctWord": "compromise",
+            "explainEn": "Collocation: 'reach a compromise' = agree by meeting halfway.",
+            "explainVi": "'Reach a fair compromise' = đi đến một thỏa hiệp công bằng."
+          },
+          {
+            "id": "w01-vma2-p3",
+            "prompt": "book an alternative _______",
+            "correctWord": "venue",
+            "explainEn": "Collocation: 'book a venue' = reserve a location for an event.",
+            "explainVi": "'Book an alternative venue' = đặt địa điểm tổ chức sự kiện thay thế."
+          },
+          {
+            "id": "w01-vma2-p4",
+            "prompt": "face a severe staff _______",
+            "correctWord": "shortage",
+            "explainEn": "Collocation: 'staff shortage' = lack of enough workers.",
+            "explainVi": "'Staff shortage' = tình trạng thiếu hụt nhân sự."
+          },
+          {
+            "id": "w01-vma2-p5",
+            "prompt": "attend a final dress _______",
+            "correctWord": "rehearsal",
+            "explainEn": "Collocation: 'dress rehearsal' = final practice before a performance.",
+            "explainVi": "'Dress rehearsal' = buổi tổng duyệt cuối cùng trước khi biểu diễn."
+          }
+        ]
+      }
+    ]
+  }
+}

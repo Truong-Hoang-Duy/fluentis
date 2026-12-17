@@ -1,0 +1,29 @@
+{
+  "id": "aptis-w01-s-d06",
+  "examId": "aptis",
+  "dayNumber": 6,
+  "slot": "evening",
+  "skill": "speaking",
+  "part": "Aptis Speaking Part 4 · Lượt nói dài B2 (1p nháp + 2p nói)",
+  "level": "B2",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 6: Lượt nói dài 2 phút — Thích nghi với một sự thay đổi kế hoạch phút chót",
+  "summaryVi": "Đề tủ Part 4 Hội đồng Anh: Rèn chuỗi thì Quá khứ tiếp diễn + Quá khứ đơn + Cấu trúc rút ra bài học.",
+  "estimatedMinutes": 15,
+  "content": {
+    "partType": "aptis_part4",
+    "prepSeconds": 60,
+    "speakSeconds": 120,
+    "topic": "Adapting to an Unexpected Change of Plans",
+    "questions": [
+      "1. Tell me about a time when your plans changed unexpectedly at the last minute.",
+      "2. How did you react and deal with the situation?",
+      "3. Do you think planning everything in detail is helpful, or is it better to stay flexible?"
+    ],
+    "ideaHints": [
+      "0:00–0:40 (Câu 1): Chuyến đi dã ngoại gặp bão / chuyến bay bị trễ / địa điểm họp đổi phút chót.",
+      "0:40–1:20 (Câu 2): 'At first I felt slightly panicked, however, I quickly came up with an alternative plan...'",
+      "1:20–2:00 (Câu 3): Cân bằng 2 vế B2: Lập kế hoạch giúp tiết kiệm thời gian, nhưng luôn cần 'a backup plan and an adaptable mindset'."
+    ]
+  }
+}

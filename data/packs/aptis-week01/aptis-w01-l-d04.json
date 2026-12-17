@@ -1,0 +1,159 @@
+{
+  "id": "aptis-w01-l-d04",
+  "examId": "aptis",
+  "dayNumber": 4,
+  "slot": "morning",
+  "skill": "listening",
+  "part": "Aptis Listening Part 3–4",
+  "level": "B2",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 4: Tuần làm việc 4 ngày & Độc thoại Kiến trúc sư Xanh (UK / AU)",
+  "summaryVi": "6 câu mức B2/C: Suy luận thái độ người nói trong hội thoại công sở và bài chia sẻ dài Part 4 của kiến trúc sư đô thị.",
+  "estimatedMinutes": 15,
+  "audioUrl": "/api/tts/exercise/aptis-w01-l-d04",
+  "content": {
+    "maxExamPlays": 2,
+    "accentNoteVi": "Kết hợp giọng Anh (UK) và giọng Úc (AU). Ở Part 4, hãy chia Lượt 1 bắt nửa đầu băng và Lượt 2 kiểm chứng thái độ ở nửa cuối băng.",
+    "dictationIndices": [1, 2],
+    "segments": [
+      {
+        "speaker": "Elena (UK Manager)",
+        "accent": "UK",
+        "gender": "female",
+        "textEn": "Since our department trialled the compressed four-day working week in October, sickness absence has dropped by nearly a third. That said, client support on Fridays still feels stretched whenever two people book annual leave at once.",
+        "textVi": "Từ khi phòng chúng ta thử nghiệm tuần làm việc nén 4 ngày hồi tháng Mười, tỷ lệ nghỉ ốm đã giảm gần một phần ba. Tuy vậy, khâu hỗ trợ khách hàng vào Thứ Sáu vẫn khá căng mỗi khi có hai người cùng xin nghỉ phép năm."
+      },
+      {
+        "speaker": "Noah (AU Team Lead)",
+        "accent": "AU",
+        "gender": "male",
+        "textEn": "True, Friday cover needs a proper rota rather than informal swaps. Still, nobody wants to go back to five short days—having a three-day weekend means staff turn up on Monday genuinely refreshed, provided we cut pointless status meetings.",
+        "textVi": "Đúng vậy, lịch trực Thứ Sáu cần bảng phân ca bài bản thay vì tự đổi ngầm với nhau. Dù sao thì chẳng ai muốn quay lại cảnh làm 5 ngày cả — nghỉ cuối tuần 3 ngày giúp nhân viên đi làm sáng Thứ Hai thực sự tỉnh táo, miễn là mình cắt bớt các cuộc họp báo cáo vô bổ."
+      },
+      {
+        "speaker": "Architect Talk (Part 4 - Part A)",
+        "accent": "UK",
+        "gender": "male",
+        "textEn": "When city councils first commissioned vertical forests—high-rise flats covered in hundreds of trees—critics dismissed them as pricey public-relations stunts. Early prototypes did suffer from costly irrigation leaks, I won't deny that. Yet five years of sensor data show these green façades lower summer indoor temperatures by up to four degrees.",
+        "textVi": "Khi hội đồng thành phố mới đặt thiết kế các khu rừng thẳng đứng — chung cư cao tầng phủ hàng trăm cây xanh — giới phê bình đã gạt đi và coi đó chỉ là chiêu trò đánh bóng tên tuổi đắt đỏ. Các mẫu thử đầu tiên quả thật từng gặp lỗi rò rỉ hệ thống tưới tốn kém, tôi không phủ nhận điều đó. Thế nhưng dữ liệu cảm biến suốt 5 năm cho thấy mặt tiền phủ xanh giúp giảm nhiệt độ trong nhà mùa hè tới 4 độ."
+      },
+      {
+        "speaker": "Architect Talk (Part 4 - Part B)",
+        "accent": "UK",
+        "gender": "male",
+        "textEn": "Where developers still get it wrong, however, is planting exotic species that demand constant chemical fertiliser. If urban greening is going to scale beyond luxury apartments, architects must partner with local botanists from day one and choose hardy native shrubs.",
+        "textVi": "Tuy nhiên, điểm mà các chủ đầu tư vẫn đang làm sai là trồng các loài cây ngoại nhập đòi hỏi phân bón hóa học liên tục. Nếu muốn phủ xanh đô thị nhân rộng ra ngoài phân khúc căn hộ hạng sang, kiến trúc sư buộc phải hợp tác với các nhà thực vật học địa phương ngay từ ngày đầu và chọn cây bụi bản địa chịu hạn tốt."
+      }
+    ],
+    "questions": [
+      {
+        "id": "w01-l04-q1",
+        "segmentIndex": 0,
+        "prompt": "What benefit has Elena noticed since October?",
+        "options": [
+          "Higher Friday sales",
+          "Fewer employees taking sick days",
+          "Zero annual leave requests",
+          "Shorter customer phone calls"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "sickness absence has dropped by nearly a third",
+          "inAnswer": "Fewer employees taking sick days"
+        },
+        "explainEn": "'Sickness absence has dropped' means fewer employees are taking sick days.",
+        "explainVi": "'Sickness absence has dropped' (nghỉ ốm giảm gần 1/3) đồng nghĩa 'Fewer employees taking sick days'."
+      },
+      {
+        "id": "w01-l04-q2",
+        "segmentIndex": 0,
+        "prompt": "What concern does Elena raise about the trial?",
+        "options": [
+          "Staff arrive late on Mondays",
+          "Office electricity bills have risen",
+          "Friday customer coverage becomes tight when staff take holiday",
+          "Clients dislike dealing with Noah"
+        ],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "client support on Fridays still feels stretched whenever two people book annual leave",
+          "inAnswer": "Friday customer coverage becomes tight when staff take holiday"
+        },
+        "explainEn": "'Feels stretched' paraphrases 'becomes tight', and 'annual leave' means 'holiday'.",
+        "explainVi": "'Stretched' = thiếu người/căng thẳng, 'annual leave' = nghỉ phép/holiday."
+      },
+      {
+        "id": "w01-l04-q3",
+        "segmentIndex": 1,
+        "prompt": "What two improvements does Noah recommend?",
+        "options": [
+          "Returning to a five-day week and hiring interns",
+          "Setting up an official Friday schedule and eliminating unnecessary meetings",
+          "Closing the office on Fridays and raising salaries",
+          "Moving status meetings to Saturday mornings"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "needs a proper rota ... cut pointless status meetings",
+          "inAnswer": "official Friday schedule and eliminating unnecessary meetings"
+        },
+        "explainEn": "A 'rota' is a duty schedule, and 'pointless meetings' means 'unnecessary meetings'.",
+        "explainVi": "Từ vựng Anh-Anh 'rota' chính là lịch phân ca trực, và 'cut pointless meetings' là bỏ các cuộc họp không cần thiết."
+      },
+      {
+        "id": "w01-l04-q4",
+        "segmentIndex": 2,
+        "prompt": "What does the architect admit about early vertical-forest buildings?",
+        "options": [
+          "They actually increased indoor heat",
+          "They experienced expensive watering-system problems",
+          "They attracted dangerous wildlife",
+          "They blocked mobile phone signals"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "suffer from costly irrigation leaks",
+          "inAnswer": "expensive watering-system problems"
+        },
+        "explainEn": "'Costly irrigation leaks' directly matches 'expensive watering-system problems'.",
+        "explainVi": "'Costly' = 'expensive', 'irrigation leaks' = rò rỉ hệ thống tưới tiêu ('watering-system problems')."
+      },
+      {
+        "id": "w01-l04-q5",
+        "segmentIndex": 2,
+        "prompt": "According to recent sensor data, how have green façades performed?",
+        "options": [
+          "They have significantly cooled flats during summer",
+          "They have doubled property taxes",
+          "They have failed to survive beyond two years",
+          "They only work in northern climates"
+        ],
+        "correctIndex": 0,
+        "paraphrase": {
+          "inText": "lower summer indoor temperatures by up to four degrees",
+          "inAnswer": "significantly cooled flats during summer"
+        },
+        "explainEn": "Lowering summer indoor temperatures by up to 4°C means cooling flats in summer.",
+        "explainVi": "Giảm nhiệt độ trong nhà mùa hè tới 4 độ C tương ứng làm mát căn hộ đáng kể vào mùa hè."
+      },
+      {
+        "id": "w01-l04-q6",
+        "segmentIndex": 3,
+        "prompt": "What advice does the architect give for future projects?",
+        "options": [
+          "Use artificial plastic plants on high floors",
+          "Import rare tropical trees",
+          "Work early with plant specialists to select tough local species",
+          "Restrict green walls to luxury hotels"
+        ],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "partner with local botanists from day one and choose hardy native shrubs",
+          "inAnswer": "Work early with plant specialists to select tough local species"
+        },
+        "explainEn": "'Botanists' = plant specialists, and 'hardy native shrubs' = tough local species.",
+        "explainVi": "'Botanists' = chuyên gia thực vật, 'hardy native shrubs' = cây bản địa khỏe, chịu khắc nghiệt tốt."
+      }
+    ]
+  }
+}

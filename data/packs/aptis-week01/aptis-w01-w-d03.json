@@ -1,0 +1,78 @@
+{
+  "id": "aptis-w01-w-d03",
+  "examId": "aptis",
+  "dayNumber": 3,
+  "slot": "afternoon",
+  "skill": "writing",
+  "part": "Aptis Writing Full 4 Parts",
+  "level": "B2",
+  "title": "Tuần 1 · Ngày 3–4: CLB Đọc Sách & Văn Học (Book Club — Đổi lịch họp sang sáng Thứ Tư & Cấm dẫn khách)",
+  "summaryVi": "Rèn phản xạ biện luận lịch sự cho người đi làm full-time khi CLB đổi giờ sinh hoạt sang ngày thường.",
+  "estimatedMinutes": 35,
+  "content": {
+    "templateId": "aptis-part4-dual",
+    "minWords": 210,
+    "safeWords": 255,
+    "suggestedMinutes": 50,
+    "minParagraphs": 4,
+    "promptEn": "You are a new member of the City Book & Literature Club. Complete Parts 1 to 4 below.",
+    "promptVi": "Bạn là hội viên mới của CLB Đọc sách Thành phố. Hoàn thành đủ 4 phần; chú ý ở Part 4 phản hồi thông báo dời buổi thảo luận sách từ chiều Chủ Nhật sang 10 giờ sáng Thứ Tư và ngừng cho phép dẫn bạn đi cùng.",
+    "targetVocab": [
+      "on behalf of",
+      "clash with working hours",
+      "take into consideration",
+      "compromise",
+      "guest pass"
+    ],
+    "aptisParts": [
+      {
+        "id": "p1",
+        "label": "Part 1 · Short Answers (1–5 từ/câu)",
+        "hintVi": "Điền ngắn gọn 1–5 từ mỗi câu.",
+        "minWords": 8,
+        "maxWords": 30,
+        "questions": [
+          "1. What kind of books do you enjoy most?",
+          "2. Where do you usually read?",
+          "3. What is your occupation?",
+          "4. Do you prefer paper books or e-books?",
+          "5. How many books do you read a year?"
+        ]
+      },
+      {
+        "id": "p2",
+        "label": "Part 2 · Form Filling (20–30 từ)",
+        "promptEn": "Please describe your reading habits and why you want to join the City Book Club.",
+        "hintVi": "Viết 20–30 từ mạch lạc, kiểm tra kỹ chia động từ với chủ ngữ số ít/nhiều (G02).",
+        "minWords": 20,
+        "maxWords": 35
+      },
+      {
+        "id": "p3",
+        "label": "Part 3 · Club Chat Room (30–40 từ / câu × 3)",
+        "promptEn": "Reply to three club members in the online chat (30–40 words each):\n1) Clara: Hello! Tell me about a book that left a strong impression on you.\n2) Dev: I struggle to find quiet time to read after work. How do you stay focused on reading?\n3) Hannah: Should our club invite a local journalist or a historical novelist for next month's talk?",
+        "hintVi": "Mỗi câu 30–40 từ. Nhớ không dùng 'Although... but' cùng một câu (G07).",
+        "minWords": 90,
+        "maxWords": 130
+      },
+      {
+        "id": "p4_informal",
+        "register": "informal",
+        "label": "Part 4.1 · Email gửi Bạn thân (~50 từ · Thân mật)",
+        "promptEn": "Club Announcement: 'Dear Members, From next week, our monthly book discussions will move from Sunday afternoons to Wednesday mornings at 10:00 a.m. Furthermore, members will no longer be allowed to bring non-member friends as guests.'\n\nTask 4.1: Write an email to your friend Sam, whom you promised to bring as a guest next Sunday. Share your reaction and suggest an idea. (~50 words)",
+        "hintVi": "Giọng tự nhiên với bạn thân: dùng viết tắt (can't, won't, I'm), xin lỗi Sam vì không dẫn đi được và rủ gặp riêng hoặc cùng kiến nghị.",
+        "minWords": 40,
+        "maxWords": 65
+      },
+      {
+        "id": "p4_formal",
+        "register": "formal",
+        "label": "Part 4.2 · Email gửi Ban chủ nhiệm CLB (120–150 từ · Trang trọng)",
+        "promptEn": "Task 4.2: Write a formal email to the Club Committee explaining how the Wednesday morning schedule affects working and student members, and why occasional guest passes actually help recruit new members. Suggest two practical solutions. (120–150 words)",
+        "hintVi": "Văn phong trang trọng chuẩn B2: chia 4 đoạn rõ ràng, KHÔNG viết tắt, đề xuất giữ ít nhất 1 buổi tối/cuối tuần và giới hạn mỗi hội viên 1 vé khách mời.",
+        "minWords": 115,
+        "maxWords": 165
+      }
+    ]
+  }
+}

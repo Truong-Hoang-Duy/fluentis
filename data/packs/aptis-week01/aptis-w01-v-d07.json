@@ -1,0 +1,124 @@
+{
+  "id": "aptis-w01-v-d07",
+  "examId": "aptis",
+  "dayNumber": 7,
+  "slot": "morning",
+  "skill": "vocab",
+  "part": "Aptis Core Vocab · Matching 5 chọn 10",
+  "level": "B2",
+  "title": "Tuần 1 · Core Vocab Bộ B: Định nghĩa Dịch vụ – Du lịch & Điền Tính từ Ngữ cảnh B2",
+  "summaryVi": "2 Task nối từ tổng duyệt cuối tuần: Nắm chắc từ vựng thông báo sân bay/khách sạn và tính từ học thuật.",
+  "estimatedMinutes": 10,
+  "content": {
+    "matchingSets": [
+      {
+        "id": "w01-vm-b1",
+        "taskTitle": "Tuần 1 · Task B1: Nối Định nghĩa Dịch vụ & Du lịch (Definitions)",
+        "instructionVi": "Chọn danh từ khớp chính xác với định nghĩa tiếng Anh bên trái.",
+        "wordBank": [
+          "surcharge",
+          "complimentary",
+          "rota",
+          "receipt",
+          "luggage",
+          "corridor",
+          "meadow",
+          "glacier",
+          "Portrait",
+          "ladle"
+        ],
+        "pairs": [
+          {
+            "id": "w01-vmb1-p1",
+            "prompt": "an additional fee charged on top of the usual price",
+            "correctWord": "surcharge",
+            "explainEn": "A 'surcharge' is an extra fee added to the standard cost.",
+            "explainVi": "'Surcharge' = khoản phụ phí thu thêm ngoài giá gốc."
+          },
+          {
+            "id": "w01-vmb1-p2",
+            "prompt": "provided free of charge as a courtesy by a hotel or airline",
+            "correctWord": "complimentary",
+            "explainEn": "'Complimentary' means given free of charge.",
+            "explainVi": "'Complimentary' = miễn phí tặng kèm (Wi-Fi, bữa sáng khách sạn)."
+          },
+          {
+            "id": "w01-vmb1-p3",
+            "prompt": "a schedule showing which staff are on duty at different times",
+            "correctWord": "rota",
+            "explainEn": "In British English, a 'rota' is a work duty timetable.",
+            "explainVi": "'Rota' (Anh-Anh) = bảng phân ca trực / lịch làm việc luân phiên."
+          },
+          {
+            "id": "w01-vmb1-p4",
+            "prompt": "a long narrow passage inside a building with doors leading off it",
+            "correctWord": "corridor",
+            "explainEn": "A 'corridor' is an indoor hallway/passage.",
+            "explainVi": "'Corridor' = hành lang dài bên trong tòa nhà."
+          },
+          {
+            "id": "w01-vmb1-p5",
+            "prompt": "a printed or digital proof that you have paid for goods",
+            "correctWord": "receipt",
+            "explainEn": "A 'receipt' proves payment was made.",
+            "explainVi": "'Receipt' = biên lai / hóa đơn xác nhận đã thanh toán."
+          }
+        ]
+      },
+      {
+        "id": "w01-vm-b2",
+        "taskTitle": "Tuần 1 · Task B2: Điền Tính từ B2 vào Ngữ cảnh Câu (Sentence Completion)",
+        "instructionVi": "Chọn tính từ phù hợp nhất về nghĩa và sắc thái B2 cho từng câu.",
+        "wordBank": [
+          "sustainable",
+          "compulsory",
+          "reluctant",
+          "spontaneous",
+          "confidential",
+          "fragile",
+          "shallow",
+          "sour",
+          "wooden",
+          "dizzy"
+        ],
+        "pairs": [
+          {
+            "id": "w01-vmb2-p1",
+            "prompt": "Wearing a safety helmet is _______ for everyone entering the construction site.",
+            "correctWord": "compulsory",
+            "explainEn": "'Compulsory' means mandatory / required by rule.",
+            "explainVi": "'Compulsory' = bắt buộc theo quy định."
+          },
+          {
+            "id": "w01-vmb2-p2",
+            "prompt": "Please do not discuss _______ client tax records in an open-plan café.",
+            "correctWord": "confidential",
+            "explainEn": "'Confidential' means private/secret.",
+            "explainVi": "'Confidential' = tuyệt mật, bảo mật riêng tư."
+          },
+          {
+            "id": "w01-vmb2-p3",
+            "prompt": "Many older members were _______ to pay full price for pre-recorded video classes.",
+            "correctWord": "reluctant",
+            "explainEn": "'Reluctant' means unwilling and hesitant.",
+            "explainVi": "'Reluctant (to V)' = miễn cưỡng, không mấy sẵn lòng."
+          },
+          {
+            "id": "w01-vmb2-p4",
+            "prompt": "Charging your phone outside the bedroom is a _______ long-term evening habit.",
+            "correctWord": "sustainable",
+            "explainEn": "'Sustainable' means able to be maintained over the long term (or eco-friendly).",
+            "explainVi": "'Sustainable' = bền vững, có thể duy trì lâu dài."
+          },
+          {
+            "id": "w01-vmb2-p5",
+            "prompt": "Real conversation requires _______ replies rather than memorised scripts.",
+            "correctWord": "spontaneous",
+            "explainEn": "'Spontaneous' means natural, unplanned, on-the-spot.",
+            "explainVi": "'Spontaneous' = ứng biến tự nhiên tức thời, không soạn sẵn."
+          }
+        ]
+      }
+    ]
+  }
+}

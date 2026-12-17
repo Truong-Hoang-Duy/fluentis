@@ -1,0 +1,29 @@
+{
+  "id": "aptis-w01-s-d04",
+  "examId": "aptis",
+  "dayNumber": 4,
+  "slot": "evening",
+  "skill": "speaking",
+  "part": "Aptis Speaking Part 4 · Lượt nói dài B2 (1p nháp + 2p nói)",
+  "level": "B2",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 4: Lượt nói dài 2 phút — Học được một kỹ năng thực tế hữu ích",
+  "summaryVi": "60s ghi nháp 9 từ khóa trên giấy → Nói liền mạch 120 giây trả lời trọn vẹn cả 3 câu hỏi trên màn hình.",
+  "estimatedMinutes": 15,
+  "content": {
+    "partType": "aptis_part4",
+    "prepSeconds": 60,
+    "speakSeconds": 120,
+    "topic": "Learning a Useful Practical Skill",
+    "questions": [
+      "1. Tell me about a time when you learned a useful practical skill outside school.",
+      "2. How did you feel during the learning process?",
+      "3. Why do you think hands-on practical skills remain important in the digital age?"
+    ],
+    "ideaHints": [
+      "0:00–0:40 (Câu 1): Chọn 1 kỹ năng dễ kể (nấu ăn, bơi lội, sửa xe, chụp ảnh, thuyết trình) — học từ ai, ở đâu, mất bao lâu.",
+      "0:40–1:20 (Câu 2): Chuyển đoạn 'Moving on to how I felt...' — ban đầu vụng về/nản ('frustrated at first'), sau đó tự hào khi làm được ('a tremendous sense of achievement').",
+      "1:20–2:00 (Câu 3): Khái quát B2 'Looking at the bigger picture...' — kỹ năng thực tế giúp tự lập, giảm phụ thuộc màn hình và xử lý tình huống đời thực."
+    ]
+  }
+}

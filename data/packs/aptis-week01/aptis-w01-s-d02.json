@@ -1,0 +1,37 @@
+{
+  "id": "aptis-w01-s-d02",
+  "examId": "aptis",
+  "dayNumber": 2,
+  "slot": "evening",
+  "skill": "speaking",
+  "part": "Aptis Speaking Part 2 · Tả Tranh 45s × 3",
+  "level": "B2",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 2: Mô tả Tranh Chợ Nông Sản Cuối Tuần & Thói quen mua thực phẩm",
+  "summaryVi": "Tả 1 bức ảnh trong 45s theo đúng 4 tầng (Toàn cảnh → Tiền cảnh V-ing → Hậu cảnh → Phỏng đoán B2) + 2 câu mở rộng 45s.",
+  "estimatedMinutes": 14,
+  "content": {
+    "partType": "aptis_part2",
+    "prepSeconds": 0,
+    "speakSeconds": 135,
+    "topic": "Describing a Photograph — Weekend Outdoor Farmers' Market",
+    "visualScenes": [
+      {
+        "id": "outdoor-market",
+        "label": "Photograph · Weekend Farmers' Market",
+        "captionVi": "Khung cảnh chợ nông sản ngoài trời ngập nắng: người mua mang túi vải trò chuyện cùng người bán đeo tạp dề bên các khay gỗ đầy trái cây và rau củ tươi; phía sau là hàng cây xanh công viên.",
+        "imageUrl": "/images/aptis/outdoor-market.svg"
+      }
+    ],
+    "questions": [
+      "1. Describe this picture in detail. (45 seconds)",
+      "2. Tell me about the last time you visited a traditional market or street stall. (45 seconds)",
+      "3. Why do many city residents still enjoy shopping at open-air markets despite having large supermarkets? (45 seconds)"
+    ],
+    "ideaHints": [
+      "Câu 1 (Tả tranh 45s): 'This picture captures a vibrant outdoor farmers' market...' → 'In the foreground, wooden crates are packed with fresh produce while a shopper chats with a vendor...' → 'In the background, green park trees...' → 'They seem relaxed, enjoying the weekend sunshine.'",
+      "Câu 2 (Kể lại quá khứ 45s): Chú ý chia Quá khứ đơn chuẩn (G01: went, bought, tasted).",
+      "Câu 3 (Lý do B2 45s): Nêu 2 ý: thực phẩm tươi mới thu hoạch ('freshly harvested produce') và giao tiếp ấm áp với người bán địa phương ('personal interaction')."
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "aptis-w01-s-d01",
+  "examId": "aptis",
+  "dayNumber": 1,
+  "slot": "evening",
+  "skill": "speaking",
+  "part": "Aptis Speaking Part 1 · Phản xạ 30s × 3",
+  "level": "B1",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 1: Phản xạ cá nhân 30 giây — Bữa tối, Khu phố & Thư giãn sau giờ làm",
+  "summaryVi": "3 câu 30 giây không thời gian nháp: Tập lấp kín 30s bằng công thức Trả lời thẳng + Lý do + 1 ví dụ thật.",
+  "estimatedMinutes": 10,
+  "content": {
+    "partType": "part1",
+    "prepSeconds": 0,
+    "speakSeconds": 90,
+    "topic": "Daily Life, Neighbourhood & Evening Routine",
+    "questions": [
+      "1. Tell me about the neighbourhood where you live. (30 seconds)",
+      "2. What do you usually like to eat for dinner during the week? (30 seconds)",
+      "3. How do you prefer to unwind after a busy day of work or study? (30 seconds)"
+    ],
+    "ideaHints": [
+      "Câu 1 (Khu phố): Nêu vị trí + không khí ('lively yet convenient') + 1 tiện ích gần nhà (chợ, công viên, quán cà phê).",
+      "Câu 2 (Bữa tối): Tránh nói cụt 1 câu! Kể món hay ăn + ai nấu + lý do ('light home-cooked meals because they help me sleep better').",
+      "Câu 3 (Thư giãn): Dùng cụm B2 'unwind by listening to podcasts / going for a brisk evening walk'."
+    ]
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "aptis-w01-g-d05",
+  "examId": "aptis",
+  "dayNumber": 5,
+  "slot": "morning",
+  "skill": "grammar",
+  "part": "Aptis Core Grammar · 10 câu A/B/C + Sửa lỗi câu",
+  "level": "B2",
+  "title": "Tuần 1 · Core Grammar Bộ B: Nhượng bộ (G07), Bị động – Điều kiện (G09), Collocation (G10) & Giọng văn (G11)",
+  "summaryVi": "10 câu Core A/B/C kèm 6 câu Bắt lỗi trực tiếp giúp dứt điểm lỗi 'Although... but', 'Despite + mệnh đề' và văn phong Email CLB.",
+  "estimatedMinutes": 12,
+  "content": {
+    "mcqItems": [
+      {
+        "id": "w01-g05-q1",
+        "code": "G07",
+        "isDialogue": false,
+        "prompt": "_______ the heavy downpour, over eighty volunteers turned up to clean the riverbank.",
+        "options": ["Although", "Despite", "However"],
+        "correctIndex": 1,
+        "explainEn": "Before a noun phrase ('the heavy downpour'), use 'Despite' or 'In spite of', NOT 'Although' (which requires a clause).",
+        "explainVi": "Theo sau là cụm danh từ ('the heavy downpour', không có S + V) → bắt buộc dùng 'Despite', không dùng 'Although'."
+      },
+      {
+        "id": "w01-g05-q2",
+        "code": "G09",
+        "isDialogue": false,
+        "prompt": "If the committee _______ members earlier, fewer people would have booked non-refundable train tickets.",
+        "options": ["notified", "had notified", "would notify"],
+        "correctIndex": 1,
+        "explainEn": "Third conditional for an unreal past situation: 'If + past perfect (had notified), ... would have + V3'.",
+        "explainVi": "Câu điều kiện loại 3 trái với quá khứ (vế sau có 'would have booked') → mệnh đề If chia Quá khứ hoàn thành ('had notified')."
+      },
+      {
+        "id": "w01-g05-q3",
+        "code": "G11",
+        "isDialogue": false,
+        "prompt": "In a formal letter to the Club Director: 'I _______ if you could reconsider the twenty-percent fee increase.'",
+        "options": ["want you", "would be grateful", "am asking right now"],
+        "correctIndex": 1,
+        "explainEn": "'I would be grateful if you could...' is the standard polite B2 formal request register.",
+        "explainVi": "Chuẩn giọng văn trang trọng (G11) cho Email 4.2: 'I would be grateful if you could + V nguyên mẫu'."
+      },
+      {
+        "id": "w01-g05-q4",
+        "code": "G10",
+        "isDialogue": true,
+        "prompt": "A: 'Did you manage to finish the report on time?'\nB: 'Only because Sarah _______ a tremendous effort to check the figures.'",
+        "options": ["did", "made", "gave"],
+        "correctIndex": 1,
+        "explainEn": "Natural English collocation: 'make an effort' (NOT 'do an effort').",
+        "explainVi": "Collocation cố định (G10): 'make an effort' (nỗ lực), tuyệt đối không dịch từng chữ dùng 'do'."
+      },
+      {
+        "id": "w01-g05-q5",
+        "code": "G04",
+        "isDialogue": false,
+        "prompt": "The career mentor gave me _______ useful advice on preparing for computer-based interviews.",
+        "options": ["a", "some", "many"],
+        "correctIndex": 1,
+        "explainEn": "'Advice' is uncountable in English, so it takes 'some' or 'a piece of', never 'a' or 'many'.",
+        "explainVi": "'Advice' (lời khuyên) là danh từ KHÔNG đếm được → dùng 'some' (hoặc 'a piece of advice'), cấm dùng 'a' hay 'many'."
+      },
+      {
+        "id": "w01-g05-q6",
+        "code": "G08",
+        "isDialogue": false,
+        "prompt": "The riverside gallery, _______ opened its doors in 1998, hosts free watercolour classes every Thursday.",
+        "options": ["that", "which", "where"],
+        "correctIndex": 1,
+        "explainEn": "In a non-defining relative clause between commas (acting as the subject of 'opened'), use 'which' (never 'that').",
+        "explainVi": "Mệnh đề quan hệ có dấu phẩy và làm chủ ngữ cho động từ 'opened' → bắt buộc dùng 'which' (không được dùng 'that' sau dấu phẩy, không dùng 'where' vì thiếu chủ ngữ)."
+      },
+      {
+        "id": "w01-g05-q7",
+        "code": "G09",
+        "isDialogue": false,
+        "prompt": "All borrowed studio microphones must _______ to the reception desk before 6 p.m.",
+        "options": ["return", "be returned", "returning"],
+        "correctIndex": 1,
+        "explainEn": "Modal passive structure: 'must + be + past participle (be returned)' since microphones receive the action.",
+        "explainVi": "Micro không tự trả được mà 'phải được trả lại' → bị động với động từ khuyết thiếu: 'must be returned'."
+      },
+      {
+        "id": "w01-g05-q8",
+        "code": "G06",
+        "isDialogue": false,
+        "prompt": "Switching to digital tickets proved far more _______ than printing thousands of paper booklets.",
+        "options": ["economy", "economical", "economically"],
+        "correctIndex": 1,
+        "explainEn": "After 'prove + more', we need the adjective 'economical' (= cost-effective, money-saving).",
+        "explainVi": "Sau 'prove (to be) more...' cần một Tính từ: 'economical' = tiết kiệm chi phí."
+      },
+      {
+        "id": "w01-g05-q9",
+        "code": "G01",
+        "isDialogue": false,
+        "prompt": "The receptionist apologised and explained that the parcel _______ to the wrong branch the day before.",
+        "options": ["has been sent", "had been sent", "is sent"],
+        "correctIndex": 1,
+        "explainEn": "Reported speech with a past reporting verb ('explained') + 'the day before' shifts to Past Perfect Passive ('had been sent').",
+        "explainVi": "Câu tường thuật ở quá khứ ('explained') kèm 'the day before' → lùi về Quá khứ hoàn thành bị động ('had been sent')."
+      },
+      {
+        "id": "w01-g05-q10",
+        "code": "G10",
+        "isDialogue": true,
+        "prompt": "A: 'Why didn't you attend yesterday's yoga session?'\nB: 'Something urgent came up at work, so I had to _______ it a miss.'",
+        "options": ["give", "take", "put"],
+        "correctIndex": 0,
+        "explainEn": "British English idiom: 'give something a miss' = decide not to attend/do something.",
+        "explainVi": "Cụm tự nhiên Anh-Anh (UK): 'give something a miss' = đành bỏ lỡ / không tham gia việc gì."
+      }
+    ],
+    "drills": [
+      {
+        "id": "w01-gd-1",
+        "code": "G03",
+        "wrong": "I am completely agree that the fee increase is unreasonable.",
+        "fixed": "I completely agree that the fee increase is unreasonable.",
+        "bugToken": "am",
+        "fixOptions": ["(bỏ 'am')", "was", "have"],
+        "correctOptionIndex": 0,
+        "explainEn": "Remove 'am' before the ordinary verb 'agree'.",
+        "explainVi": "Bỏ 'am' vì 'agree' là động từ thường, không đi kèm to-be."
+      },
+      {
+        "id": "w01-gd-2",
+        "code": "G07",
+        "wrong": "Although the workshop was moved online, but the club still charged full price.",
+        "fixed": "Although the workshop was moved online, the club still charged full price.",
+        "bugToken": "but",
+        "fixOptions": ["(bỏ 'but')", "so", "however"],
+        "correctOptionIndex": 0,
+        "explainEn": "Never use both 'Although' and 'but' in the same sentence.",
+        "explainVi": "Đã dùng 'Although' ở vế đầu thì tuyệt đối bỏ 'but' ở vế sau (G07)."
+      },
+      {
+        "id": "w01-gd-3",
+        "code": "G05",
+        "wrong": "We look forward to hear your response at your earliest convenience.",
+        "fixed": "We look forward to hearing your response at your earliest convenience.",
+        "bugToken": "hear",
+        "fixOptions": ["hearing", "heard", "hears"],
+        "correctOptionIndex": 0,
+        "explainEn": "'Look forward to' takes V-ing ('hearing').",
+        "explainVi": "Sau giới từ 'to' trong 'look forward to' bắt buộc dùng V-ing ('hearing')."
+      },
+      {
+        "id": "w01-gd-4",
+        "code": "G04",
+        "wrong": "Could you please send me an information about the weekend photography tour?",
+        "fixed": "Could you please send me some information about the weekend photography tour?",
+        "bugToken": "an",
+        "fixOptions": ["some", "many", "an"],
+        "correctOptionIndex": 0,
+        "explainEn": "'Information' is uncountable; use 'some' instead of 'an'.",
+        "explainVi": "'Information' không đếm được nên dùng 'some', không dùng 'an'."
+      },
+      {
+        "id": "w01-gd-5",
+        "code": "G09",
+        "wrong": "The annual seed swap will hold in the park courtyard next Sunday.",
+        "fixed": "The annual seed swap will be held in the park courtyard next Sunday.",
+        "bugToken": "hold",
+        "fixOptions": ["be held", "holding", "held"],
+        "correctOptionIndex": 0,
+        "explainEn": "Events 'are held' (passive: 'will be held').",
+        "explainVi": "Sự kiện 'được tổ chức' → dùng câu bị động 'will be held'."
+      },
+      {
+        "id": "w01-gd-6",
+        "code": "G11",
+        "wrong": "Dear Sir or Madam, I'm writing to complain about the cancelled cooking class.",
+        "fixed": "Dear Sir or Madam, I am writing to complain about the cancelled cooking class.",
+        "bugToken": "I'm",
+        "fixOptions": ["I am", "Im", "I were"],
+        "correctOptionIndex": 0,
+        "explainEn": "Avoid contractions ('I'm') in formal correspondence.",
+        "explainVi": "Trong thư trang trọng gửi Ban quản lý (G11), viết đầy đủ 'I am', không viết tắt 'I'm'."
+      }
+    ]
+  }
+}

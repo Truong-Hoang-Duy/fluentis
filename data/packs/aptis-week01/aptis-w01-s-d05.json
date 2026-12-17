@@ -1,0 +1,37 @@
+{
+  "id": "aptis-w01-s-d05",
+  "examId": "aptis",
+  "dayNumber": 5,
+  "slot": "evening",
+  "skill": "speaking",
+  "part": "Aptis Speaking Part 2 · Tả Tranh 45s × 3",
+  "level": "B2",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 5: Mô tả Tranh Giảng Đường Đại Học & Kỷ niệm một giáo viên truyền cảm hứng",
+  "summaryVi": "Luyện tả cảnh nhiều người trong phòng học sáng sủa và mở rộng quan điểm giáo dục mức B2.",
+  "estimatedMinutes": 14,
+  "content": {
+    "partType": "aptis_part2",
+    "prepSeconds": 0,
+    "speakSeconds": 135,
+    "topic": "Describing a Photograph — Interactive University Lecture",
+    "visualScenes": [
+      {
+        "id": "lecture-hall",
+        "label": "Photograph · University Classroom Discussion",
+        "captionVi": "Các sinh viên ngồi theo hàng bàn gỗ trong giảng đường sáng sủa, một nữ sinh giơ tay phát biểu trong khi giảng viên đứng cạnh bảng trắng phía sau.",
+        "imageUrl": "/images/aptis/lecture-hall.jpg"
+      }
+    ],
+    "questions": [
+      "1. Describe this picture in detail. (45 seconds)",
+      "2. Tell me about a teacher or mentor who made a strong impression on you. (45 seconds)",
+      "3. What qualities make a lesson engaging rather than boring for adult learners? (45 seconds)"
+    ],
+    "ideaHints": [
+      "Câu 1: Nhớ dùng Hiện tại tiếp diễn ('one student is eagerly raising her hand', 'the lecturer is standing beside a whiteboard').",
+      "Câu 2: Kể 1 kỷ niệm cụ thể giáo viên đó đã kiên nhẫn giải thích hoặc khích lệ bạn thế nào.",
+      "Câu 3: Nêu 2 yếu tố: ví dụ thực tế ('real-world examples') và thảo luận 2 chiều thay vì chỉ đọc slide ('two-way interaction rather than one-way lectures')."
+    ]
+  }
+}

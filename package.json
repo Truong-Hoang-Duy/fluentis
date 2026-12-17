@@ -1,0 +1,40 @@
+{
+  "name": "fluentis",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,green \"pnpm dev:api\" \"pnpm dev:web\"",
+    "dev:api": "tsx watch server/index.ts",
+    "dev:web": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "db:seed": "tsx scripts/seed.ts",
+    "vstep": "tsx scripts/vstep.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.14.1",
+    "@libsql/client": "^0.15.15",
+    "drizzle-orm": "^0.44.2",
+    "hono": "^4.7.10",
+    "msedge-tts": "^2.1.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "ts-fsrs": "^5.2.3",
+    "zod": "^3.25.32"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.2",
+    "concurrently": "^9.1.2",
+    "dotenv": "^16.5.0",
+    "drizzle-kit": "^0.31.1",
+    "tailwindcss": "^4.1.8",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

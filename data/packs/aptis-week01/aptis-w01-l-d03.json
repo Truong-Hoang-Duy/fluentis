@@ -1,0 +1,129 @@
+{
+  "id": "aptis-w01-l-d03",
+  "examId": "aptis",
+  "dayNumber": 3,
+  "slot": "morning",
+  "skill": "listening",
+  "part": "Aptis Listening Part 1–2",
+  "level": "B1",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 3: Thông báo sân ga đi Brighton & Lớp nấu ăn cộng đồng (UK)",
+  "summaryVi": "5 câu nghe 2 lượt giọng Anh chuẩn: Bắt chuẩn số sân ga (platform), lý do tàu trễ và mục đích thực sự của người tham gia khóa học.",
+  "estimatedMinutes": 12,
+  "audioUrl": "/api/tts/exercise/aptis-w01-l-d03",
+  "content": {
+    "maxExamPlays": 2,
+    "accentNoteVi": "100% giọng Anh (UK) tốc độ tự nhiên. Cẩn thận phân biệt số 'Platform 4' (cũ) và 'Platform 7' (mới).",
+    "dictationIndices": [0, 1],
+    "segments": [
+      {
+        "speaker": "Station Announcer",
+        "accent": "UK",
+        "gender": "male",
+        "textEn": "May I have your attention please. The eleven twenty-five fast service to Brighton, previously advertised for Platform Four, will now depart from Platform Seven due to a signalling fault near Croydon. Passengers holding off-peak tickets may also board the eleven forty train at no extra cost.",
+        "textVi": "Xin quý khách chú ý. Chuyến tàu nhanh lúc 11:25 đi Brighton, trước đó thông báo ở Sân ga số 4, nay sẽ khởi hành từ Sân ga số 7 do sự cố tín hiệu gần Croydon. Hành khách giữ vé giờ thấp điểm cũng có thể lên chuyến 11:40 mà không mất thêm phí."
+      },
+      {
+        "speaker": "Participant 1 (Sophie)",
+        "accent": "UK",
+        "gender": "female",
+        "textEn": "When I signed up for the Tuesday evening cooking workshop, my colleagues assumed I wanted to master fancy French desserts. Truthfully, I'd just moved into my first flat and simply needed quick, nutritious recipes I could prepare after long office shifts.",
+        "textVi": "Khi tôi đăng ký lớp nấu ăn tối Thứ Ba, đồng nghiệp cứ tưởng tôi muốn học làm món tráng miệng Pháp cầu kỳ. Thực tình là tôi vừa dọn ra căn hộ riêng đầu tiên và chỉ cần những công thức nhanh, bổ dưỡng có thể tự nấu sau ca làm dài ở văn phòng."
+      },
+      {
+        "speaker": "Participant 2 (Gareth)",
+        "accent": "UK",
+        "gender": "male",
+        "textEn": "I've cooked family meals for twenty years, so knife skills weren't new to me. What drew me to the community kitchen was meeting neighbours from different backgrounds—and learning how to use spices properly without wasting ingredients.",
+        "textVi": "Tôi đã nấu cơm gia đình suốt 20 năm nên kỹ năng dùng dao không có gì mới. Điều kéo tôi tới bếp cộng đồng là được gặp gỡ hàng xóm từ nhiều nền văn hóa khác nhau — và học cách phối gia vị chuẩn mà không lãng phí nguyên liệu."
+      }
+    ],
+    "questions": [
+      {
+        "id": "w01-l03-q1",
+        "segmentIndex": 0,
+        "prompt": "Which platform will the 11:25 train to Brighton depart from?",
+        "options": ["Platform 2", "Platform 4", "Platform 7", "Platform 11"],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "will now depart from Platform Seven",
+          "inAnswer": "Platform 7"
+        },
+        "explainEn": "Platform 4 was previously advertised; the train will now depart from Platform 7.",
+        "explainVi": "Sân ga 4 là thông báo cũ ('previously advertised'); sân ga khởi hành thực tế hiện tại là Sân ga 7."
+      },
+      {
+        "id": "w01-l03-q2",
+        "segmentIndex": 0,
+        "prompt": "Why has the platform been changed?",
+        "options": [
+          "Heavy snow on the tracks",
+          "A technical problem with railway signals",
+          "A shortage of train drivers",
+          "Overcrowding in the ticket hall"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "due to a signalling fault",
+          "inAnswer": "technical problem with railway signals"
+        },
+        "explainEn": "'A signalling fault' directly paraphrases 'a technical problem with railway signals'.",
+        "explainVi": "'Signalling fault' (lỗi hệ thống tín hiệu đường sắt) được paraphrase thành 'technical problem with railway signals'."
+      },
+      {
+        "id": "w01-l03-q3",
+        "segmentIndex": 1,
+        "prompt": "Why did Sophie join the Tuesday cooking workshop?",
+        "options": [
+          "To learn complex French pastries",
+          "To train as a professional chef",
+          "To cook healthy everyday meals after work",
+          "To prepare food for an office party"
+        ],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "quick, nutritious recipes I could prepare after long office shifts",
+          "inAnswer": "cook healthy everyday meals after work"
+        },
+        "explainEn": "French desserts were what her colleagues falsely assumed; she wanted quick, nutritious post-work meals.",
+        "explainVi": "Món tráng miệng Pháp là điều đồng nghiệp đoán nhầm; mục đích thật sau chữ 'Truthfully' là nấu bữa ăn nhanh, bổ dưỡng sau giờ làm."
+      },
+      {
+        "id": "w01-l03-q4",
+        "segmentIndex": 2,
+        "prompt": "What does Gareth say about his cooking experience?",
+        "options": [
+          "He had never used kitchen knives before",
+          "He was already experienced at cooking for his family",
+          "He used to own a spice shop",
+          "He dislikes cooking at home"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "I've cooked family meals for twenty years",
+          "inAnswer": "already experienced at cooking for his family"
+        },
+        "explainEn": "Gareth mentions he has cooked family meals for twenty years.",
+        "explainVi": "Gareth nói ông đã nấu ăn cho gia đình suốt 20 năm nên rất quen tay."
+      },
+      {
+        "id": "w01-l03-q5",
+        "segmentIndex": 2,
+        "prompt": "What motivated Gareth to attend the community kitchen?",
+        "options": [
+          "Winning a local cooking competition",
+          "Socialising with diverse neighbours and using spices well",
+          "Getting free groceries every week",
+          "Learning basic knife safety"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "meeting neighbours from different backgrounds—and learning how to use spices properly",
+          "inAnswer": "Socialising with diverse neighbours and using spices well"
+        },
+        "explainEn": "'What drew me to...' introduces his main motivation: meeting neighbours and using spices properly.",
+        "explainVi": "Cụm 'What drew me to...' nêu động lực chính: giao lưu hàng xóm đa văn hóa và dùng gia vị chuẩn."
+      }
+    ]
+  }
+}

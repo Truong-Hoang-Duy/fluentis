@@ -1,0 +1,138 @@
+{
+  "id": "aptis-w01-l-d02",
+  "examId": "aptis",
+  "dayNumber": 2,
+  "slot": "morning",
+  "skill": "listening",
+  "part": "Aptis Listening Part 1 & Part 3",
+  "level": "B2",
+  "accent": "UK",
+  "title": "Tuần 1 · Ngày 2: Đặt khách sạn công tác & Tranh luận ngân sách sự kiện (UK / US)",
+  "summaryVi": "6 câu nghe 2 lượt: Luyện phân vai quan điểm Nam / Nữ / Cả hai (Man, Woman, or Both) chuẩn Part 3 Hội đồng Anh.",
+  "estimatedMinutes": 14,
+  "audioUrl": "/api/tts/exercise/aptis-w01-l-d02",
+  "content": {
+    "maxExamPlays": 2,
+    "accentNoteVi": "Hội thoại giữa quản lý người Anh (UK) và đồng nghiệp người Mỹ (US). Chú ý các cụm đồng tình ('You've got a point there', 'I'm with you on that') dẫn tới đáp án BOTH.",
+    "dictationIndices": [0, 2],
+    "segments": [
+      {
+        "speaker": "Receptionist",
+        "accent": "UK",
+        "gender": "female",
+        "textEn": "Thank you for calling the Harbour View Hotel. Standard rooms normally include breakfast for ninety-five pounds, whereas our corporate rate gives you complimentary Wi-Fi and late check-out for eighty-five pounds, though meals are charged separately.",
+        "textVi": "Cảm ơn quý khách đã gọi tới khách sạn Harbour View. Phòng tiêu chuẩn thường bao gồm bữa sáng giá 95 bảng, trong khi gói doanh nghiệp tặng kèm Wi-Fi miễn phí và trả phòng muộn với giá 85 bảng, dù các bữa ăn tính riêng."
+      },
+      {
+        "speaker": "Claire (UK)",
+        "accent": "UK",
+        "gender": "female",
+        "textEn": "Mark, we need to trim twenty percent off next month's staff awards dinner. Personally, I reckon we ought to hire a smaller riverside venue rather than booking the Grand Hotel ballroom again.",
+        "textVi": "Mark này, chúng ta cần cắt giảm 20% chi phí tiệc trao giải nhân viên tháng tới. Cá nhân tôi nghĩ mình nên thuê một địa điểm nhỏ hơn ven sông thay vì đặt lại phòng khánh tiết khách sạn Grand."
+      },
+      {
+        "speaker": "Mark (US)",
+        "accent": "US",
+        "gender": "male",
+        "textEn": "Hmm, over two hundred employees have already RSVP'd, Claire, so a smaller hall wouldn't fit everyone comfortably. What if we switch from a three-course sit-down meal to a hot buffet? And we could definitely replace printed invitations with digital ones.",
+        "textVi": "Ừm, hơn 200 nhân viên đã xác nhận tham dự rồi Claire ạ, nên sảnh nhỏ hơn sẽ không đủ chỗ thoải mái. Hay là mình chuyển từ tiệc ngồi 3 món sang buffet nóng? Và mình hoàn toàn có thể thay thiệp mời in giấy bằng thiệp điện tử."
+      },
+      {
+        "speaker": "Claire (UK)",
+        "accent": "UK",
+        "gender": "female",
+        "textEn": "Going paperless with digital invitations is a no-brainer—I'm completely with you on that. I'm still hesitant about a buffet, though, because queues for food slow down the speeches. However, hiring a university jazz band instead of a celebrity DJ would save a fortune.",
+        "textVi": "Bỏ in giấy chuyển sang thiệp mời điện tử là quá hợp lý — tôi hoàn toàn đồng ý với anh điểm đó. Tuy nhiên tôi vẫn lăn tăn chuyện ăn buffet vì xếp hàng lấy đồ ăn làm chậm phần phát biểu. Bù lại, thuê ban nhạc jazz sinh viên thay vì DJ nổi tiếng sẽ tiết kiệm một khoản lớn."
+      },
+      {
+        "speaker": "Mark (US)",
+        "accent": "US",
+        "gender": "male",
+        "textEn": "You've got a point there—live student musicians actually create a classier vibe anyway, so let's book them. Tell you what, I'll ask the hotel caterer whether they can offer a simpler two-course menu within budget.",
+        "textVi": "Cô nói có lý đấy — nhạc công sinh viên biểu diễn sống thực ra còn tạo không khí sang trọng hơn, vậy chốt thuê họ nhé. Hay thế này, tôi sẽ hỏi bên bếp khách sạn xem họ có thể làm thực đơn 2 món gọn hơn trong tầm ngân sách không."
+      }
+    ],
+    "questions": [
+      {
+        "id": "w01-l02-q1",
+        "segmentIndex": 0,
+        "prompt": "What is included in the eighty-five-pound corporate room rate?",
+        "options": [
+          "Full English breakfast and airport transfer",
+          "Free Wi-Fi and late check-out",
+          "Evening meal and parking",
+          "Breakfast and laundry service"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "complimentary Wi-Fi and late check-out for eighty-five pounds",
+          "inAnswer": "Free Wi-Fi and late check-out"
+        },
+        "explainEn": "'Complimentary' means free of charge; breakfast is only included in the £95 standard rate.",
+        "explainVi": "'Complimentary' = 'Free' (miễn phí); gói 85 bảng không gồm bữa sáng mà gồm Wi-Fi và trả phòng muộn."
+      },
+      {
+        "id": "w01-l02-q2",
+        "segmentIndex": 1,
+        "prompt": "Who suggests moving the event to a smaller venue?",
+        "options": ["The woman (Claire) only", "The man (Mark) only", "Both speakers", "Neither speaker"],
+        "correctIndex": 0,
+        "explainEn": "Claire proposes hiring a smaller riverside venue, while Mark rejects it due to the 200 guests.",
+        "explainVi": "Chỉ Claire đề xuất thuê chỗ nhỏ hơn ven sông; Mark bác bỏ ngay vì đã có hơn 200 người đăng ký."
+      },
+      {
+        "id": "w01-l02-q3",
+        "segmentIndex": 2,
+        "prompt": "Who favours serving a buffet at the awards dinner?",
+        "options": ["The woman (Claire) only", "The man (Mark) only", "Both speakers", "Neither speaker"],
+        "correctIndex": 1,
+        "explainEn": "Mark proposes a hot buffet, whereas Claire says she is hesitant because food queues delay speeches.",
+        "explainVi": "Mark gợi ý buffet nóng, còn Claire phản đối nhẹ ('still hesitant') vì sợ xếp hàng làm trễ bài phát biểu."
+      },
+      {
+        "id": "w01-l02-q4",
+        "segmentIndex": 3,
+        "prompt": "Who agrees on sending digital invitations instead of printed cards?",
+        "options": ["The woman (Claire) only", "The man (Mark) only", "Both speakers", "Neither speaker"],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "I'm completely with you on that",
+          "inAnswer": "Both speakers"
+        },
+        "explainEn": "Mark suggests digital invitations and Claire replies 'I'm completely with you on that' (= Both).",
+        "explainVi": "Mark nêu ý tưởng thiệp điện tử và Claire đáp 'I'm completely with you on that' (hoàn toàn đồng tình) → Cả hai (Both)."
+      },
+      {
+        "id": "w01-l02-q5",
+        "segmentIndex": 4,
+        "prompt": "Who supports hiring a student jazz band for entertainment?",
+        "options": ["The woman (Claire) only", "The man (Mark) only", "Both speakers", "Neither speaker"],
+        "correctIndex": 2,
+        "paraphrase": {
+          "inText": "You've got a point there ... so let's book them",
+          "inAnswer": "Both speakers"
+        },
+        "explainEn": "Claire suggests the university jazz band and Mark agrees ('You've got a point there... let's book them').",
+        "explainVi": "Claire đề xuất ban nhạc jazz sinh viên và Mark tán thành ngay ('You've got a point there... let's book them') → Both."
+      },
+      {
+        "id": "w01-l02-q6",
+        "segmentIndex": 4,
+        "prompt": "What will Mark do next?",
+        "options": [
+          "Cancel the Grand Hotel booking",
+          "Negotiate a two-course menu with the caterer",
+          "Order paper programmes",
+          "Audition a celebrity DJ"
+        ],
+        "correctIndex": 1,
+        "paraphrase": {
+          "inText": "ask the hotel caterer whether they can offer a simpler two-course menu",
+          "inAnswer": "Negotiate a two-course menu with the caterer"
+        },
+        "explainEn": "At the end, Mark says he will ask the caterer about a simpler two-course menu within budget.",
+        "explainVi": "Cuối hội thoại, Mark chốt sẽ hỏi bên ẩm thực khách sạn về thực đơn 2 món gọn nhẹ vừa ngân sách."
+      }
+    ]
+  }
+}
