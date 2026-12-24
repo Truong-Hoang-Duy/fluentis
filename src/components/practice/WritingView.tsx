@@ -117,7 +117,7 @@ export function WritingView({
   const [draft, setDraft] = useState("");
   const [partsDraft, setPartsDraft] = useState<Record<string, string>>({});
   const [focusedPartId, setFocusedPartId] = useState<string>("");
-  const [showPromptVi, setShowPromptVi] = useState(false);
+  const [showPromptVi, setShowPromptVi] = useState(true);
   const [rightTab, setRightTab] = useState<"editor" | "grading">("editor");
   const [gradingTab, setGradingTab] = useState<"diff" | "upgrades" | "model">("diff");
   const [templateModalOpen, setTemplateModalOpen] = useState(false);
@@ -185,7 +185,7 @@ export function WritingView({
       setFocusedPartId(exercise.content.aptisParts[0].id);
     }
     setElapsedSec(0);
-    setShowPromptVi(false);
+    setShowPromptVi(true);
     setSubmitBanner(null);
     setSavedUpgradeIdx({});
     if (exercise.content.templateId) {
@@ -309,6 +309,7 @@ export function WritingView({
   const handleSubmitWriting = async () => {
     if (!exercise || submitting || liveStats.words < 10) return;
     setSubmitting(true);
+    setSubmitBanner("Đang lưu bài viết...");
     try {
       const res = await api.submitWriting({
         exerciseId: exercise.id,
@@ -320,7 +321,7 @@ export function WritingView({
         ...(rewriteOf ? { rewriteOf } : {}),
       });
       setSubmitBanner(
-        `Đã gửi ${rewriteOf ? "bản viết lại" : "bài"} (${res.submissionId}). Sang chat Antigravity gõ: "Chấm bài vừa nộp"!`
+        `Đã nộp bài (${res.submissionId})! Quay lại chat nhắn: "Chấm bài vừa nộp".`
       );
       setRewriteOf(null);
       await loadWriting();
@@ -864,18 +865,18 @@ export function WritingView({
                 />
               )}
 
-              <div className="flex items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2.5">
-                <span className="truncate text-[11.5px] text-[var(--ink-muted)]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2.5">
+                <span className="min-w-0 flex-1 truncate text-[11.5px] text-[var(--ink-muted)]">
                   {submitBanner ??
                     (isPending
-                      ? "Bài gần nhất đang chờ Antigravity chấm trong chat."
-                      : "Tự động lưu nháp · Gửi xong sang chat gõ 'Chấm bài vừa nộp'.")}
+                      ? 'Bài gần nhất đang chờ chấm — quay lại chat nhắn "Chấm bài vừa nộp".'
+                      : 'Tự lưu nháp · Viết xong bấm "Chấm bài" rồi nhắn trong chat.')}
                 </span>
 
                 <div className="flex shrink-0 items-center gap-2">
                   <button
                     type="button"
-                    disabled={!effectiveText}
+                    disabled={!effectiveText || submitting}
                     onClick={() => {
                       setDraft("");
                       setPartsDraft({});
@@ -890,7 +891,7 @@ export function WritingView({
                     onClick={handleSubmitWriting}
                     className="cursor-pointer rounded-lg bg-[var(--accent)] px-4 py-1.5 text-[12.5px] font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
                   >
-                    {submitting ? "Đang gửi..." : "Gửi Antigravity chấm"}
+                    {submitting ? "Đang lưu..." : "Chấm bài"}
                   </button>
                 </div>
               </div>
@@ -1033,7 +1034,7 @@ export function WritingView({
 
                 <div className="flex items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2">
                   <span className="text-[11px] text-[var(--ink-muted)]">
-                    Viết lại đúng bài này theo nhận xét — cách nhanh nhất để không lặp lại lỗi cũ.
+                    Viết lại đúng bài này theo nhận xét để sửa triệt để lỗi cũ.
                   </span>
                   <button
                     type="button"

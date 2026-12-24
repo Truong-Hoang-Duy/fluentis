@@ -2,7 +2,6 @@ import { useState } from "react";
 import { formatExamScoreFull } from "../../lib/examUtils";
 import type { CoachNote, ExamTrack, SubmissionRecord } from "../../types/vstep";
 import { BrandLogo } from "../common/BrandLogo";
-import { DualLangText } from "../common/DualLangText";
 import { IconCopy, IconRefresh } from "../common/Icons";
 import { Button } from "../ui/Primitives";
 
@@ -28,14 +27,11 @@ export function AntigravityPanel({
   syncing,
   activeExam,
   contextTitle,
-  contextPrompt,
   explainDefaultLang,
   pendingSubmissions,
   recentGraded,
-  coachNotes,
   onClose,
   onRefresh,
-  onOpenNoteDetail,
   onOpenSubmissionDetail,
   onToggleExplainDefault,
 }: AntigravityPanelProps) {
@@ -43,13 +39,15 @@ export function AntigravityPanel({
 
   if (!open) return null;
 
-  const latestNote = coachNotes[0] ?? null;
-
-  const handleCopyPrompt = async () => {
+  const handleCopyGradeCommand = async () => {
+    const text =
+      pendingSubmissions.length > 0
+        ? "Chấm bài vừa nộp giúp tôi và lưu kết quả vào hệ thống."
+        : `Hỗ trợ tôi bài đang học (${contextTitle}).`;
     try {
-      await navigator.clipboard.writeText(contextPrompt);
+      await navigator.clipboard.writeText(text);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
     }
@@ -57,25 +55,23 @@ export function AntigravityPanel({
 
   return (
     <div className="fixed inset-0 z-40 flex justify-end">
-      {/* Lớp mờ nhẹ bấm ra ngoài để đóng ngay */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-black/20 backdrop-blur-[1px] transition-opacity"
+        className="fixed inset-0 bg-black/25 backdrop-blur-[1px] transition-opacity"
       />
 
-      <aside className="relative z-50 flex h-full w-[330px] max-w-[90vw] flex-col justify-between border-l border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 shadow-2xl">
+      <aside className="relative z-50 flex h-full w-[350px] max-w-[92vw] flex-col justify-between border-l border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 shadow-2xl">
         <div className="thin-scroll flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-0.5">
-          {/* Header ngăn kéo */}
-          <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
+          {/* Header */}
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3">
             <div className="flex items-center gap-2.5">
               <BrandLogo size="sm" iconOnly />
               <div>
-                <h2 className="text-[13.5px] font-bold text-[var(--ink-primary)]">
-                  Fluentis · Gia Sư AI
+                <h2 className="text-[14px] font-bold text-[var(--ink-primary)]">
+                  Chấm bài
                 </h2>
-                <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
-                  <span>{syncing ? "Đang đồng bộ..." : `Chế độ chấm ${activeExam.name}`}</span>
+                <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+                  Chấm trực tiếp trong chat & lưu vào MongoDB
                 </div>
               </div>
             </div>
@@ -93,43 +89,44 @@ export function AntigravityPanel({
                 type="button"
                 onClick={onClose}
                 className="cursor-pointer rounded-md px-2 py-0.5 text-[14px] font-bold text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]"
-                title="Đóng ngăn kéo (Esc hoặc ])"
+                title="Đóng (Esc)"
               >
                 ✕
               </button>
             </div>
           </div>
 
-          {/* Ngữ cảnh bài đang mở */}
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-2.5">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-              Đang xem trên màn hình
-            </div>
-            <div className="mt-0.5 text-[12px] font-semibold text-[var(--ink-primary)]">
-              {contextTitle}
-            </div>
+          {/* Hướng dẫn 2 bước gọn */}
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/70 p-3 text-[12px] leading-relaxed text-[var(--ink-secondary)]">
+            <strong className="text-[var(--ink-primary)]">Cách chấm bài:</strong>
+            <br />
+            1. Làm bài Viết / Nói rồi bấm <strong>Nộp bài</strong>.
+            <br />
+            2. Quay lại chat và nhắn <strong>"Chấm bài vừa nộp"</strong> — kết quả, lỗi sai & bài
+            mẫu B2 sẽ tự lưu về đây.
           </div>
 
-          {/* Bài đang chờ chấm */}
+          {/* Bài chờ chấm */}
           <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-semibold text-[var(--ink-primary)]">
-                Bài chờ chấm trong chat
+              <span className="text-[12px] font-bold text-[var(--ink-primary)]">
+                Bài đang chờ chấm
               </span>
-              <span className="font-mono-num text-[11px] font-semibold text-[var(--gold)]">
+              <span className="font-mono-num text-[11px] font-bold text-[var(--gold)]">
                 {pendingSubmissions.length} bài
               </span>
             </div>
+
             {pendingSubmissions.length === 0 ? (
-              <p className="mt-1 text-[11.5px] text-[var(--ink-muted)]">
-                Nộp bài Viết / Nói rồi nhắn chat "Chấm bài vừa nộp".
+              <p className="mt-1.5 text-[12px] text-[var(--ink-muted)]">
+                Chưa có bài nào chờ chấm.
               </p>
             ) : (
               <div className="mt-2 space-y-1.5">
-                {pendingSubmissions.slice(0, 3).map((sub) => (
+                {pendingSubmissions.slice(0, 6).map((sub) => (
                   <div
                     key={sub.id}
-                    className="flex items-center justify-between rounded-lg bg-[var(--gold-soft)] px-2.5 py-1.5 text-[11.5px]"
+                    className="flex items-center justify-between rounded-lg bg-[var(--gold-soft)]/70 px-2.5 py-2 text-[11.5px]"
                   >
                     <span className="truncate font-medium text-[var(--ink-primary)]">
                       {sub.exerciseTitle}
@@ -143,36 +140,14 @@ export function AntigravityPanel({
             )}
           </div>
 
-          {/* Ghi chú mới nhất */}
-          {latestNote && (
-            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
-              <div className="mb-1.5 flex items-center justify-between gap-2">
-                <span className="truncate text-[12px] font-semibold text-[var(--ink-primary)]">
-                  {latestNote.titleVi}
-                </span>
-                <span className="shrink-0 rounded bg-[var(--accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent)]">
-                  {latestNote.badge}
-                </span>
-              </div>
-              <DualLangText
-                en={latestNote.summaryEn}
-                vi={latestNote.summaryVi}
-                defaultLang={explainDefaultLang}
-                compact
-                onOpenDetail={() => onOpenNoteDetail(latestNote)}
-                detailLabel="Xem chi tiết"
-              />
-            </div>
-          )}
-
-          {/* Đã chấm gần đây */}
+          {/* Bài đã chấm gần đây */}
           {recentGraded.length > 0 && (
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3">
-              <div className="text-[11.5px] font-semibold text-[var(--ink-secondary)]">
-                Kết quả đã chấm gần đây
+              <div className="text-[12px] font-bold text-[var(--ink-primary)]">
+                Bài đã chấm gần đây
               </div>
               <div className="mt-2 space-y-1.5">
-                {recentGraded.slice(0, 3).map((sub) => (
+                {recentGraded.slice(0, 6).map((sub) => (
                   <button
                     key={sub.id}
                     type="button"
@@ -201,9 +176,9 @@ export function AntigravityPanel({
             size="md"
             fullWidth
             leftIcon={<IconCopy />}
-            onClick={handleCopyPrompt}
+            onClick={() => void handleCopyGradeCommand()}
           >
-            {copied ? "Đã copy — dán vào chat!" : "Copy câu hỏi gửi Antigravity"}
+            {copied ? "Đã copy — dán vào chat!" : "Copy lệnh chấm bài"}
           </Button>
           <Button
             variant="secondary"
@@ -213,7 +188,7 @@ export function AntigravityPanel({
             leftIcon={<IconRefresh className={syncing ? "animate-spin" : ""} />}
             onClick={onRefresh}
           >
-            {syncing ? "Đang đồng bộ..." : "Làm mới dữ liệu (R)"}
+            {syncing ? "Đang làm mới..." : "Làm mới kết quả (R)"}
           </Button>
         </div>
       </aside>

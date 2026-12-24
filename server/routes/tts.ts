@@ -2,10 +2,8 @@ import { Hono } from "hono";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { eq } from "drizzle-orm";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
-import { db } from "../db/client";
-import { exercises } from "../db/schema";
+import { getCollections } from "../db/client";
 import { seedDatabaseIfEmpty } from "../db/seedData";
 
 const router = new Hono();
@@ -139,7 +137,8 @@ router.get("/tts/exercise/:id", async (c) => {
   const segQuery = c.req.query("segment");
   const rate = c.req.query("rate") || "0%";
 
-  const [ex] = await db.select().from(exercises).where(eq(exercises.id, id));
+  const col = await getCollections();
+  const ex = await col.exercises.findOne({ id });
   if (!ex) {
     return c.json({ error: "Không tìm thấy bài Listening" }, 404);
   }

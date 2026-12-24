@@ -13,6 +13,12 @@ description: Gia sư luyện thi trên Fluentis/ExamHub (ưu tiên Aptis ESOL B2
 - Tài sản dùng chung mọi kỳ thi: kho thẻ FSRS (`review_items`) và lỗi ngữ pháp G01–G11 (`grammar_error_logs`).
 - Luôn viết giải thích 2 bản: `EN` (ngắn) và `VI` (chi tiết).
 
+## Quy tắc dịch nghĩa & hiển thị ngôn ngữ (BẮT BUỘC)
+- **Dịch theo cụm từ đi cùng nhau & đúng ngữ cảnh — KHÔNG tách dịch máy móc từng từ lẻ:** Khi một từ nằm trong cụm cố định / thành ngữ / collocation (VD: `dress rehearsal` = *buổi tổng duyệt*, không tách dịch `dress` thành *váy/trang phục*; `get rid of` = *loại bỏ*; `free of charge` = *miễn phí*; `tight deadline` = *hạn chót gấp gáp*; `heavy traffic` = *kẹt xe*; `on duty` = *đang trực*), luôn ưu tiên giải nghĩa **cả cụm từ theo đúng ngữ cảnh câu** trước, nghĩa từ lẻ chỉ để tham khảo phụ.
+- Khi bổ sung bài mới có cụm từ/collocation dễ gây hiểu nhầm nếu dịch tách chữ, cập nhật thêm vào `CONTEXT_PHRASES` trong `server/db/commonEnViDict.ts` để khung tra từ eJOY tự nhận diện cả cụm khi người học bấm vào bất kỳ từ nào trong cụm.
+- **Tiêu đề & thuật ngữ tiếng Việt dễ hiểu, ngắn gọn (≤ 55 ký tự):** Dùng tiếng Việt đời thường (*Cụm từ đi cùng nhau*, *Nối từ cùng nghĩa*, *Câu lạc bộ*...) thay vì thuật ngữ hàn lâm hoặc viết tắt rườm rà (*Kết hợp từ*, *Collocation* đứng một mình, *CLB*).
+- **Dịch câu phải sát 100% câu tiếng Anh đang hiển thị:** Không thêm ý không có trong câu gốc, không lặp lại nghĩa từ đơn đã hiện ở dòng trên, không chèn cụm tiếng Anh khác vào phần ghi chú ngay dưới câu ví dụ.
+
 ## Lệnh đồng bộ Web ↔ Antigravity
 Chạy tại thư mục dự án:
 1. `pnpm vstep status` — kỳ thi active, **ngày học hiện tại** (tự chuyển theo lịch), lỗi G01–G11 chưa khắc phục, **`contentStock`** (số bài CHƯA làm theo kỹ năng + số từ mới chưa học).
@@ -73,8 +79,8 @@ Payload: `submissionId`, `score` (theo thang kỳ thi), `cefrLevel?`, `summaryEn
 `slot`: morning (vocab, grammar, listening) · afternoon (reading, writing) · evening (speaking). `level`: A2/B1/B2/C1.
 
 ### `content` theo kỹ năng
-- **Gói từ mới** (`skill: "vocab"`): `{ "wordList": [{ "id", "term", "pos", "meaningVi", "exampleEn", "a2Equivalent"?, "collocation"?, "exampleVi"? }] }`. Không trùng từ đã có (app tự bỏ qua từ trùng). Câu ví dụ tự nhiên, ngắn, đúng nghĩa B1–B2.
-- **Bộ nối từ Core** (`skill: "vocab"`): `{ "matchingSets": [{ "id", "taskTitle" (duy nhất), "instructionVi", "wordBank": [10 từ], "pairs": [5 × { "id", "prompt", "correctWord", "explainEn", "explainVi" }] }] }` — loại: đồng nghĩa, định nghĩa, collocation, điền câu.
+- **Gói từ mới** (`skill: "vocab"`): `{ "wordList": [{ "id", "term", "pos", "phonetic" (IPA Anh-Anh, VD "/ˈded.laɪn/"), "meaningVi", "exampleEn", "a2Equivalent"?, "collocation"?, "exampleVi"? }] }`. Không trùng từ đã có (app tự bỏ qua từ trùng). Câu ví dụ tự nhiên, ngắn, đúng nghĩa B1–B2.
+- **Bộ nối từ Core** (`skill: "vocab"`): `{ "matchingSets": [{ "id", "taskTitle" (duy nhất, ngắn gọn ≤ 45 ký tự), "instructionVi", "wordBank": [10 từ], "wordBankVi": { "<từ>": "<nghĩa tiếng Việt ngắn gọn>" }, "pairs": [5 × { "id", "prompt", "promptVi" (dịch tiếng Việt giữ nguyên chỗ trống `_______`), "correctWord", "explainEn", "explainVi" }] }] }` — loại: nối từ cùng nghĩa, nối từ với nghĩa tương ứng, ghép cụm từ đi cùng nhau, điền từ vào câu. **Mọi `title` bài tập ngắn gọn (≤ 55 ký tự), dùng tiếng Việt tự nhiên, dễ hiểu** (tránh dài dòng gây cắt chữ `...`, tránh thuật ngữ học thuật hoặc viết tắt khó hiểu như "Kết hợp từ", "Collocation", "CLB").
 - **Bộ Core Grammar** (`skill: "grammar"`): `{ "mcqItems": [10 × { "id", "code": "G01"…"G11", "isDialogue"?, "prompt" (có "_______"), "options": [3 phương án], "correctIndex": 0|1|2, "explainEn", "explainVi" }] }` — chỉ MỘT đáp án đúng, phương án nhiễu hợp lý.
 - **Bài sửa lỗi câu** (`skill: "grammar"`, tuỳ chọn): `{ "drills": [{ "id", "code", "wrong", "fixed", "bugToken", "fixOptions": [3], "correctOptionIndex", "explainEn", "explainVi" }] }`.
 - **Listening** (`skill: "listening"`, đặt `"audioUrl": "/api/tts/exercise/<id>"`): `{ "maxExamPlays": 2, "accentNoteVi"?, "segments": [{ "speaker", "accent": "UK"|"AU"|"US", "gender": "female"|"male", "textEn", "textVi" }], "dictationIndices"?: [0,1], "questions": [5–8 × { "id", "segmentIndex", "prompt", "options": [3–4], "correctIndex", "paraphrase"?: { "inText", "inAnswer" }, "explainEn", "explainVi" }] }` — có bẫy đổi ý, trộn giọng (đa số UK).

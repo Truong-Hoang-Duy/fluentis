@@ -6,6 +6,8 @@ import { pickNextExercise, staleContentNoticeVi } from "../../lib/exercisePicker
 import type { ExamTrack } from "../../types/vstep";
 import { DualLangText } from "../common/DualLangText";
 import { IconVolume } from "../common/Icons";
+import { ClickableEnglishText } from "../common/WordLookup";
+import { QuestionDocLinkBar } from "../guide/GrammarReferenceDrawer";
 
 interface ReadingViewProps {
   currentDay: number;
@@ -44,9 +46,19 @@ function renderContextualParagraph(
   clozeMode: boolean,
   revealedSet: Set<string>,
   activePhrase: string | null,
-  onSelectPhrase: (p: string) => void
+  onSelectPhrase: (p: string) => void,
+  sourceMeta?: { exerciseId?: string; title?: string }
 ) {
-  if (phrases.length === 0) return text;
+  if (phrases.length === 0) {
+    return (
+      <ClickableEnglishText
+        text={text}
+        sourceExerciseId={sourceMeta?.exerciseId}
+        sourceTitle={sourceMeta?.title}
+        skill="reading"
+      />
+    );
+  }
   const escaped = [...phrases]
     .sort((a, b) => b.length - a.length)
     .map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
@@ -55,7 +67,18 @@ function renderContextualParagraph(
 
   return parts.map((part, idx) => {
     const matched = phrases.find((p) => p.toLowerCase() === part.toLowerCase());
-    if (!matched) return <span key={idx}>{part}</span>;
+    if (!matched) {
+      return (
+        <ClickableEnglishText
+          key={idx}
+          text={part}
+          sentenceEn={text}
+          sourceExerciseId={sourceMeta?.exerciseId}
+          sourceTitle={sourceMeta?.title}
+          skill="reading"
+        />
+      );
+    }
 
     const isRevealed = !clozeMode || revealedSet.has(matched.toLowerCase());
     const isActive = activePhrase?.toLowerCase() === matched.toLowerCase();
@@ -410,17 +433,17 @@ export function ReadingView({
         <div className="flex min-h-0 flex-1 flex-col gap-2.5 lg:overflow-hidden">
           <div className="grid min-h-0 flex-1 grid-cols-1 gap-3.5 lg:grid-cols-12 lg:overflow-hidden">
             {/* Khung Trái (6/12): Đoạn văn */}
-            <div className="card-elevated flex min-h-0 flex-col justify-between rounded-2xl p-4 lg:col-span-6">
-              <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-2.5">
+            <div className="card-elevated flex min-h-0 min-w-0 flex-col justify-between overflow-hidden rounded-2xl p-4 lg:col-span-6">
+              <div className="flex shrink-0 flex-col gap-2 border-b border-[var(--border-hairline)] pb-2.5">
                 <div className="min-w-0">
-                  <h2 className="truncate text-[14.5px] font-bold text-[var(--ink-primary)]">
+                  <h2 className="text-[14.5px] font-bold leading-snug text-[var(--ink-primary)]">
                     {passage.title}
                   </h2>
-                  <div className="text-[11px] text-[var(--ink-muted)]">
-                    {passage.part} · Bôi đen từ/cụm lạ để lưu vào Kho Luyện Lại
+                  <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+                    {passage.part} · Bấm từ để tra nghĩa hoặc bôi đen cụm lạ để lưu vào Kho Luyện Lại
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {paragraphs.map((p, idx) => (
                     <button
                       key={p.id}
@@ -429,7 +452,7 @@ export function ReadingView({
                       className={`cursor-pointer rounded-md px-2.5 py-1 text-[11.5px] font-semibold transition ${
                         idx === paraIndex
                           ? "bg-[var(--accent)] text-white"
-                          : "bg-[var(--bg-subtle)] text-[var(--ink-secondary)]"
+                          : "bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                       }`}
                     >
                       {p.label}
@@ -440,12 +463,19 @@ export function ReadingView({
 
               <div
                 onMouseUp={handleTextSelection}
-                className="thin-scroll my-3 flex-1 overflow-y-auto pr-1"
+                className="thin-scroll my-3 min-h-0 flex-1 overflow-y-auto pr-1"
               >
                 <p className="text-[14.5px] leading-[1.85] text-[var(--ink-primary)]">
-                  {submitted && currentQ
-                    ? renderEvidenceParagraph(currentPara.textEn, currentQ.evidence)
-                    : currentPara.textEn}
+                  {submitted && currentQ ? (
+                    renderEvidenceParagraph(currentPara.textEn, currentQ.evidence)
+                  ) : (
+                    <ClickableEnglishText
+                      text={currentPara.textEn}
+                      sourceExerciseId={passage.id}
+                      sourceTitle={passage.title}
+                      skill="reading"
+                    />
+                  )}
                 </p>
 
                 {/* CHỈ HIỆN DỊCH ĐOẠN VĂN SAU KHI ĐÃ NỘP BÀI (Ẩn hoàn toàn lúc đang làm!) */}
@@ -607,12 +637,23 @@ export function ReadingView({
                     })}
 
                     {submitted && (
-                      <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
+                      <div className="space-y-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-3">
                         <DualLangText
                           en={passage.content.orderingTask.explainEn}
                           vi={passage.content.orderingTask.explainVi}
                           defaultLang={explainDefaultLang}
                           compact
+                        />
+                        <QuestionDocLinkBar
+                          compact
+                          input={{
+                            code: "G04",
+                            topicId: "G04-articles-chain",
+                            prompt: passage.content.orderingTask.firstSentenceFixed,
+                            explainEn: passage.content.orderingTask.explainEn,
+                            explainVi: passage.content.orderingTask.explainVi,
+                            skill: "reading",
+                          }}
                         />
                       </div>
                     )}
@@ -720,6 +761,17 @@ export function ReadingView({
                           en={currentQ.explainEn}
                           vi={currentQ.explainVi}
                           defaultLang={explainDefaultLang}
+                        />
+                        <QuestionDocLinkBar
+                          compact
+                          input={{
+                            prompt: currentQ.prompt,
+                            options: currentQ.options,
+                            answer: currentQ.options[currentQ.correctIndex],
+                            explainEn: currentQ.explainEn,
+                            explainVi: currentQ.explainVi,
+                            skill: "reading",
+                          }}
                         />
                       </div>
                     )}
@@ -849,7 +901,8 @@ export function ReadingView({
                       clozeMode,
                       revealedPhrases,
                       activePhrase,
-                      handleSelectContextualPhrase
+                      handleSelectContextualPhrase,
+                      { exerciseId: passage.id, title: passage.title }
                     )}
                   </p>
                   {showTranslation && (

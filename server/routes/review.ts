@@ -1,47 +1,15 @@
 import { Hono } from "hono";
-import { and, asc, desc, eq, lte } from "drizzle-orm";
 import { createEmptyCard, fsrs, Rating, type Card } from "ts-fsrs";
 import { z } from "zod";
-import { db } from "../db/client";
-import {
-  coachNotes,
-  examDailyPlans,
-  examTracks,
-  grammarErrorLogs,
-  learnerProfile,
-  reviewItems,
-  submissions,
-} from "../db/schema";
+import { getCollections } from "../db/client";
+import type { ReviewItemDoc } from "../db/schema";
 import { getActiveExamTrack, recordStudyProgress } from "../db/examHelpers";
 import { seedDatabaseIfEmpty } from "../db/seedData";
 
 const router = new Hono();
 const scheduler = fsrs();
 
-/** Thẻ sửa lỗi nhớ vững ít nhất chừng này ngày (độ ổn định FSRS) → coi lỗi gốc là đã khắc phục. */
 const RESOLVE_STABILITY_DAYS = 14;
-
-/**
- * Đồng bộ trạng thái "đã khắc phục" của lỗi ngữ pháp gốc theo thẻ FSRS tương ứng.
- * Thẻ và lỗi gốc được nối với nhau qua mã lỗi + câu sai (front.prompt = wrongSentence).
- */
-async function setLinkedErrorResolved(
-  row: typeof reviewItems.$inferSelect,
-  resolved: boolean
-) {
-  if (row.itemType !== "grammar" || !row.grammarCode) return;
-  const front = safeJson<{ prompt?: string }>(row.frontJson, {});
-  if (!front.prompt) return;
-  await db
-    .update(grammarErrorLogs)
-    .set({ resolved: resolved ? 1 : 0 })
-    .where(
-      and(
-        eq(grammarErrorLogs.code, row.grammarCode),
-        eq(grammarErrorLogs.wrongSentence, front.prompt)
-      )
-    );
-}
 
 function safeJson<T>(raw: string | null | undefined, fallback: T): T {
   if (!raw) return fallback;
@@ -50,6 +18,17 @@ function safeJson<T>(raw: string | null | undefined, fallback: T): T {
   } catch {
     return fallback;
   }
+}
+
+async function setLinkedErrorResolved(row: ReviewItemDoc, resolved: boolean) {
+  if (row.itemType !== "grammar" || !row.grammarCode) return;
+  const front = safeJson<{ prompt?: string }>(row.frontJson, {});
+  if (!front.prompt) return;
+  const col = await getCollections();
+  await col.grammarErrorLogs.updateMany(
+    { code: row.grammarCode, wrongSentence: front.prompt },
+    { $set: { resolved: resolved ? 1 : 0 } }
+  );
 }
 
 function formatIntervalVi(nextDate: Date, now: Date): string {
@@ -63,14 +42,12 @@ function formatIntervalVi(nextDate: Date, now: Date): string {
 
 router.get("/practice/review", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const nowIso = new Date().toISOString();
 
-  const allRows = await db
-    .select()
-    .from(reviewItems)
-    .orderBy(reviewItems.nextReviewAt);
+  const allRows = await col.reviewItems.find({}).sort({ nextReviewAt: 1 }).toArray();
 
-  const mapItem = (r: (typeof allRows)[number]) => ({
+  const mapped = allRows.map((r) => ({
     id: r.id,
     itemType: r.itemType as "vocab" | "grammar" | "upgrade" | "mistake",
     skill: r.skill,
@@ -84,9 +61,8 @@ router.get("/practice/review", async (c) => {
     nextReviewAt: r.nextReviewAt,
     isDue: r.nextReviewAt <= nowIso,
     createdAt: r.createdAt,
-  });
+  }));
 
-  const mapped = allRows.map(mapItem);
   const dueItems = mapped.filter((i) => i.isDue);
   const upcomingItems = mapped.filter((i) => !i.isDue);
 
@@ -105,12 +81,12 @@ router.get("/practice/review", async (c) => {
 const reviewAnswerSchema = z.object({
   id: z.string().min(1),
   rating: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
-  // Giữ để tương thích ngược — phút học nay do đồng hồ học phía trình duyệt đo
   addMinutes: z.number().int().min(0).max(15).default(0),
 });
 
 router.post("/practice/review-answer", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const body = await c.req.json();
   const parsed = reviewAnswerSchema.safeParse(body);
   if (!parsed.success) {
@@ -118,7 +94,7 @@ router.post("/practice/review-answer", async (c) => {
   }
 
   const { id, rating } = parsed.data;
-  const [row] = await db.select().from(reviewItems).where(eq(reviewItems.id, id));
+  const row = await col.reviewItems.findOne({ id });
   if (!row) {
     return c.json({ error: "Không tìm thấy thẻ luyện lại" }, 404);
   }
@@ -143,15 +119,16 @@ router.post("/practice/review-answer", async (c) => {
   const nextCard = outcome.card;
   const nextIso = nextCard.due.toISOString();
 
-  await db
-    .update(reviewItems)
-    .set({
-      fsrsStateJson: JSON.stringify(nextCard),
-      nextReviewAt: nextIso,
-    })
-    .where(eq(reviewItems.id, id));
+  await col.reviewItems.updateOne(
+    { id },
+    {
+      $set: {
+        fsrsStateJson: JSON.stringify(nextCard),
+        nextReviewAt: nextIso,
+      },
+    }
+  );
 
-  // Lỗi ngữ pháp gốc: nhớ vững ≥ 14 ngày → đã khắc phục; chấm "Quên" → mở lại lỗi
   let errorResolved: boolean | null = null;
   if (row.itemType === "grammar") {
     if (rating === 1) {
@@ -163,13 +140,11 @@ router.post("/practice/review-answer", async (c) => {
     }
   }
 
-  // Quét sạch thẻ đến hạn → đánh dấu xong Buổi Tối (không cộng phút: đồng hồ học tự đo)
   const { track } = await getActiveExamTrack();
-  const remainingDue = await db
-    .select({ id: reviewItems.id })
-    .from(reviewItems)
-    .where(lte(reviewItems.nextReviewAt, now.toISOString()));
-  if (remainingDue.length === 0) {
+  const remainingDueCount = await col.reviewItems.countDocuments({
+    nextReviewAt: { $lte: now.toISOString() },
+  });
+  if (remainingDueCount === 0) {
     await recordStudyProgress({
       examId: track.id,
       dayNumber: track.currentDay,
@@ -189,27 +164,30 @@ router.post("/practice/review-answer", async (c) => {
 
 router.delete("/practice/review/:id", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const id = c.req.param("id");
-  const [row] = await db.select().from(reviewItems).where(eq(reviewItems.id, id));
-  // Bạn tự xác nhận "đã thuộc hẳn" → lỗi gốc của thẻ sửa lỗi được tính là đã khắc phục
+  const row = await col.reviewItems.findOne({ id });
   if (row) await setLinkedErrorResolved(row, true);
-  await db.delete(reviewItems).where(eq(reviewItems.id, id));
+  await col.reviewItems.deleteOne({ id });
   return c.json({ ok: true });
 });
 
 router.get("/export/backup", async (c) => {
   await seedDatabaseIfEmpty();
-  const [profile] = await db.select().from(learnerProfile).where(eq(learnerProfile.id, 1));
-  const tracks = await db.select().from(examTracks).orderBy(asc(examTracks.sortOrder));
-  const plans = await db.select().from(examDailyPlans).orderBy(asc(examDailyPlans.dayNumber));
-  const subs = await db.select().from(submissions).orderBy(desc(submissions.createdAt));
-  const errors = await db.select().from(grammarErrorLogs).orderBy(desc(grammarErrorLogs.createdAt));
-  const reviews = await db.select().from(reviewItems).orderBy(desc(reviewItems.createdAt));
-  const notes = await db.select().from(coachNotes).orderBy(desc(coachNotes.createdAt));
+  const col = await getCollections();
+  const [profile, tracks, plans, subs, errors, reviews, notes] = await Promise.all([
+    col.learnerProfile.findOne({ id: 1 }),
+    col.examTracks.find({}).sort({ sortOrder: 1 }).toArray(),
+    col.examDailyPlans.find({}).sort({ dayNumber: 1 }).toArray(),
+    col.submissions.find({}).sort({ createdAt: -1 }).toArray(),
+    col.grammarErrorLogs.find({}).sort({ createdAt: -1 }).toArray(),
+    col.reviewItems.find({}).sort({ createdAt: -1 }).toArray(),
+    col.coachNotes.find({}).sort({ createdAt: -1 }).toArray(),
+  ]);
 
   const payload = {
     exportedAt: new Date().toISOString(),
-    app: "ExamHub Multi-Exam (Aptis · VSTEP · IELTS)",
+    app: "Fluentis Aptis ESOL B2 (MongoDB)",
     profile,
     examTracks: tracks,
     examDailyPlans: plans,
@@ -223,7 +201,7 @@ router.get("/export/backup", async (c) => {
     status: 200,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Content-Disposition": `attachment; filename="examhub-backup-${new Date().toISOString().slice(0, 10)}.json"`,
+      "Content-Disposition": `attachment; filename="fluentis-backup-${new Date().toISOString().slice(0, 10)}.json"`,
     },
   });
 });

@@ -1,17 +1,7 @@
 import { Hono } from "hono";
-import { and, asc, desc, eq, lte, sql } from "drizzle-orm";
 import { z } from "zod";
-import { db } from "../db/client";
-import {
-  coachNotes,
-  examDailyPlans,
-  examTracks,
-  exercises,
-  grammarErrorLogs,
-  learnerProfile,
-  reviewItems,
-  submissions,
-} from "../db/schema";
+import { getCollections } from "../db/client";
+import type { ExamDailyPlanDoc } from "../db/schema";
 import {
   ensureDailyPlansForTrack,
   getActiveExamTrack,
@@ -21,7 +11,7 @@ import {
 } from "../db/examHelpers";
 import { attemptOf, computeContentStock, getAttemptMap } from "../db/contentHelpers";
 import { seedDatabaseIfEmpty } from "../db/seedData";
-import type { GrammarCode } from "../../src/types/vstep";
+import type { ContextualReviewSummary, GrammarCode, SkillType } from "../../src/types/vstep";
 
 const router = new Hono();
 
@@ -34,9 +24,7 @@ function safeJsonParse<T>(str: string | null | undefined, fallback: T): T {
   }
 }
 
-type PlanRow = typeof examDailyPlans.$inferSelect;
-
-function isPlanActive(p: PlanRow | undefined): boolean {
+function isPlanActive(p: ExamDailyPlanDoc | undefined): boolean {
   if (!p) return false;
   return (
     p.morningStatus !== "pending" ||
@@ -48,25 +36,23 @@ function isPlanActive(p: PlanRow | undefined): boolean {
 
 router.get("/dashboard", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
 
   const requestedExamId = c.req.query("examId");
   const todayStr = resolveTodayStr(c.req.query("today"));
   const { profile: profileRow, track: rawActiveExam } = await getActiveExamTrack(requestedExamId);
 
-  // Tự chuyển ngày học theo lịch (không còn phụ thuộc vào việc nhớ bấm ‹ ›)
   const activeExam = await syncTrackDayWithCalendar(rawActiveExam, todayStr);
-
   await ensureDailyPlansForTrack(activeExam.id, activeExam.totalDays, activeExam.examFamily);
 
-  const trackRows = await db.select().from(examTracks).orderBy(asc(examTracks.sortOrder));
-  const everyPlanRow = await db
-    .select()
-    .from(examDailyPlans)
-    .orderBy(asc(examDailyPlans.dayNumber));
+  const [trackRows, everyPlanRow, allExerciseRows, attemptMap] = await Promise.all([
+    col.examTracks.find({}).sort({ sortOrder: 1 }).toArray(),
+    col.examDailyPlans.find({}).sort({ dayNumber: 1 }).toArray(),
+    col.exercises.find({}).toArray(),
+    getAttemptMap(),
+  ]);
 
-  const allExerciseRows = await db.select().from(exercises);
   const exerciseMap = new Map(allExerciseRows.map((e) => [e.id, e]));
-  const attemptMap = await getAttemptMap();
 
   const examTracksSummary = trackRows.map((t) => {
     const tPlans = everyPlanRow.filter((p) => p.examId === t.id);
@@ -91,7 +77,6 @@ router.get("/dashboard", async (c) => {
   const todayPlanRow =
     allPlanRows.find((p) => p.dayNumber === currentDay) ?? allPlanRows[0];
 
-  // Bài gợi ý cho hôm nay: bài gắn đúng ngày → nếu không có, các bài CHƯA làm (không lặp bài cũ)
   const examExercises = allExerciseRows
     .filter((e) => e.examId === activeExam.id && e.slot !== "diagnostic")
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
@@ -100,45 +85,103 @@ router.get("/dashboard", async (c) => {
     todayExRows = examExercises.filter((e) => attemptOf(attemptMap, e.id).count === 0).slice(0, 6);
   }
 
-  const pendingSubRows = await db
-    .select()
-    .from(submissions)
-    .where(
-      and(
-        eq(submissions.examId, activeExam.id),
-        eq(submissions.status, "pending_grading")
-      )
-    )
-    .orderBy(desc(submissions.createdAt))
-    .limit(10);
-
-  const gradedSubRows = await db
-    .select()
-    .from(submissions)
-    .where(
-      and(
-        eq(submissions.examId, activeExam.id),
-        eq(submissions.status, "graded")
-      )
-    )
-    .orderBy(desc(submissions.gradedAt))
-    .limit(6);
-
   const nowIso = new Date().toISOString();
-  const dueReviewRows = await db
-    .select({ count: sql<number>`count(*)` })
-    .from(reviewItems)
-    .where(lte(reviewItems.nextReviewAt, nowIso));
+  const [
+    pendingSubRows,
+    gradedSubRows,
+    dueReviewCount,
+    totalReviewCards,
+    errorRows,
+    noteRows,
+    contentStock,
+  ] = await Promise.all([
+    col.submissions
+      .find({ examId: activeExam.id, status: "pending_grading" })
+      .sort({ createdAt: -1 })
+      .limit(10)
+      .toArray(),
+    col.submissions
+      .find({ examId: activeExam.id, status: "graded" })
+      .sort({ gradedAt: -1 })
+      .limit(6)
+      .toArray(),
+    col.reviewItems.countDocuments({ nextReviewAt: { $lte: nowIso } }),
+    col.reviewItems.countDocuments({}),
+    col.grammarErrorLogs.find({}).sort({ createdAt: -1 }).toArray(),
+    col.coachNotes
+      .find({ examId: activeExam.id })
+      .sort({ createdAt: -1 })
+      .limit(6)
+      .toArray(),
+    computeContentStock(activeExam.id, attemptMap),
+  ]);
 
-  const totalReviewRows = await db
-    .select({ count: sql<number>`count(*)` })
-    .from(reviewItems);
+  // Tổng hợp trạng thái Luyện đề ↔ Ôn bài cũ theo ngữ cảnh cho màn Đang học
+  const trackSubRows = await col.submissions
+    .find({})
+    .sort({ createdAt: -1 })
+    .limit(250)
+    .toArray();
 
-  // Lỗi ngữ pháp: đếm cả lỗi CHƯA khắc phục lẫn ĐÃ khắc phục (thẻ FSRS nhớ vững ≥ 14 ngày)
-  const errorRows = await db
-    .select()
-    .from(grammarErrorLogs)
-    .orderBy(desc(grammarErrorLogs.createdAt));
+  const reviewableSkills = new Set(["reading", "listening", "grammar", "vocab"]);
+  const lastPracticeByEx = new Map<string, string>();
+  const lastReviewByEx = new Map<string, string>();
+  let practicedTodayCount = 0;
+  let reviewedTodayCount = 0;
+
+  for (const s of trackSubRows) {
+    if (s.slot === "diagnostic") continue;
+    const ans = safeJsonParse<{ mode?: string }>(s.userAnswerJson, {});
+    const mode = ans.mode ?? "practice";
+    const createdDay = s.createdAt.slice(0, 10);
+
+    if (mode === "contextual_review" || mode === "reread") {
+      if (createdDay === todayStr) reviewedTodayCount += 1;
+      const prev = lastReviewByEx.get(s.exerciseId);
+      if (!prev || s.createdAt > prev) lastReviewByEx.set(s.exerciseId, s.createdAt);
+      continue;
+    }
+
+    if (mode === "dictation") continue;
+
+    const ex = exerciseMap.get(s.exerciseId);
+    if (!ex || ex.slot === "diagnostic" || !reviewableSkills.has(ex.skill)) continue;
+
+    if (createdDay === todayStr) practicedTodayCount += 1;
+    const prev = lastPracticeByEx.get(s.exerciseId);
+    if (!prev || s.createdAt > prev) lastPracticeByEx.set(s.exerciseId, s.createdAt);
+  }
+
+  const completedEntries = Array.from(lastPracticeByEx.entries())
+    .map(([exId, lastPracticeAt]) => {
+      const ex = exerciseMap.get(exId)!;
+      const lastReviewAt = lastReviewByEx.get(exId) ?? null;
+      const needsReview = !lastReviewAt || lastPracticeAt > lastReviewAt;
+      // Ưu tiên bài Đọc & Nghe trước vì có đoạn văn đầy đủ nhất để rút từ ngữ cảnh
+      const skillPriority =
+        ex.skill === "reading" ? 3 : ex.skill === "listening" ? 2 : 1;
+      return { ex, lastPracticeAt, needsReview, skillPriority };
+    })
+    .sort((a, b) => {
+      if (a.needsReview !== b.needsReview) return a.needsReview ? -1 : 1;
+      if (a.lastPracticeAt.slice(0, 10) === b.lastPracticeAt.slice(0, 10)) {
+        if (a.skillPriority !== b.skillPriority) return b.skillPriority - a.skillPriority;
+      }
+      return b.lastPracticeAt.localeCompare(a.lastPracticeAt);
+    });
+
+  const unreviewedEntries = completedEntries.filter((e) => e.needsReview);
+  const topPick = unreviewedEntries[0] ?? completedEntries[0] ?? null;
+
+  const contextualReview: ContextualReviewSummary = {
+    completedCount: completedEntries.length,
+    unreviewedCount: unreviewedEntries.length,
+    recommendedExerciseId: topPick?.ex.id ?? null,
+    recommendedTitle: topPick?.ex.title ?? null,
+    recommendedSkill: (topPick?.ex.skill as SkillType | undefined) ?? null,
+    practicedTodayCount,
+    reviewedTodayCount,
+  };
 
   const errorAgg = new Map<
     string,
@@ -195,15 +238,7 @@ router.get("/dashboard", async (c) => {
     0
   );
 
-  const noteRows = await db
-    .select()
-    .from(coachNotes)
-    .where(eq(coachNotes.examId, activeExam.id))
-    .orderBy(desc(coachNotes.createdAt))
-    .limit(6);
-
-  // Mục tiêu phút/ngày = cường độ bạn chọn (120 / 90 / 45). "Overdrive" = vượt mục tiêu đó.
-  const floorMin = profileRow?.dailyFloorMinutes ?? 120;
+  const floorMin = profileRow?.dailyFloorMinutes ?? 30;
   let overdriveDays = 0;
   let totalMinutes = 0;
   let activeDaysCount = 0;
@@ -216,7 +251,6 @@ router.get("/dashboard", async (c) => {
     }
   }
 
-  // Chuỗi ngày học LIÊN TIẾP (hôm nay chưa học thì chưa làm đứt chuỗi)
   const planByDay = new Map(allPlanRows.map((p) => [p.dayNumber, p]));
   let streakDays = 0;
   let cursor = currentDay;
@@ -226,9 +260,7 @@ router.get("/dashboard", async (c) => {
     cursor -= 1;
   }
 
-  const contentStock = await computeContentStock(activeExam.id, attemptMap);
-
-  const mapPlan = (p: PlanRow) => ({
+  const mapPlan = (p: ExamDailyPlanDoc) => ({
     examId: p.examId,
     dayNumber: p.dayNumber,
     phase: p.phase,
@@ -272,7 +304,7 @@ router.get("/dashboard", async (c) => {
     activeExam: activeExamFull,
     examTracks: examTracksSummary,
     globalTotalMinutes,
-    totalReviewCards: Number(totalReviewRows[0]?.count ?? 0),
+    totalReviewCards,
     profile: {
       id: profileRow.id,
       activeExamId: activeExam.id,
@@ -313,7 +345,7 @@ router.get("/dashboard", async (c) => {
     })),
     pendingSubmissions: pendingSubRows.map(mapSub),
     recentGraded: gradedSubRows.map(mapSub),
-    dueReviewCount: Number(dueReviewRows[0]?.count ?? 0),
+    dueReviewCount,
     streakDays,
     activeDaysCount,
     overdriveDays,
@@ -321,6 +353,7 @@ router.get("/dashboard", async (c) => {
     topGrammarWeaknesses,
     grammarErrorTotals: { unresolved: unresolvedErrorTotal, resolved: resolvedErrorTotal },
     contentStock,
+    contextualReview,
     calendarToday: todayStr,
     coachNotes: noteRows,
   });
@@ -338,6 +371,7 @@ const dailyPatchSchema = z.object({
 
 router.patch("/daily/:day", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const day = Number(c.req.param("day"));
   const body = await c.req.json();
   const parsed = dailyPatchSchema.safeParse(body);
@@ -350,16 +384,7 @@ router.patch("/daily/:day", async (c) => {
     return c.json({ error: `Ngày không hợp lệ (1–${track.totalDays})` }, 400);
   }
 
-  const [existing] = await db
-    .select()
-    .from(examDailyPlans)
-    .where(
-      and(
-        eq(examDailyPlans.examId, track.id),
-        eq(examDailyPlans.dayNumber, day)
-      )
-    );
-
+  const existing = await col.examDailyPlans.findOne({ examId: track.id, dayNumber: day });
   if (!existing) {
     return c.json({ error: "Không tìm thấy kế hoạch ngày" }, 404);
   }
@@ -374,33 +399,41 @@ router.patch("/daily/:day", async (c) => {
   const allDone =
     nextMorning !== "pending" && nextAfternoon !== "pending" && nextEvening !== "pending";
 
-  await db
-    .update(examDailyPlans)
-    .set({
-      morningStatus: nextMorning,
-      afternoonStatus: nextAfternoon,
-      eveningStatus: nextEvening,
-      liteMode: data.liteMode !== undefined ? (data.liteMode ? 1 : 0) : existing.liteMode,
-      minutesSpent: nextMinutes,
-      bonusDrills: nextBonus,
-      completedAt: allDone ? existing.completedAt ?? new Date().toISOString() : null,
-    })
-    .where(eq(examDailyPlans.id, existing.id));
+  await col.examDailyPlans.updateOne(
+    { id: existing.id },
+    {
+      $set: {
+        morningStatus: nextMorning,
+        afternoonStatus: nextAfternoon,
+        eveningStatus: nextEvening,
+        liteMode: data.liteMode !== undefined ? (data.liteMode ? 1 : 0) : existing.liteMode,
+        minutesSpent: nextMinutes,
+        bonusDrills: nextBonus,
+        completedAt: allDone ? existing.completedAt ?? new Date().toISOString() : null,
+      },
+    }
+  );
 
-  return c.json({ ok: true, examId: track.id, dayNumber: day, minutesSpent: nextMinutes, bonusDrills: nextBonus });
+  return c.json({
+    ok: true,
+    examId: track.id,
+    dayNumber: day,
+    minutesSpent: nextMinutes,
+    bonusDrills: nextBonus,
+  });
 });
 
 const profilePatchSchema = z.object({
   currentDay: z.number().int().min(1).max(365).optional(),
   examTargetDate: z.string().min(8).optional(),
   explainDefaultLang: z.enum(["en", "vi"]).optional(),
-  // Mục tiêu phút/ngày theo cường độ đang chọn (dùng để tính Overdrive)
   dailyFloorMinutes: z.number().int().min(15).max(300).optional(),
   today: z.string().optional(),
 });
 
 router.patch("/profile", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const body = await c.req.json();
   const parsed = profilePatchSchema.safeParse(body);
   if (!parsed.success) {
@@ -411,18 +444,20 @@ router.patch("/profile", async (c) => {
   const { track } = await getActiveExamTrack();
 
   if (parsed.data.explainDefaultLang || parsed.data.dailyFloorMinutes !== undefined) {
-    await db
-      .update(learnerProfile)
-      .set({
-        ...(parsed.data.explainDefaultLang
-          ? { explainDefaultLang: parsed.data.explainDefaultLang }
-          : {}),
-        ...(parsed.data.dailyFloorMinutes !== undefined
-          ? { dailyFloorMinutes: parsed.data.dailyFloorMinutes }
-          : {}),
-        updatedAt: now,
-      })
-      .where(eq(learnerProfile.id, 1));
+    await col.learnerProfile.updateOne(
+      { id: 1 },
+      {
+        $set: {
+          ...(parsed.data.explainDefaultLang
+            ? { explainDefaultLang: parsed.data.explainDefaultLang }
+            : {}),
+          ...(parsed.data.dailyFloorMinutes !== undefined
+            ? { dailyFloorMinutes: parsed.data.dailyFloorMinutes }
+            : {}),
+          updatedAt: now,
+        },
+      }
+    );
   }
 
   if (parsed.data.currentDay !== undefined || parsed.data.examTargetDate !== undefined) {
@@ -431,18 +466,19 @@ router.patch("/profile", async (c) => {
         ? Math.min(track.totalDays, Math.max(1, parsed.data.currentDay))
         : track.currentDay;
 
-    await db
-      .update(examTracks)
-      .set({
-        currentDay: safeDay,
-        // Chuyển ngày bằng tay: giữ lựa chọn tới hết hôm nay, ngày mai tự đồng bộ lại theo lịch
-        ...(parsed.data.currentDay !== undefined
-          ? { daySyncedOn: resolveTodayStr(parsed.data.today) }
-          : {}),
-        ...(parsed.data.examTargetDate ? { examTargetDate: parsed.data.examTargetDate } : {}),
-        updatedAt: now,
-      })
-      .where(eq(examTracks.id, track.id));
+    await col.examTracks.updateOne(
+      { id: track.id },
+      {
+        $set: {
+          currentDay: safeDay,
+          ...(parsed.data.currentDay !== undefined
+            ? { daySyncedOn: resolveTodayStr(parsed.data.today) }
+            : {}),
+          ...(parsed.data.examTargetDate ? { examTargetDate: parsed.data.examTargetDate } : {}),
+          updatedAt: now,
+        },
+      }
+    );
   }
 
   return c.json({ ok: true });

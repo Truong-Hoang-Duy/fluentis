@@ -16,10 +16,25 @@ export const app = new Hono().basePath("/api");
 
 app.use("*", cors());
 
+app.onError((err, c) => {
+  const msg = err instanceof Error ? err.message : String(err);
+  if (/ECONNREFUSED|MongoServerSelectionError|MongoNetworkError|ENOTFOUND/i.test(msg)) {
+    return c.json(
+      {
+        error:
+          "Chưa kết nối được MongoDB. Hãy bật Docker rồi chạy `docker compose up -d` (cho MongoDB cục bộ) hoặc dán chuỗi MongoDB Atlas vào `MONGODB_URI` trong file `.env`.",
+      },
+      503
+    );
+  }
+  console.error("API error:", err);
+  return c.json({ error: msg || "Lỗi máy chủ nội bộ" }, 500);
+});
+
 app.get("/health", (c) =>
   c.json({
     ok: true,
-    service: "vstep-90-api",
+    service: "fluentis-aptis-api",
     timestamp: new Date().toISOString(),
   })
 );

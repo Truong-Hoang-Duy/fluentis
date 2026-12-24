@@ -1,153 +1,140 @@
-import { sqliteTable, text, integer, real } from "drizzle-orm/sqlite-core";
+export interface LearnerProfileDoc {
+  id: number;
+  activeExamId: string;
+  examTargetDate: string;
+  examCenter: string;
+  targetScore: number;
+  sprintStartDate: string;
+  currentDay: number;
+  diagnosticDone: number;
+  estListening: number;
+  estReading: number;
+  estWriting: number;
+  estSpeaking: number;
+  dailyFloorMinutes: number;
+  explainDefaultLang: string;
+  updatedAt: string;
+}
 
-export const learnerProfile = sqliteTable("learner_profile", {
-  id: integer("id").primaryKey(),
-  activeExamId: text("active_exam_id").notNull().default("aptis"),
-  examTargetDate: text("exam_target_date").notNull().default("2027-06-15"),
-  examCenter: text("exam_center").notNull().default("Đại học Văn Lang (VLU)"),
-  targetScore: real("target_score").notNull().default(6.0),
-  sprintStartDate: text("sprint_start_date").notNull(),
-  currentDay: integer("current_day").notNull().default(1),
-  diagnosticDone: integer("diagnostic_done").notNull().default(0),
-  estListening: real("est_listening").notNull().default(3.0),
-  estReading: real("est_reading").notNull().default(3.5),
-  estWriting: real("est_writing").notNull().default(3.0),
-  estSpeaking: real("est_speaking").notNull().default(2.5),
-  dailyFloorMinutes: integer("daily_floor_minutes").notNull().default(40),
-  explainDefaultLang: text("explain_default_lang").notNull().default("en"),
-  updatedAt: text("updated_at").notNull(),
-});
+export interface ExamTrackDoc {
+  id: string;
+  name: string;
+  subtitle: string;
+  examFamily: string;
+  status: string;
+  targetLabel: string;
+  targetScore: number;
+  scaleMax: number;
+  scoreUnit: string;
+  sprintStartDate: string;
+  examTargetDate: string;
+  examCenter: string;
+  totalDays: number;
+  currentDay: number;
+  diagnosticDone: number;
+  estListening: number;
+  estReading: number;
+  estWriting: number;
+  estSpeaking: number;
+  estCore: number;
+  strategyTipVi: string;
+  sortOrder: number;
+  daySyncedOn?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
 
-export const examTracks = sqliteTable("exam_tracks", {
-  id: text("id").primaryKey(),
-  name: text("name").notNull(),
-  subtitle: text("subtitle").notNull(),
-  examFamily: text("exam_family").notNull().default("custom"),
-  status: text("status").notNull().default("ready"),
-  targetLabel: text("target_label").notNull(),
-  targetScore: real("target_score").notNull(),
-  scaleMax: real("scale_max").notNull().default(10.0),
-  scoreUnit: text("score_unit").notNull().default("/10"),
-  sprintStartDate: text("sprint_start_date").notNull(),
-  examTargetDate: text("exam_target_date").notNull(),
-  examCenter: text("exam_center").notNull(),
-  totalDays: integer("total_days").notNull().default(90),
-  currentDay: integer("current_day").notNull().default(1),
-  diagnosticDone: integer("diagnostic_done").notNull().default(0),
-  estListening: real("est_listening").notNull().default(0),
-  estReading: real("est_reading").notNull().default(0),
-  estWriting: real("est_writing").notNull().default(0),
-  estSpeaking: real("est_speaking").notNull().default(0),
-  estCore: real("est_core").notNull().default(0),
-  strategyTipVi: text("strategy_tip_vi").notNull().default(""),
-  sortOrder: integer("sort_order").notNull().default(1),
-  // Ngày lịch (YYYY-MM-DD) gần nhất đã tự đồng bộ currentDay theo lịch học.
-  // Chuyển ngày bằng tay (‹ ›) chỉ giữ tới hết ngày đó; sang ngày mới sẽ tự đồng bộ lại.
-  daySyncedOn: text("day_synced_on"),
-  createdAt: text("created_at").notNull(),
-  updatedAt: text("updated_at").notNull(),
-});
+export interface ExamDailyPlanDoc {
+  id: string;
+  examId: string;
+  dayNumber: number;
+  phase: number;
+  topicEn: string;
+  topicVi: string;
+  morningStatus: string;
+  afternoonStatus: string;
+  eveningStatus: string;
+  liteMode: number;
+  minutesSpent: number;
+  bonusDrills: number;
+  completedAt: string | null;
+}
 
-export const examDailyPlans = sqliteTable("exam_daily_plans", {
-  id: text("id").primaryKey(),
-  examId: text("exam_id").notNull(),
-  dayNumber: integer("day_number").notNull(),
-  phase: integer("phase").notNull(),
-  topicEn: text("topic_en").notNull(),
-  topicVi: text("topic_vi").notNull(),
-  morningStatus: text("morning_status").notNull().default("pending"),
-  afternoonStatus: text("afternoon_status").notNull().default("pending"),
-  eveningStatus: text("evening_status").notNull().default("pending"),
-  liteMode: integer("lite_mode").notNull().default(0),
-  minutesSpent: integer("minutes_spent").notNull().default(0),
-  bonusDrills: integer("bonus_drills").notNull().default(0),
-  completedAt: text("completed_at"),
-});
+export interface ExerciseDoc {
+  id: string;
+  examId: string;
+  dayNumber: number | null;
+  slot: string;
+  skill: string;
+  part: string;
+  level: string;
+  accent: string | null;
+  title: string;
+  summaryVi: string;
+  estimatedMinutes: number;
+  contentJson: string;
+  audioUrl: string | null;
+  source: string;
+  createdAt: string;
+}
 
-// Giữ bảng daily_plans cũ để tương thích ngược & migrate tự động sang exam_daily_plans
-export const dailyPlans = sqliteTable("daily_plans", {
-  dayNumber: integer("day_number").primaryKey(),
-  phase: integer("phase").notNull(),
-  topicEn: text("topic_en").notNull(),
-  topicVi: text("topic_vi").notNull(),
-  morningStatus: text("morning_status").notNull().default("pending"),
-  afternoonStatus: text("afternoon_status").notNull().default("pending"),
-  eveningStatus: text("evening_status").notNull().default("pending"),
-  liteMode: integer("lite_mode").notNull().default(0),
-  minutesSpent: integer("minutes_spent").notNull().default(0),
-  bonusDrills: integer("bonus_drills").notNull().default(0),
-  completedAt: text("completed_at"),
-});
+export interface SubmissionDoc {
+  id: string;
+  examId: string;
+  exerciseId: string;
+  dayNumber: number | null;
+  slot: string;
+  status: string;
+  userAnswerJson: string;
+  audioUrl: string | null;
+  scoreVstep: number | null;
+  cefrLevel: string | null;
+  gradingJson: string | null;
+  durationSec: number;
+  createdAt: string;
+  gradedAt: string | null;
+}
 
-export const exercises = sqliteTable("exercises", {
-  id: text("id").primaryKey(),
-  examId: text("exam_id").notNull().default("vstep"),
-  dayNumber: integer("day_number"),
-  slot: text("slot").notNull(),
-  skill: text("skill").notNull(),
-  part: text("part").notNull(),
-  level: text("level").notNull().default("B1"),
-  accent: text("accent"),
-  title: text("title").notNull(),
-  summaryVi: text("summary_vi").notNull(),
-  estimatedMinutes: integer("estimated_minutes").notNull().default(10),
-  contentJson: text("content_json").notNull(),
-  audioUrl: text("audio_url"),
-  source: text("source").notNull().default("seed"),
-  createdAt: text("created_at").notNull(),
-});
+export interface GrammarErrorLogDoc {
+  id: string;
+  code: string;
+  submissionId: string | null;
+  wrongSentence: string;
+  fixedSentence: string;
+  noteEn: string;
+  noteVi: string;
+  resolved: number;
+  createdAt: string;
+}
 
-export const submissions = sqliteTable("submissions", {
-  id: text("id").primaryKey(),
-  examId: text("exam_id").notNull().default("vstep"),
-  exerciseId: text("exercise_id").notNull(),
-  dayNumber: integer("day_number"),
-  slot: text("slot").notNull().default("free"),
-  status: text("status").notNull().default("pending_grading"),
-  userAnswerJson: text("user_answer_json").notNull(),
-  audioUrl: text("audio_url"),
-  scoreVstep: real("score_vstep"),
-  cefrLevel: text("cefr_level"),
-  gradingJson: text("grading_json"),
-  durationSec: integer("duration_sec").notNull().default(0),
-  createdAt: text("created_at").notNull(),
-  gradedAt: text("graded_at"),
-});
+export interface ReviewItemDoc {
+  id: string;
+  itemType: string;
+  skill: string;
+  grammarCode: string | null;
+  frontJson: string;
+  backJson: string;
+  fsrsStateJson: string;
+  nextReviewAt: string;
+  createdAt: string;
+}
 
-export const grammarErrorLogs = sqliteTable("grammar_error_logs", {
-  id: text("id").primaryKey(),
-  code: text("code").notNull(),
-  submissionId: text("submission_id"),
-  wrongSentence: text("wrong_sentence").notNull(),
-  fixedSentence: text("fixed_sentence").notNull(),
-  noteEn: text("note_en").notNull(),
-  noteVi: text("note_vi").notNull(),
-  resolved: integer("resolved").notNull().default(0),
-  createdAt: text("created_at").notNull(),
-});
+export interface CoachNoteDoc {
+  id: string;
+  examId: string;
+  exerciseId: string | null;
+  submissionId: string | null;
+  titleVi: string;
+  summaryEn: string;
+  summaryVi: string;
+  detailEn: string;
+  detailVi: string;
+  badge: string;
+  createdAt: string;
+}
 
-export const reviewItems = sqliteTable("review_items", {
-  id: text("id").primaryKey(),
-  itemType: text("item_type").notNull(),
-  skill: text("skill").notNull(),
-  grammarCode: text("grammar_code"),
-  frontJson: text("front_json").notNull(),
-  backJson: text("back_json").notNull(),
-  fsrsStateJson: text("fsrs_state_json").notNull(),
-  nextReviewAt: text("next_review_at").notNull(),
-  createdAt: text("created_at").notNull(),
-});
-
-export const coachNotes = sqliteTable("coach_notes", {
-  id: text("id").primaryKey(),
-  examId: text("exam_id").notNull().default("vstep"),
-  exerciseId: text("exercise_id"),
-  submissionId: text("submission_id"),
-  titleVi: text("title_vi").notNull(),
-  summaryEn: text("summary_en").notNull(),
-  summaryVi: text("summary_vi").notNull(),
-  detailEn: text("detail_en").notNull(),
-  detailVi: text("detail_vi").notNull(),
-  badge: text("badge").notNull().default("Antigravity"),
-  createdAt: text("created_at").notNull(),
-});
+export interface AppSettingDoc {
+  key: string;
+  value: string;
+  updatedAt: string;
+}

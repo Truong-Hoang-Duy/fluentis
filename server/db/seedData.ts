@@ -1,38 +1,37 @@
 import { createEmptyCard } from "ts-fsrs";
-import { count, eq } from "drizzle-orm";
-import { db } from "./client";
+import fs from "node:fs";
+import path from "node:path";
+import { getCollections } from "./client";
 import { ensureDbSchema } from "./init";
-import {
-  coachNotes,
-  dailyPlans,
-  examTracks,
-  exercises,
-  grammarErrorLogs,
-  learnerProfile,
-  reviewItems,
-} from "./schema";
+import type { ExerciseDoc } from "./schema";
 import { buildMultiExamStarterExercises } from "./aptisSeedData";
 import { buildAptisContentPacks } from "./aptisContentPacks";
 import { ensureDailyPlansForTrack } from "./examHelpers";
 
-const VLU_TOPICS: Array<{ en: string; vi: string }> = [
-  { en: "Daily Routine & Work-Life Balance", vi: "Thói quen hằng ngày & Công việc" },
-  { en: "Online Learning & Education", vi: "Học trực tuyến & Giáo dục" },
-  { en: "Urban Traffic & Commuting", vi: "Giao thông đô thị & Di chuyển" },
-  { en: "Healthy Lifestyle & Stress Relief", vi: "Lối sống lành mạnh & Giảm căng thẳng" },
-  { en: "Changing Jobs & Career Growth", vi: "Đổi việc & Phát triển sự nghiệp" },
-  { en: "Travel & Accommodation Choices", vi: "Du lịch & Chọn nơi lưu trú" },
-  { en: "Technology & Social Media Habits", vi: "Công nghệ & Mạng xã hội" },
-  { en: "Environment & Urban Green Spaces", vi: "Môi trường & Không gian xanh" },
-  { en: "Festivals, Culture & Hometown", vi: "Lễ hội, Văn hóa & Quê hương" },
-  { en: "Noise, Housing & City Living", vi: "Tiếng ồn, Nhà ở & Đời sống thành thị" },
-];
+let seededInProcess = false;
+let seedInFlight: Promise<{ seeded: boolean }> | null = null;
 
-export async function seedDatabaseIfEmpty(force = false) {
+export function seedDatabaseIfEmpty(force = false): Promise<{ seeded: boolean }> {
+  if (seededInProcess && !force) {
+    return Promise.resolve({ seeded: false });
+  }
+  if (!force && seedInFlight) {
+    return seedInFlight;
+  }
+  const run = runSeedDatabase(force).finally(() => {
+    if (seedInFlight === run) seedInFlight = null;
+  });
+  if (!force) seedInFlight = run;
+  return run;
+}
+
+async function runSeedDatabase(force = false) {
+
   await ensureDbSchema();
+  const col = await getCollections();
 
-  const existing = await db.select({ value: count() }).from(learnerProfile);
-  const alreadyHasProfile = (existing[0]?.value ?? 0) > 0;
+  const existingCount = await col.learnerProfile.countDocuments();
+  const alreadyHasProfile = existingCount > 0;
 
   const now = new Date().toISOString();
   const todayStr = now.slice(0, 10);
@@ -54,55 +53,34 @@ export async function seedDatabaseIfEmpty(force = false) {
   );
 
   if (!alreadyHasProfile) {
-    await db
-      .insert(learnerProfile)
-      .values({
-        id: 1,
-        activeExamId: "aptis",
-        examTargetDate: "2027-06-15",
-        examCenter: "Đại học Văn Lang (VLU)",
-        targetScore: 6.0,
-        sprintStartDate: todayStr,
-        currentDay: 1,
-        diagnosticDone: 0,
-        estListening: 3.0,
-        estReading: 3.5,
-        estWriting: 3.0,
-        estSpeaking: 2.5,
-        dailyFloorMinutes: 40,
-        explainDefaultLang: "en",
-        updatedAt: now,
-      })
-      .onConflictDoNothing();
-
-    const planRows = Array.from({ length: 90 }, (_, idx) => {
-      const dayNumber = idx + 1;
-      const phase = dayNumber <= 30 ? 1 : dayNumber <= 60 ? 2 : 3;
-      const topic = VLU_TOPICS[idx % VLU_TOPICS.length];
-      return {
-        dayNumber,
-        phase,
-        topicEn: topic.en,
-        topicVi: topic.vi,
-        morningStatus: "pending",
-        afternoonStatus: "pending",
-        eveningStatus: "pending",
-        liteMode: 0,
-        minutesSpent: 0,
-        bonusDrills: 0,
-        completedAt: null,
-      };
-    });
-
-    for (const row of planRows) {
-      await db.insert(dailyPlans).values(row).onConflictDoNothing();
-    }
+    await col.learnerProfile.updateOne(
+      { id: 1 },
+      {
+        $setOnInsert: {
+          id: 1,
+          activeExamId: "aptis",
+          examTargetDate: aptisTargetMayStr,
+          examCenter: "Hội đồng Anh (British Council)",
+          targetScore: 38.0,
+          sprintStartDate: todayStr,
+          currentDay: 1,
+          diagnosticDone: 1,
+          estListening: 22.0,
+          estReading: 24.0,
+          estWriting: 20.0,
+          estSpeaking: 18.0,
+          dailyFloorMinutes: 30,
+          explainDefaultLang: "vi",
+          updatedAt: now,
+        },
+      },
+      { upsert: true }
+    );
   }
 
-  const [profRow] = await db.select().from(learnerProfile).where(eq(learnerProfile.id, 1));
+  const profRow = await col.learnerProfile.findOne({ id: 1 });
   const currentActiveId = profRow?.activeExamId || "aptis";
 
-  // Đảm bảo 3 kỳ thi mặc định (Aptis ESOL B2, VSTEP B2, IELTS) luôn có mặt trong exam_tracks
   const defaultExamTracks = [
     {
       id: "aptis",
@@ -114,12 +92,12 @@ export async function seedDatabaseIfEmpty(force = false) {
       targetScore: 38.0,
       scaleMax: 50.0,
       scoreUnit: "/50",
-      sprintStartDate: tomorrowStr,
+      sprintStartDate: todayStr,
       examTargetDate: aptisTargetMayStr,
       examCenter: "Hội đồng Anh (British Council)",
       totalDays: aptisTotalDays,
       currentDay: 1,
-      diagnosticDone: 0,
+      diagnosticDone: 1,
       estListening: 22.0,
       estReading: 24.0,
       estWriting: 20.0,
@@ -128,6 +106,7 @@ export async function seedDatabaseIfEmpty(force = false) {
       strategyTipVi:
         "Chiến thuật Aptis B2: Ăn chắc Core Grammar/Vocab + Writing Part 4 (cặp Email 50 từ & 120–150 từ) + Speaking Part 2–3 (khung tả & so sánh tranh 45s).",
       sortOrder: 1,
+      daySyncedOn: null,
       createdAt: now,
       updatedAt: now,
     },
@@ -155,6 +134,7 @@ export async function seedDatabaseIfEmpty(force = false) {
       strategyTipVi:
         "Chiến thuật VLU: Kéo Viết + Nói ≥ 6.5 (nhờ khung B2 cố định) để gánh Nghe/Đọc.",
       sortOrder: 2,
+      daySyncedOn: null,
       createdAt: now,
       updatedAt: now,
     },
@@ -182,13 +162,18 @@ export async function seedDatabaseIfEmpty(force = false) {
       strategyTipVi:
         "Chiến thuật IELTS 6.5: Nâng Reading + Listening ≥ 7.0 từ kho FSRS chung, giữ Writing Task 2 & Speaking không dưới 6.0.",
       sortOrder: 3,
+      daySyncedOn: null,
       createdAt: now,
       updatedAt: now,
     },
   ];
 
   for (const track of defaultExamTracks) {
-    await db.insert(examTracks).values(track).onConflictDoNothing();
+    await col.examTracks.updateOne(
+      { id: track.id },
+      { $setOnInsert: track },
+      { upsert: true }
+    );
     await ensureDailyPlansForTrack(track.id, track.totalDays, track.examFamily);
   }
 
@@ -1242,52 +1227,120 @@ export async function seedDatabaseIfEmpty(force = false) {
     },
   ];
 
-  const allSeedExercises = [
+  const allSeedExercisesBase: ExerciseDoc[] = [
     ...starterExercises.map((e) => ({ ...e, examId: "vstep" })),
     ...buildMultiExamStarterExercises(now),
     ...buildAptisContentPacks(now),
   ];
 
+  // Tự động nạp các gói bài JSON có sẵn trong data/packs/* (VD: 26 bài Aptis Tuần 1)
+  const diskPackExercises: ExerciseDoc[] = [];
+  try {
+    const packsRoot = path.resolve(process.cwd(), "data", "packs");
+    if (fs.existsSync(packsRoot)) {
+      const packDirs = fs
+        .readdirSync(packsRoot, { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .map((d) => path.join(packsRoot, d.name));
+      for (const dir of packDirs) {
+        const files = fs
+          .readdirSync(dir)
+          .filter((f) => f.endsWith(".json"))
+          .sort();
+        for (const file of files) {
+          try {
+            const raw = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")) as Record<
+              string,
+              unknown
+            >;
+            if (typeof raw.id !== "string" || typeof raw.skill !== "string") continue;
+            diskPackExercises.push({
+              id: raw.id,
+              examId: typeof raw.examId === "string" ? raw.examId : "aptis",
+              dayNumber: typeof raw.dayNumber === "number" ? raw.dayNumber : null,
+              slot: typeof raw.slot === "string" ? raw.slot : "morning",
+              skill: raw.skill,
+              part: typeof raw.part === "string" ? raw.part : "Aptis Practice",
+              level: typeof raw.level === "string" ? raw.level : "B2",
+              accent: typeof raw.accent === "string" ? raw.accent : null,
+              title: typeof raw.title === "string" ? raw.title : raw.id,
+              summaryVi: typeof raw.summaryVi === "string" ? raw.summaryVi : "",
+              estimatedMinutes:
+                typeof raw.estimatedMinutes === "number" ? raw.estimatedMinutes : 10,
+              contentJson: JSON.stringify(raw.content ?? {}),
+              audioUrl: typeof raw.audioUrl === "string" ? raw.audioUrl : null,
+              source: "pack",
+              createdAt: now,
+            });
+          } catch {
+            /* bỏ qua file JSON lỗi lẻ */
+          }
+        }
+      }
+    }
+  } catch {
+    /* không đọc được thư mục packs trên môi trường serverless */
+  }
+
+  const allSeedExercises = [...allSeedExercisesBase, ...diskPackExercises];
+
   for (const ex of allSeedExercises) {
-    const existingEx = await db.select().from(exercises).where(eq(exercises.id, ex.id));
-    if (existingEx.length === 0) {
-      await db.insert(exercises).values(ex);
-    } else if (force || ex.source === "seed") {
-      // Cập nhật nội dung bài seed khi nâng cấp cấu trúc mà không xóa tiến độ người học
-      await db
-        .update(exercises)
-        .set({
-          examId: ex.examId,
-          title: ex.title,
-          summaryVi: ex.summaryVi,
-          part: ex.part,
-          contentJson: ex.contentJson,
-          estimatedMinutes: ex.estimatedMinutes,
-        })
-        .where(eq(exercises.id, ex.id));
+    if (force || ex.source === "seed") {
+      await col.exercises.updateOne(
+        { id: ex.id },
+        {
+          $set: {
+            examId: ex.examId,
+            title: ex.title,
+            summaryVi: ex.summaryVi,
+            part: ex.part,
+            contentJson: ex.contentJson,
+            estimatedMinutes: ex.estimatedMinutes,
+          },
+          $setOnInsert: {
+            id: ex.id,
+            dayNumber: ex.dayNumber,
+            slot: ex.slot,
+            skill: ex.skill,
+            level: ex.level,
+            accent: ex.accent,
+            audioUrl: ex.audioUrl,
+            source: ex.source,
+            createdAt: ex.createdAt,
+          },
+        },
+        { upsert: true }
+      );
+    } else {
+      await col.exercises.updateOne(
+        { id: ex.id },
+        { $setOnInsert: ex },
+        { upsert: true }
+      );
     }
   }
 
-  await db
-    .insert(coachNotes)
-    .values({
-      id: "note-welcome-aptis",
-      examId: "aptis",
-      exerciseId: "diag-day0-aptis",
-      submissionId: null,
-      titleVi: "Lộ trình Aptis ESOL B2 đã sẵn sàng",
-      summaryEn:
-        "Your Aptis ESOL B2 track (starting tomorrow through May) is active. Take the 15-min Aptis Day 0 diagnostic or jump straight into Core Vocab Matching, 4-Part Club Writing, and Photo Speaking.",
-      summaryVi:
-        "Lộ trình Aptis ESOL B2 (bắt đầu từ ngày mai đến Tháng 5) đã kích hoạt. Bạn có thể làm Đầu vào Aptis 15p, hoặc vào thẳng Core Vocab Matching (5 chọn 10), Writing CLB 4 Parts và Speaking Tả/So sánh Tranh.",
-      detailEn:
-        "All vocabulary, grammar fixes (G01-G10), and FSRS flashcards you build during Aptis will automatically carry over when you switch to VSTEP, IELTS, or any future exam.",
-      detailVi:
-        "Toàn bộ từ vựng, cụm nâng cấp B2, lỗi ngữ pháp G01–G10 và thẻ FSRS bạn tích lũy khi ôn Aptis đều được giữ làm tài sản chung — sau này chuyển sang VSTEP hay IELTS học tiếp ngay không mất dữ liệu.",
-      badge: "Aptis B2",
-      createdAt: now,
-    })
-    .onConflictDoNothing();
+  await col.coachNotes.updateOne(
+    { id: "note-welcome-aptis" },
+    {
+      $setOnInsert: {
+        id: "note-welcome-aptis",
+        examId: "aptis",
+        exerciseId: "diag-day0-aptis",
+        submissionId: null,
+        titleVi: "Lộ trình tự học Aptis ESOL B2 đã sẵn sàng",
+        summaryEn:
+          "Your Aptis ESOL B2 self-study plan (30+ min/day) is ready. Submit Writing/Speaking on the web, then ask in chat to grade and save.",
+        summaryVi:
+          "Lộ trình tự học Aptis ESOL B2 (từ 30 phút/ngày) đã sẵn sàng với 43 bài học. Làm xong Viết/Nói bấm 'Chấm bài' rồi quay lại chat nhắn 'Chấm bài vừa nộp'.",
+        detailEn: "Start from Step 1 on the Today screen.",
+        detailVi: "Vào màn Hôm nay và bấm Bắt đầu học ngay để đi lần lượt 3 bước mỗi ngày.",
+        badge: "Aptis B2",
+        createdAt: now,
+      },
+    },
+    { upsert: true }
+  );
 
   if (!alreadyHasProfile) {
     const starterErrors = [
@@ -1327,7 +1380,11 @@ export async function seedDatabaseIfEmpty(force = false) {
     ];
 
     for (const err of starterErrors) {
-      await db.insert(grammarErrorLogs).values(err).onConflictDoNothing();
+      await col.grammarErrorLogs.updateOne(
+        { id: err.id },
+        { $setOnInsert: err },
+        { upsert: true }
+      );
     }
 
     const emptyCard = createEmptyCard(new Date());
@@ -1371,27 +1428,14 @@ export async function seedDatabaseIfEmpty(force = false) {
     ];
 
     for (const rev of starterReviews) {
-      await db.insert(reviewItems).values(rev).onConflictDoNothing();
+      await col.reviewItems.updateOne(
+        { id: rev.id },
+        { $setOnInsert: rev },
+        { upsert: true }
+      );
     }
-
-    await db
-      .insert(coachNotes)
-      .values({
-        id: "note-welcome-vlu",
-        exerciseId: "diag-day0-vlu",
-        submissionId: null,
-        titleVi: "Sẵn sàng kiểm tra đầu vào VLU",
-        summaryEn: "Start with the 15-minute Day 0 diagnostic so I can measure your exact baseline and tailor Month 1.",
-        summaryVi: "Hãy làm bài Kiểm tra đầu vào 15 phút để Antigravity đo chính xác điểm nền A2 và chọn bài vá đúng lỗ hổng cho Tháng 1.",
-        detailEn:
-          "You do not need to prepare for Day 0. Answer naturally so your real grammar habits and vocabulary level show up clearly. After you submit, simply tell Antigravity in chat: 'Chấm bài đầu vào cho tôi'.",
-        detailVi:
-          "Bạn không cần ôn trước khi làm bài Day 0. Cứ viết/chọn đúng sức hiện tại để hệ thống phát hiện chính xác thói quen ngữ pháp cần sửa. Nộp xong, bạn chỉ cần nhắn trong phiên chat Antigravity: 'Chấm bài đầu vào cho tôi' là kết quả và lộ trình cá nhân hóa sẽ đẩy thẳng về đây.",
-        badge: "Bước đầu tiên",
-        createdAt: now,
-      })
-      .onConflictDoNothing();
   }
 
+  seededInProcess = true;
   return { seeded: !alreadyHasProfile };
 }

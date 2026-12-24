@@ -73,9 +73,15 @@ export interface VocabMatchingSet {
   taskTitle: string;
   instructionVi: string;
   wordBank: string[];
+  /** Nghĩa tiếng Việt cho từng từ trong ngân hàng 10 từ (bấm vào để xem khi chưa biết) */
+  wordBankVi?: Record<string, string>;
+  /** Phiên âm quốc tế (IPA Anh-Anh) cho từng từ trong ngân hàng 10 từ */
+  wordBankIpa?: Record<string, string>;
   pairs: Array<{
     id: string;
     prompt: string;
+    /** Dịch nghĩa tiếng Việt cho câu/cụm câu hỏi (giữ nguyên chỗ trống để không lộ đáp án) */
+    promptVi?: string;
     correctWord: string;
     explainEn: string;
     explainVi: string;
@@ -356,6 +362,92 @@ export interface ReviewCardRecord {
   createdAt: string;
 }
 
+export interface ContextualPassageBlock {
+  id: string;
+  label: string;
+  textEn: string;
+  textVi: string;
+}
+
+export interface ContextualVocabItem {
+  id: string;
+  term: string;
+  matchedSurface: string;
+  pos: string;
+  /** Phiên âm quốc tế (IPA Anh-Anh) */
+  phonetic?: string;
+  meaningVi: string;
+  contextSentenceEn: string;
+  contextSentenceVi: string;
+  noteEn: string;
+  noteVi: string;
+  fromUserSelection: boolean;
+  /** true nếu đây là từ từng làm nhầm ở bài nối từ / trắc nghiệm */
+  fromMistake?: boolean;
+}
+
+export interface ContextualQuestionItem {
+  id: string;
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  userAnswerIndex: number | null;
+  wasWrong: boolean;
+  code?: string | null;
+  evidence?: string;
+  paraphrase?: { inText: string; inAnswer: string };
+  explainEn: string;
+  explainVi: string;
+}
+
+export interface ContextualReviewPack {
+  exerciseId: string;
+  skill: "reading" | "listening" | "grammar" | "vocab";
+  part: string;
+  level: string;
+  title: string;
+  summaryVi: string;
+  audioUrl?: string | null;
+  lastAttemptAt: string;
+  lastScoreFormatted: string | null;
+  reviewedCount: number;
+  lastReviewedAt: string | null;
+  needsReview: boolean;
+  passages: ContextualPassageBlock[];
+  vocabItems: ContextualVocabItem[];
+  questions: ContextualQuestionItem[];
+}
+
+export interface WordLookupResult {
+  word: string;
+  phonetic: string;
+  posVi: string;
+  meaningVi: string;
+  meaningsByPos: Array<{ posVi: string; terms: string[] }>;
+  definitionEn: string;
+  exampleEn: string;
+  source: "local" | "online" | "hybrid";
+  hasMeaningVi?: boolean;
+  /** Cụm từ / collocation cố định được phát hiện trong câu ngữ cảnh chứa từ vừa bấm */
+  contextPhrase?: {
+    phrase: string;
+    meaningVi: string;
+    ipa?: string;
+  };
+}
+
+export interface ContextualReviewResponse {
+  exam: ExamTrack;
+  packs: ContextualReviewPack[];
+  dictionaryHints: Array<{
+    id: string;
+    term: string;
+    pos: string;
+    phonetic?: string;
+    meaningVi: string;
+  }>;
+}
+
 export interface ReviewQueueResponse {
   dueItems: ReviewCardRecord[];
   upcomingItems: ReviewCardRecord[];
@@ -510,6 +602,14 @@ export const api = {
       savedVocabCount: number;
     }>("/api/practice/vocab-grammar"),
 
+  /** Tra nghĩa tiếng Việt + phiên âm IPA kiểu eJOY (có nhận diện cụm từ đi kèm trong câu ngữ cảnh) */
+  lookupWord: (word: string, context?: string) =>
+    request<WordLookupResult>(
+      `/api/practice/lookup?word=${encodeURIComponent(word.trim())}${
+        context?.trim() ? `&context=${encodeURIComponent(context.trim())}` : ""
+      }`
+    ),
+
   /** Từ mới hôm nay: tối đa `limit` từ CHƯA học + các từ đã học 7 ngày qua (để ôn nhanh) */
   getNewWords: (limit: number) =>
     request<NewWordsResponse>(
@@ -596,6 +696,7 @@ export const api = {
     grammarCode?: string | null;
     frontLabel: string;
     frontPrompt: string;
+    meaningVi?: string;
     backAnswer: string;
     backEn: string;
     backVi: string;
@@ -606,12 +707,37 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
+  getContextualReview: () =>
+    request<ContextualReviewResponse>("/api/practice/contextual-review"),
+
+  completeContextualReview: (payload: {
+    exerciseId: string;
+    practicedTerms: Array<{
+      id: string;
+      term: string;
+      meaningVi: string;
+      contextSentenceEn: string;
+      rating: 1 | 2 | 3 | 4;
+    }>;
+    quizCorrect: number;
+    quizTotal: number;
+    durationSec: number;
+  }) =>
+    request<{ ok: boolean; savedFsrsCount: number }>(
+      "/api/practice/contextual-review-complete",
+      {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }
+    ),
+
   completeGrammarDrill: (payload: {
     exerciseId: string;
     /** "clinic" = sửa lỗi câu (ghi lỗi cá nhân) · "mcq" = trắc nghiệm Core A/B/C */
     kind?: "clinic" | "mcq";
     correctCount: number;
     totalCount: number;
+    answers?: Record<string, number>;
     missedItems: Array<{
       code: string;
       wrong: string;

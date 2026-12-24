@@ -158,14 +158,11 @@ export function SkillProgress({ exam }: SkillProgressProps) {
                 </strong>
               </span>
               <span className="font-mono-num font-bold text-[var(--accent)]">
-                Overall CEFR: {aptisProfile.overallCefr}
-                {aptisProfile.overallCefrWithCoreAssumption !== aptisProfile.overallCefr &&
-                  ` (→${aptisProfile.overallCefrWithCoreAssumption} nếu tính phao)`}
+                Ước tính hiện tại: {aptisProfile.overallCefr}
               </span>
             </div>
-            <div className="mt-0.5 line-clamp-2 text-[10.5px] text-[var(--ink-muted)]">
-              Bậc tổng = trung bình làm tròn bậc 4 kỹ năng. Phao Core (+2 khi Core ≥38) chỉ là{" "}
-              <strong>giả định</strong> — British Council không công bố khoảng sát ngưỡng.
+            <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">
+              Mục tiêu an toàn đạt Overall B2: Nghe ≥ 34 · Đọc ≥ 38 · Viết ≥ 40 (Nói tối thiểu B1 ≥ 26).
             </div>
           </>
         ) : (

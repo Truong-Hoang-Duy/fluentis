@@ -1,9 +1,7 @@
 import { Hono } from "hono";
-import { and, desc, eq } from "drizzle-orm";
 import crypto from "node:crypto";
 import { z } from "zod";
-import { db } from "../db/client";
-import { coachNotes, examTracks, exercises, submissions } from "../db/schema";
+import { getCollections } from "../db/client";
 import { getActiveExamTrack } from "../db/examHelpers";
 import { seedDatabaseIfEmpty } from "../db/seedData";
 
@@ -11,28 +9,20 @@ const router = new Hono();
 
 router.get("/diagnostic", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const { track } = await getActiveExamTrack(c.req.query("examId"));
 
-  let [diagExercise] = await db
-    .select()
-    .from(exercises)
-    .where(and(eq(exercises.examId, track.id), eq(exercises.slot, "diagnostic")));
-
+  let diagExercise = await col.exercises.findOne({ examId: track.id, slot: "diagnostic" });
   if (!diagExercise) {
-    [diagExercise] = await db
-      .select()
-      .from(exercises)
-      .where(eq(exercises.id, "diag-day0-aptis"));
+    diagExercise = await col.exercises.findOne({ id: "diag-day0-aptis" });
   }
 
-  const [latestSub] = diagExercise
-    ? await db
-        .select()
-        .from(submissions)
-        .where(eq(submissions.exerciseId, diagExercise.id))
-        .orderBy(desc(submissions.createdAt))
-        .limit(1)
-    : [];
+  const latestSub = diagExercise
+    ? await col.submissions.findOne(
+        { exerciseId: diagExercise.id },
+        { sort: { createdAt: -1 } }
+      )
+    : null;
 
   return c.json({
     exam: track,
@@ -63,6 +53,7 @@ const submitDiagSchema = z.object({
 
 router.post("/diagnostic/submit", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const body = await c.req.json();
   const parsed = submitDiagSchema.safeParse(body);
   if (!parsed.success) {
@@ -70,18 +61,15 @@ router.post("/diagnostic/submit", async (c) => {
   }
 
   const { track } = await getActiveExamTrack();
-  const [diagEx] = parsed.data.exerciseId
-    ? await db.select().from(exercises).where(eq(exercises.id, parsed.data.exerciseId))
-    : await db
-        .select()
-        .from(exercises)
-        .where(and(eq(exercises.examId, track.id), eq(exercises.slot, "diagnostic")));
+  const diagEx = parsed.data.exerciseId
+    ? await col.exercises.findOne({ id: parsed.data.exerciseId })
+    : await col.exercises.findOne({ examId: track.id, slot: "diagnostic" });
 
   const exerciseId = diagEx?.id ?? "diag-day0-aptis";
   const now = new Date().toISOString();
   const subId = `sub-diag-${crypto.randomBytes(4).toString("hex")}`;
 
-  await db.insert(submissions).values({
+  await col.submissions.insertOne({
     id: subId,
     examId: track.id,
     exerciseId,
@@ -98,22 +86,22 @@ router.post("/diagnostic/submit", async (c) => {
     gradedAt: null,
   });
 
-  await db
-    .update(examTracks)
-    .set({ diagnosticDone: 1, updatedAt: now })
-    .where(eq(examTracks.id, track.id));
+  await col.examTracks.updateOne(
+    { id: track.id },
+    { $set: { diagnosticDone: 1, updatedAt: now } }
+  );
 
-  await db.insert(coachNotes).values({
+  await col.coachNotes.insertOne({
     id: `note-${crypto.randomBytes(4).toString("hex")}`,
     examId: track.id,
     exerciseId,
     submissionId: subId,
-    titleVi: `Đã nộp Đầu vào ${track.name} · Chờ Antigravity chấm`,
-    summaryEn: `Your Day 0 diagnostic for ${track.name} is saved. Ask Antigravity in chat to grade it on the ${track.name} scale.`,
-    summaryVi: `Bài đầu vào ${track.name} đã lưu. Hãy nhắn chat Antigravity: "Chấm bài đầu vào tôi vừa nộp" để nhận điểm nền (${track.targetLabel}) và Top lỗi ngữ pháp.`,
-    detailEn: `Submission ID: ${subId} (${track.name}).`,
-    detailVi: `Mã bài nộp: ${subId} (${track.name}). Antigravity sẽ chấm theo đúng thang điểm ${track.scaleMax} (${track.targetLabel}) và đẩy thẳng về web.`,
-    badge: "Chờ chấm",
+    titleVi: `Đã nộp bài đầu vào ${track.name}`,
+    summaryEn: `Your Day 0 diagnostic for ${track.name} is saved.`,
+    summaryVi: `Bài đầu vào ${track.name} đã lưu thành công. Bạn có thể bấm chấm miễn phí ngay hoặc vào thẳng Ngày 1.`,
+    detailEn: `Submission ID: ${subId}.`,
+    detailVi: `Mã bài nộp: ${subId}.`,
+    badge: "Đầu vào",
     createdAt: now,
   });
 

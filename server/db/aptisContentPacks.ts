@@ -146,7 +146,7 @@ export function buildAptisContentPacks(now: string) {
       part: "Aptis Core Grammar · Trắc nghiệm A/B/C · Bộ 1",
       level: "B1",
       accent: null,
-      title: "Core Grammar Bộ 1: Hội thoại & câu viết (10 câu A/B/C)",
+      title: "Ngữ pháp Bộ 1: Hội thoại & câu viết (10 câu)",
       summaryVi:
         "10 câu kiểu Aptis Core (3 phương án): thì, câu điều kiện, mệnh đề quan hệ, V-ing, danh từ không đếm được.",
       estimatedMinutes: 8,
@@ -164,7 +164,7 @@ export function buildAptisContentPacks(now: string) {
       part: "Aptis Core Grammar · Trắc nghiệm A/B/C · Bộ 2",
       level: "B1",
       accent: null,
-      title: "Core Grammar Bộ 2: Hiện tại hoàn thành, bị động, câu hỏi đuôi & tường thuật (10 câu)",
+      title: "Ngữ pháp Bộ 2: Thì, bị động & câu tường thuật",
       summaryVi:
         "10 câu mới: since/for, bị động tương lai, whose, avoid + V-ing, điều kiện loại 3, advice, despite, câu hỏi đuôi, tường thuật, should have + V3.",
       estimatedMinutes: 8,
@@ -182,7 +182,7 @@ export function buildAptisContentPacks(now: string) {
       part: "Từ mới B1–B2 · Gói 1 (100 từ)",
       level: "B2",
       accent: "UK",
-      title: "Gói từ mới B1–B2 #1: CLB, du lịch, công việc, sức khỏe, môi trường, dịch vụ & mô tả tranh",
+      title: "Gói từ mới B1–B2 #1 (100 từ thông dụng)",
       summaryVi:
         "100 từ/cụm từ B1–B2 hay gặp trong Aptis (Core, Reading, Listening, Writing Part 4, Speaking). Học 10–15 từ/ngày ở bước 'Từ mới hôm nay'.",
       estimatedMinutes: 15,

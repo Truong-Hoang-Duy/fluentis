@@ -1,10 +1,8 @@
 import { Hono } from "hono";
-import { desc, eq } from "drizzle-orm";
 import crypto from "node:crypto";
 import { createEmptyCard } from "ts-fsrs";
 import { z } from "zod";
-import { db } from "../db/client";
-import { examTracks, exercises, reviewItems, submissions } from "../db/schema";
+import { getCollections } from "../db/client";
 import { getActiveExamTrack, recordStudyProgress } from "../db/examHelpers";
 import { attemptOf, getAttemptMap } from "../db/contentHelpers";
 import { seedDatabaseIfEmpty } from "../db/seedData";
@@ -27,22 +25,17 @@ function safeJson<T>(raw: string | null | undefined, fallback: T): T {
 
 router.get("/practice/listening", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const { track } = await getActiveExamTrack(c.req.query("examId"));
 
-  const allRows = await db
-    .select()
-    .from(exercises)
-    .where(eq(exercises.skill, "listening"))
-    .orderBy(desc(exercises.createdAt));
+  const [allRows, allSubs, attemptMap] = await Promise.all([
+    col.exercises.find({ skill: "listening" }).sort({ createdAt: -1 }).toArray(),
+    col.submissions.find({}).sort({ createdAt: -1 }).toArray(),
+    getAttemptMap(),
+  ]);
 
   const trackRows = allRows.filter((r) => r.examId === track.id);
   const rows = trackRows.length > 0 ? trackRows : allRows;
-
-  const allSubs = await db
-    .select()
-    .from(submissions)
-    .orderBy(desc(submissions.createdAt));
-  const attemptMap = await getAttemptMap();
 
   const items = rows.map((ex) => {
     const attempt = attemptOf(attemptMap, ex.id);
@@ -91,6 +84,7 @@ const listeningSubmitSchema = z.object({
 
 router.post("/practice/listening-submit", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const body = await c.req.json();
   const parsed = listeningSubmitSchema.safeParse(body);
   if (!parsed.success) {
@@ -98,7 +92,7 @@ router.post("/practice/listening-submit", async (c) => {
   }
 
   const d = parsed.data;
-  const [ex] = await db.select().from(exercises).where(eq(exercises.id, d.exerciseId));
+  const ex = await col.exercises.findOne({ id: d.exerciseId });
   if (!ex) return c.json({ error: "Không tìm thấy bài Listening" }, 404);
 
   const { track } = await getActiveExamTrack(ex.examId);
@@ -139,7 +133,7 @@ router.post("/practice/listening-submit", async (c) => {
   const nowIso = now.toISOString();
   const subId = `sub-list-${crypto.randomBytes(4).toString("hex")}`;
 
-  await db.insert(submissions).values({
+  await col.submissions.insertOne({
     id: subId,
     examId: track.id,
     exerciseId: ex.id,
@@ -164,47 +158,51 @@ router.post("/practice/listening-submit", async (c) => {
         .update(`${ex.id}:${q.id}`)
         .digest("hex")
         .slice(0, 10)}`;
-      await db
-        .insert(reviewItems)
-        .values({
-          id: revId,
-          itemType: "mistake",
-          skill: "listening",
-          grammarCode: null,
-          frontJson: JSON.stringify({
-            label: `Listening (${track.name} · ${ex.accent ?? "Mix"})`,
-            prompt: q.prompt,
-            sourceExerciseId: ex.id,
-          }),
-          backJson: JSON.stringify({
-            answer: q.options[q.correctIndex] ?? "",
-            en: q.explainEn,
-            vi: q.explainVi,
-          }),
-          fsrsStateJson: JSON.stringify(emptyCard),
-          nextReviewAt: nowIso,
-          createdAt: nowIso,
-        })
-        .onConflictDoNothing();
+      await col.reviewItems.updateOne(
+        { id: revId },
+        {
+          $setOnInsert: {
+            id: revId,
+            itemType: "mistake",
+            skill: "listening",
+            grammarCode: null,
+            frontJson: JSON.stringify({
+              label: `Listening (${track.name} · ${ex.accent ?? "Mix"})`,
+              prompt: q.prompt,
+              sourceExerciseId: ex.id,
+            }),
+            backJson: JSON.stringify({
+              answer: q.options[q.correctIndex] ?? "",
+              en: q.explainEn,
+              vi: q.explainVi,
+            }),
+            fsrsStateJson: JSON.stringify(emptyCard),
+            nextReviewAt: nowIso,
+            createdAt: nowIso,
+          },
+        },
+        { upsert: true }
+      );
     }
   }
 
-  // Chỉ lần nghe ĐẦU TIÊN ở chế độ thi (giới hạn lượt nghe, không tua) mới tính vào điểm ước tính
   const examLikeMode = d.mode === "aptis_exam" || d.mode === "vlu_exam";
   const countedInEstimate = firstAttempt && examLikeMode && questions.length > 0;
   if (countedInEstimate) {
-    await db
-      .update(examTracks)
-      .set({
-        estListening: blendEstimate(
-          track.estListening,
-          scoreVstep,
-          questions.length,
-          track.scaleMax
-        ),
-        updatedAt: nowIso,
-      })
-      .where(eq(examTracks.id, track.id));
+    await col.examTracks.updateOne(
+      { id: track.id },
+      {
+        $set: {
+          estListening: blendEstimate(
+            track.estListening,
+            scoreVstep,
+            questions.length,
+            track.scaleMax
+          ),
+          updatedAt: nowIso,
+        },
+      }
+    );
   }
 
   await recordStudyProgress({
@@ -236,6 +234,7 @@ const dictationCompleteSchema = z.object({
 
 router.post("/practice/dictation-complete", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const body = await c.req.json();
   const parsed = dictationCompleteSchema.safeParse(body);
   if (!parsed.success) {
@@ -251,7 +250,7 @@ router.post("/practice/dictation-complete", async (c) => {
     "listening"
   );
 
-  await db.insert(submissions).values({
+  await col.submissions.insertOne({
     id: `sub-dict-${crypto.randomBytes(4).toString("hex")}`,
     examId: track.id,
     exerciseId: parsed.data.exerciseId,

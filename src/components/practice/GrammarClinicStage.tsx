@@ -3,6 +3,7 @@ import { api, type GrammarDrillItem } from "../../lib/api";
 import { GRAMMAR_TAXONOMY } from "../../lib/grammar";
 import type { GrammarCode } from "../../types/vstep";
 import { DualLangText } from "../common/DualLangText";
+import { QuestionDocLinkBar } from "../guide/GrammarReferenceDrawer";
 
 interface GrammarClinicStageProps {
   exerciseId: string;
@@ -355,6 +356,19 @@ export function GrammarClinicStage({
               defaultLang={explainDefaultLang}
               compact
             />
+            <div className="mt-2.5">
+              <QuestionDocLinkBar
+                compact
+                input={{
+                  code: drill.code,
+                  prompt: drill.wrong,
+                  answer: drill.fixed,
+                  explainEn: drill.explainEn,
+                  explainVi: drill.explainVi,
+                  skill: "grammar",
+                }}
+              />
+            </div>
           </div>
         )}
 

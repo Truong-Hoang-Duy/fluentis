@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -n API,WEB -c cyan,green \"pnpm dev:api\" \"pnpm dev:web\"",
+    "dev:open": "concurrently -n API,WEB,OPEN -c cyan,green,yellow \"pnpm dev:api\" \"pnpm dev:web\" \"node scripts/open-browser.mjs\"",
     "dev:api": "tsx watch server/index.ts",
     "dev:web": "vite",
     "build": "tsc --noEmit && vite build",
@@ -14,9 +15,8 @@
   },
   "dependencies": {
     "@hono/node-server": "^1.14.1",
-    "@libsql/client": "^0.15.15",
-    "drizzle-orm": "^0.44.2",
     "hono": "^4.7.10",
+    "mongodb": "^7.10.1",
     "msedge-tts": "^2.1.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
@@ -31,7 +31,6 @@
     "@vitejs/plugin-react": "^4.5.2",
     "concurrently": "^9.1.2",
     "dotenv": "^16.5.0",
-    "drizzle-kit": "^0.31.1",
     "tailwindcss": "^4.1.8",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3",

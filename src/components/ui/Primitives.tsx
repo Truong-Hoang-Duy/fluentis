@@ -72,11 +72,11 @@ export function Button({
     <button
       type={type}
       disabled={disabled}
-      className={`inline-flex cursor-pointer items-center justify-center font-semibold whitespace-nowrap transition-all duration-150 select-none active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/35 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 ${VARIANT_CLS[variant]} ${SIZE_CLS[size]} ${fullWidth ? "w-full" : ""} ${className}`}
+      className={`inline-flex max-w-full min-w-0 cursor-pointer items-center justify-center overflow-hidden font-semibold whitespace-nowrap transition-all duration-150 select-none active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/35 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 ${VARIANT_CLS[variant]} ${SIZE_CLS[size]} ${fullWidth ? "w-full" : ""} ${className}`}
       {...rest}
     >
       {leftIcon && <span className="shrink-0">{leftIcon}</span>}
-      <span>{children}</span>
+      <span className="truncate">{children}</span>
       {rightIcon && <span className="shrink-0">{rightIcon}</span>}
     </button>
   );

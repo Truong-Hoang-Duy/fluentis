@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "./lib/api";
 import { formatExamScoreFull } from "./lib/examUtils";
-import { GRAMMAR_TAXONOMY } from "./lib/grammar";
 import type {
   CoachNote,
   DashboardResponse,
@@ -23,13 +22,6 @@ import {
   type StudyIntensity,
 } from "./components/layout/GuidedSessionBar";
 import { useStudyClock } from "./lib/studyClock";
-
-/** Mục tiêu phút/ngày của từng cường độ (dùng để tính "Overdrive" = vượt mục tiêu) */
-const INTENSITY_TOTAL_MIN: Record<StudyIntensity, number> = {
-  intensive: 120,
-  standard: 90,
-  lite: 45,
-};
 import { AntigravityPanel } from "./components/layout/AntigravityPanel";
 import { ExamSwitcherModal } from "./components/dashboard/ExamSwitcherModal";
 import { TodayMinimalView } from "./components/dashboard/TodayMinimalView";
@@ -38,8 +30,21 @@ import { PracticeHubView } from "./components/practice/PracticeHubView";
 import { ExamSimulatorView } from "./components/exam/ExamSimulatorView";
 import { ReviewView } from "./components/practice/ReviewView";
 import { ExamGuideView } from "./components/guide/ExamGuideView";
+import {
+  GrammarDocNavContext,
+  GrammarReferenceDrawer,
+  type DocTarget,
+} from "./components/guide/GrammarReferenceDrawer";
 import { DetailModal } from "./components/common/DetailModal";
 import { DualLangText } from "./components/common/DualLangText";
+import { WordLookupProvider } from "./components/common/WordLookup";
+
+/** Mục tiêu phút/ngày theo quỹ thời gian người học chọn (mặc định 30 phút/ngày) */
+const INTENSITY_TOTAL_MIN: Record<StudyIntensity, number> = {
+  lite: 30,
+  standard: 60,
+  intensive: 90,
+};
 
 function parseRouteFromPathname(pathname: string): {
   tab: MainTab;
@@ -93,78 +98,81 @@ export default function App() {
 
   const [tab, setTab] = useState<MainTab>(initialRoute.tab);
   const [practiceSkill, setPracticeSkill] = useState<PracticeSkillTab>(
-    initialRoute.skill ?? "vocab"
+    initialRoute.skill ?? "grammar"
   );
-  // Chế độ cụ thể cần mở trong màn luyện tập (VD: viết lại bài đã chấm, nghe chế độ thi...)
   const [practiceFocus, setPracticeFocus] = useState<PracticeFocus | null>(null);
+
+  // Mặc định 30 phút/ngày (lite) để người tự học mở lên là theo được ngay
   const [intensity, setIntensity] = useState<StudyIntensity>(() => {
-    if (typeof window === "undefined") return "intensive";
-    const saved = window.localStorage.getItem("examhub_intensity");
-    return saved === "standard" || saved === "lite" ? saved : "intensive";
+    if (typeof window === "undefined") return "lite";
+    const saved = window.localStorage.getItem("fluentis_aptis_intensity_v2");
+    return saved === "standard" || saved === "intensive" ? saved : "lite";
   });
+
   const [darkMode, setDarkMode] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [examModalOpen, setExamModalOpen] = useState(false);
 
-  // Chuỗi học dẫn đường theo từng buổi Sáng / Chiều / Tối hoặc cả ngày
   const [guidedActive, setGuidedActive] = useState(false);
-  const [guidedPeriod, setGuidedPeriod] = useState<SessionPeriod>("morning");
   const [guidedIdx, setGuidedIdx] = useState(0);
 
-  const [diagGateNotice, setDiagGateNotice] = useState<string | null>(null);
-  const autoCheckedExamRef = useRef<string | null>(null);
-
-  const [inspectedGrammar, setInspectedGrammar] = useState<GrammarCode | null>(null);
+  const [docDrawerTarget, setDocDrawerTarget] = useState<DocTarget | null>(null);
+  const [guideDocTarget, setGuideDocTarget] = useState<DocTarget | null>(null);
   const [inspectedNote, setInspectedNote] = useState<CoachNote | null>(null);
   const [inspectedSubmission, setInspectedSubmission] = useState<SubmissionRecord | null>(null);
   const [dynamicContext, setDynamicContext] = useState<{ title: string; prompt: string } | null>(
     null
   );
 
+  const openDocDrawer = useCallback((target: DocTarget) => {
+    setDocDrawerTarget(target);
+  }, []);
+
+  const openDocInGuide = useCallback((target: DocTarget) => {
+    setDocDrawerTarget(null);
+    setGuideDocTarget(target);
+    setGuidedActive(false);
+    setTab("guide");
+  }, []);
+
+  const handleInspectGrammar = useCallback((code: GrammarCode) => {
+    setDocDrawerTarget({ code });
+  }, []);
+
   const handleContextChange = useCallback((title: string, prompt: string) => {
     setDynamicContext({ title, prompt });
   }, []);
 
-  const loadDashboard = useCallback(async () => {
+  const fetchDashboardWithRetry = useCallback(async (retries: number) => {
     setSyncing(true);
     try {
       const res = await api.getDashboard();
       setData(res);
       setError(null);
-      if (autoCheckedExamRef.current !== res.activeExam.id) {
-        autoCheckedExamRef.current = res.activeExam.id;
-        const currentUrlRoute = parseRouteFromPathname(window.location.pathname);
-        if (!res.activeExam.diagnosticDone && currentUrlRoute.tab !== "guide") {
-          setTab("diagnostic");
-          setDiagGateNotice(
-            `Hoàn thành bài Đầu vào ${res.activeExam.name} (15 phút) để đo điểm nền — lộ trình Ngày 1 sẽ mở khóa ngay khi bạn nộp bài!`
-          );
-        } else {
-          if (currentUrlRoute.explicitRoute) {
-            setTab(currentUrlRoute.tab);
-            if (currentUrlRoute.skill) setPracticeSkill(currentUrlRoute.skill);
-          } else {
-            setTab("today");
-          }
-          setDiagGateNotice(null);
-        }
-      }
     } catch (err) {
+      if (retries > 0) {
+        await new Promise((r) => window.setTimeout(r, 800));
+        await fetchDashboardWithRetry(retries - 1);
+        return;
+      }
       setError(err instanceof Error ? err.message : "Không thể kết nối API Fluentis");
     } finally {
       setSyncing(false);
     }
   }, []);
 
+  const loadDashboard = useCallback(async () => {
+    await fetchDashboardWithRetry(0);
+  }, [fetchDashboardWithRetry]);
+
   useEffect(() => {
-    void loadDashboard();
-  }, [loadDashboard]);
+    void fetchDashboardWithRetry(4);
+  }, [fetchDashboardWithRetry]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
 
-  // Đồng bộ 2 chiều với đường dẫn trình duyệt (/huong-dan, /video, /luyen-tap, /phong-thi, /on-the)
   useEffect(() => {
     const nextPath = tabToPathname(tab, practiceSkill);
     if (window.location.pathname !== nextPath) {
@@ -182,16 +190,18 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
-  const handleChangeIntensity = useCallback((next: StudyIntensity) => {
-    setIntensity(next);
-    window.localStorage.setItem("examhub_intensity", next);
-    void api
-      .updateProfile({ dailyFloorMinutes: INTENSITY_TOTAL_MIN[next] })
-      .then(() => loadDashboard())
-      .catch(() => {});
-  }, [loadDashboard]);
+  const handleChangeIntensity = useCallback(
+    (next: StudyIntensity) => {
+      setIntensity(next);
+      window.localStorage.setItem("fluentis_aptis_intensity_v2", next);
+      void api
+        .updateProfile({ dailyFloorMinutes: INTENSITY_TOTAL_MIN[next] })
+        .then(() => loadDashboard())
+        .catch(() => {});
+    },
+    [loadDashboard]
+  );
 
-  // Đồng bộ mục tiêu phút/ngày trên server với cường độ đang chọn (để "Overdrive" có ý nghĩa)
   useEffect(() => {
     if (!data) return;
     const target = INTENSITY_TOTAL_MIN[intensity];
@@ -200,14 +210,12 @@ export default function App() {
     }
   }, [data, intensity]);
 
-  // Đồng hồ học thật: chỉ đếm khi đang ở màn học và có thao tác
   const clock = useStudyClock({
     examId: data?.activeExam.id ?? null,
     day: data?.activeExam.currentDay ?? null,
     enabled: Boolean(data) && tab !== "today",
   });
 
-  // Quay về màn Hôm nay → tải lại để thấy phút học & tiến độ mới nhất
   const prevTabRef = useRef(tab);
   useEffect(() => {
     if (tab === "today" && prevTabRef.current !== "today") void loadDashboard();
@@ -236,162 +244,160 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [drawerOpen, loadDashboard]);
 
-  // Lịch học mỗi ngày (120p ở chế độ Tăng tốc; 90p/45p co giãn theo tỉ lệ).
-  // Phân bổ trung bình/ngày: Từ mới 15 · Ôn FSRS 15 · Core 10 (ngày lẻ) · Listening 15 · Reading 15
-  // · Writing 30 · Speaking 25. Video & tranh không còn trong lịch hằng ngày (tuỳ chọn cuối tuần).
+  // Chu trình học mới: Ôn bài cũ & Ghi từ vựng từ đoạn văn ↔ Luyện đề thực chiến mỗi ngày
   const fullDaySteps = useMemo<GuidedStep[]>(() => {
     const day = data?.activeExam.currentDay ?? 1;
     const isEven = day % 2 === 0;
-    const coreIsVocab = day % 4 === 3; // ngày lẻ xen kẽ: Core Grammar ↔ Core Vocab
-    const due = data?.dueReviewCount ?? 0;
-    const scale = intensity === "intensive" ? 1 : intensity === "standard" ? 0.75 : 0.4;
-    const sc = (m: number) => Math.max(4, Math.round(m * scale));
+    const coreIsVocab = day % 3 === 0;
+    const ctx = data?.contextualReview;
+    const hasPastTests = (ctx?.completedCount ?? 0) > 0;
+    const unreviewedCount = ctx?.unreviewedCount ?? 0;
+    const recTitle = ctx?.recommendedTitle;
 
-    const newWordsStep: GuidedStep = {
-      id: "m-vocab-new",
-      period: "morning",
-      title: "Từ mới hôm nay (B1–B2): nghe · gõ lại · chấm độ nhớ",
-      minutes: sc(15),
-      target: "vocab",
-      focus: "vocab_new",
-      hint: "Gõ lại từng từ 1 lần rồi tự đặt 1 câu thật về bản thân",
-    };
-    const fsrsStep: GuidedStep = {
-      id: "e-fsrs",
-      period: "evening",
-      title: due > 0 ? `Ôn FSRS: quét sạch ${due} thẻ đến hạn` : "Ôn FSRS (không còn thẻ đến hạn)",
-      minutes: sc(15),
-      target: "review",
-      hint: "Gõ đáp án trước khi lật thẻ — nhớ chủ động mới hiệu quả",
-      slotToMark: "eveningStatus",
-    };
-
-    if (!isEven) {
-      return [
-        newWordsStep,
-        coreIsVocab
-          ? {
-              id: "m-core-vocab",
-              period: "morning",
-              title: "Core Vocab: 1 bộ nối từ (5 chọn 10) chưa làm",
-              minutes: sc(10),
-              target: "vocab",
-              focus: "vocab_matching",
-              hint: "Lần làm đầu tiên mới được tính vào điểm Core ước tính",
-            }
-          : {
-              id: "m-core-gram",
-              period: "morning",
-              title: "Core Grammar: 1 bộ trắc nghiệm A/B/C chưa làm",
-              minutes: sc(10),
-              target: "grammar",
-              focus: "grammar_mcq",
-              hint: "Lần làm đầu tiên mới được tính vào điểm Core ước tính",
-            },
-        {
-          id: "m-listen",
+    const contextualReviewStep: GuidedStep = hasPastTests
+      ? {
+          id: "d-ctx-review",
           period: "morning",
-          title: "Listening luyện tập: 1 bài mới (được nghe lại, 0.85x) + chép chính tả",
-          minutes: sc(10),
-          target: "listening",
-          focus: "listening_practice",
+          title:
+            unreviewedCount > 0
+              ? "Ôn lại đề cũ & Ghi từ vựng từ đoạn văn"
+              : "Đọc ôn bài cũ & Kiểm tra từ vựng ngữ cảnh",
+          subtitle: recTitle
+            ? `Đọc lại "${recTitle}" → ghi & gõ từ trong câu gốc → kiểm tra nhanh.`
+            : "Đọc lại đoạn văn đã học, ghi từ vựng B1–B2 trong bài rồi làm kiểm tra ngắn.",
+          minutes: intensity === "lite" ? 10 : 15,
+          target: "contextual_review",
+          focus: "contextual_review",
+          hint: "Bôi đen bất kỳ từ nào trong đoạn văn để ghi thêm vào sổ từ trước khi kiểm tra.",
           slotToMark: "morningStatus",
-        },
-        {
-          id: "a-read",
-          period: "afternoon",
-          title: "Reading: 1 bài chưa làm — không mở bản dịch khi đang làm",
-          minutes: sc(30),
-          target: "reading",
-          focus: "reading",
-          hint: "Mở bản dịch trước khi nộp → bài không được tính vào điểm ước tính",
-        },
-        {
-          id: "a-write-short",
-          period: "afternoon",
-          title: "Writing Part 1–3: trả lời ngắn · điền form · 3 tin nhắn chat",
-          minutes: sc(15),
-          target: "writing",
-          focus: "writing_parts123",
-          slotToMark: "afternoonStatus",
-        },
-        {
-          id: "e-speak",
+        }
+      : {
+          id: "d-ctx-review-after",
           period: "evening",
-          title: "Speaking Part 1–3: nghe bíp là nói ngay, không có thời gian chuẩn bị",
-          minutes: sc(25),
+          title: "Ôn lại đề vừa làm (Chiều nay hoặc Sáng mai)",
+          subtitle:
+            "Sau khi nộp đề ở Bước 1–2: đọc lại đoạn văn, rút từ vựng trong bài và kiểm tra nhanh.",
+          minutes: intensity === "lite" ? 8 : 15,
+          target: "contextual_review",
+          focus: "contextual_review",
+          hint: "Có thể làm ngay chiều/tối nay sau khi giải đề, hoặc để sáng ngày mai mở đầu ngày mới.",
+          slotToMark: "eveningStatus",
+        };
+
+    const coreExamStep: GuidedStep = coreIsVocab
+      ? {
+          id: "d-core-vocab",
+          period: hasPastTests ? "afternoon" : "morning",
+          title: "Luyện đề mỗi ngày · Từ vựng nối từ (5 chọn 10)",
+          subtitle:
+            "Giải 1 bộ nối từ đúng cấu trúc thi — có dịch tiếng Việt khi cần & giải thích cụm từ hay đi cùng nhau.",
+          minutes: intensity === "lite" ? 10 : 15,
+          target: "vocab",
+          focus: "vocab_matching",
+          hint: "Làm xong bấm vào thẻ Tài liệu dưới câu hỏi để xem lại cụm từ dễ nhầm.",
+          slotToMark: hasPastTests ? "afternoonStatus" : "morningStatus",
+        }
+      : {
+          id: "d-core-gram",
+          period: hasPastTests ? "afternoon" : "morning",
+          title: "Luyện đề mỗi ngày · 10 câu Core Ngữ pháp (A/B/C)",
+          subtitle:
+            "Mỗi câu chọn xong (đúng hay sai) đều trỏ thẳng tới bài Tài liệu các Thì & Cấu trúc.",
+          minutes: intensity === "lite" ? 10 : 15,
+          target: "grammar",
+          focus: "grammar_mcq",
+          hint: "Bấm 'Đọc bài giảng tại chỗ' ngay dưới câu hỏi để ôn lại đúng cấu trúc vừa gặp.",
+          slotToMark: hasPastTests ? "afternoonStatus" : "morningStatus",
+        };
+
+    const readingExamStep: GuidedStep = {
+      id: "d-read",
+      period: hasPastTests ? "evening" : "afternoon",
+      title: "Luyện đề Đọc hiểu thực chiến",
+      subtitle:
+        "Giải 1 đề đọc ngắn — nộp xong xem dẫn chứng tô sáng & dùng đoạn văn này để ôn từ vào buổi sau.",
+      minutes: intensity === "lite" ? 10 : intensity === "standard" ? 18 : 25,
+      target: "reading",
+      focus: "reading",
+      hint: "Đề bạn làm hôm nay sẽ tự động được trích từ vựng để ôn lại vào chiều nay hoặc sáng mai.",
+      slotToMark: hasPastTests ? "eveningStatus" : "afternoonStatus",
+    };
+
+    const listeningExamStep: GuidedStep = {
+      id: "d-listen",
+      period: hasPastTests ? "evening" : "afternoon",
+      title: "Luyện đề Nghe hiểu thực chiến (nghe 2 lượt)",
+      subtitle:
+        "Giải 1 đề nghe giọng Anh/Úc/Mỹ — nộp xong có transcript & liên kết cấu trúc để ôn lại.",
+      minutes: intensity === "lite" ? 10 : intensity === "standard" ? 15 : 25,
+      target: "listening",
+      focus: isEven ? "listening_exam" : "listening_practice",
+      hint: "Chú ý thông tin đổi ý sau 'but / actually / however' — đề nghe xong sẽ sẵn sàng để ôn từ.",
+      slotToMark: hasPastTests ? "eveningStatus" : "afternoonStatus",
+    };
+
+    const productiveStep: GuidedStep = isEven
+      ? {
+          id: "d-write",
+          period: "evening",
+          title:
+            day % 4 === 0
+              ? "Thực hành đề Viết Email Part 4"
+              : "Thực hành đề Viết ngắn Part 1–3",
+          subtitle:
+            "Áp dụng các cấu trúc & từ vựng vừa học vào bài viết CLB, gửi chấm để lấy nhận xét B2.",
+          minutes: intensity === "standard" ? 15 : 30,
+          target: "writing",
+          focus: day % 4 === 0 ? "writing_part4" : "writing_parts123",
+          hint: "Tra nhanh cấu trúc Email Trang trọng / Thân mật (G11) trong ngăn Tài liệu nếu quên.",
+        }
+      : {
+          id: "d-speak",
+          period: "evening",
+          title: "Thực hành đề Nói Aptis (Part 1–4)",
+          subtitle: "Thu âm phản xạ 1–2 phút theo gợi ý ý tưởng và gửi chấm phát âm.",
+          minutes: intensity === "standard" ? 15 : 25,
           target: "speaking",
           focus: "speaking_studio",
-          hint: "Nộp bản ghi để Antigravity nghe chấm phát âm",
-        },
-        fsrsStep,
+          hint: "Dùng các từ nối đối lập 'whereas / in contrast' vừa ôn để ăn điểm B2.",
+        };
+
+    // Nếu là Ngày 1 chưa có bài cũ: Làm đề trước (Bước 1 & 2) -> Ôn bài vừa làm (Bước 3)
+    if (!hasPastTests) {
+      if (intensity === "lite") {
+        return [coreExamStep, readingExamStep, contextualReviewStep];
+      }
+      return [
+        coreExamStep,
+        readingExamStep,
+        { ...listeningExamStep, slotToMark: undefined },
+        contextualReviewStep,
+      ];
+    }
+
+    // Đã có bài cũ: Đầu ngày luôn mở bằng Ôn bài cũ & Ghi từ ngữ cảnh -> sau đó Luyện đề mới hôm nay
+    const mainPassageOrAudio = isEven ? listeningExamStep : readingExamStep;
+    if (intensity === "lite") {
+      return [contextualReviewStep, coreExamStep, mainPassageOrAudio];
+    }
+
+    if (intensity === "standard") {
+      return [
+        contextualReviewStep,
+        coreExamStep,
+        { ...mainPassageOrAudio, slotToMark: undefined },
+        { ...productiveStep, slotToMark: "eveningStatus" },
       ];
     }
 
     return [
-      newWordsStep,
-      {
-        id: "m-listen-exam",
-        period: "morning",
-        title: "Listening chế độ thi: 2 lượt nghe, không tua → điền từ khóa sau khi nộp",
-        minutes: sc(20),
-        target: "listening",
-        focus: "listening_exam",
-        hint: "Đọc câu hỏi và các phương án TRƯỚC khi bấm nghe",
-        slotToMark: "morningStatus",
-      },
-      {
-        id: "a-write-p4",
-        period: "afternoon",
-        title: "Writing Part 4: email bạn thân (~50 từ) + email quản lý (120–150 từ)",
-        minutes: sc(30),
-        target: "writing",
-        focus: "writing_part4",
-        hint: "Xem bảng 'Giọng văn' — sửa hết cảnh báo trước khi nộp",
-      },
-      {
-        id: "a-rewrite",
-        period: "afternoon",
-        title: "Viết lại 1 bài đã chấm theo nhận xét (chưa có bài chấm → nhờ Antigravity chấm trước)",
-        minutes: sc(15),
-        target: "writing",
-        focus: "writing_rewrite",
-        slotToMark: "afternoonStatus",
-      },
-      {
-        id: "e-shadow",
-        period: "evening",
-        title: "Shadowing B2 (0.85x → 1.0x) từ bài mẫu đã chấm",
-        minutes: sc(10),
-        target: "speaking",
-        focus: "speaking_shadowing",
-      },
-      {
-        id: "e-speak",
-        period: "evening",
-        title: "Speaking Part 2–4: tả / so sánh tranh hoặc nói dài 2 phút",
-        minutes: sc(15),
-        target: "speaking",
-        focus: "speaking_studio",
-        hint: "Part 2–3 không có thời gian chuẩn bị; Part 4 có 60 giây",
-      },
-      fsrsStep,
+      contextualReviewStep,
+      coreExamStep,
+      { ...readingExamStep, slotToMark: undefined },
+      { ...listeningExamStep, slotToMark: undefined },
+      { ...productiveStep, slotToMark: "eveningStatus" },
     ];
-  }, [data?.activeExam.currentDay, data?.dueReviewCount, intensity]);
-
-  const activeSteps = useMemo(() => {
-    if (guidedPeriod === "all") return fullDaySteps;
-    return fullDaySteps.filter((s) => s.period === guidedPeriod);
-  }, [fullDaySteps, guidedPeriod]);
-
-  const periodLabel =
-    guidedPeriod === "morning"
-      ? "Buổi Sáng"
-      : guidedPeriod === "afternoon"
-        ? "Buổi Chiều"
-        : guidedPeriod === "evening"
-          ? "Buổi Tối"
-          : "Chuỗi Cả Ngày";
+  }, [data?.activeExam.currentDay, data?.contextualReview, intensity]);
 
   const navigateToGuidedStep = useCallback((step: GuidedStep) => {
     if (step.target === "review") {
@@ -405,24 +411,20 @@ export default function App() {
   }, []);
 
   const handleStartPeriod = useCallback(
-    (period: SessionPeriod) => {
-      const list =
-        period === "all" ? fullDaySteps : fullDaySteps.filter((s) => s.period === period);
-      if (list.length === 0) return;
-      setGuidedPeriod(period);
+    (_period: SessionPeriod) => {
+      if (fullDaySteps.length === 0) return;
       setGuidedIdx(0);
       setGuidedActive(true);
-      navigateToGuidedStep(list[0]);
+      navigateToGuidedStep(fullDaySteps[0]);
     },
     [fullDaySteps, navigateToGuidedStep]
   );
 
   const handleNextGuidedStep = async () => {
     if (!data) return;
-    const currentStep = activeSteps[guidedIdx];
+    const currentStep = fullDaySteps[guidedIdx];
     setBusy(true);
     try {
-      // Chỉ đánh dấu buổi đã xong — KHÔNG cộng phút theo kế hoạch (đồng hồ học tự đo thời gian thật)
       if (currentStep?.slotToMark) {
         await api.updateDailyPlan(data.activeExam.currentDay, {
           examId: data.activeExam.id,
@@ -430,10 +432,10 @@ export default function App() {
         });
       }
 
-      if (guidedIdx < activeSteps.length - 1) {
+      if (guidedIdx < fullDaySteps.length - 1) {
         const nextIdx = guidedIdx + 1;
         setGuidedIdx(nextIdx);
-        navigateToGuidedStep(activeSteps[nextIdx]);
+        navigateToGuidedStep(fullDaySteps[nextIdx]);
       } else {
         setGuidedActive(false);
         setTab("today");
@@ -444,7 +446,6 @@ export default function App() {
     }
   };
 
-  // Đánh dấu nhanh 1 buổi xong / hoàn tác — chỉ đổi trạng thái, không cộng phút
   const handleToggleSlotQuick = async (
     slot: "morningStatus" | "afternoonStatus" | "eveningStatus",
     next: SessionStatus
@@ -462,7 +463,6 @@ export default function App() {
     }
   };
 
-  // Ghi phút học NGOÀI app (VD: làm đề PDF chính thức trên giấy) — bạn tự nhập, có ghi rõ
   const handleLogOfflineMinutes = async (minutes: number) => {
     if (!data || !Number.isFinite(minutes) || minutes < 1) return;
     setBusy(true);
@@ -477,28 +477,17 @@ export default function App() {
     }
   };
 
-  // Mở một bước học từ thẻ buổi học trên màn Hôm nay (đúng chế độ của bước đó)
   const handleOpenStep = (step: GuidedStep) => {
-    if (data && !data.activeExam.diagnosticDone) {
-      handleSelectMainTab(step.target === "review" ? "review" : "practice");
-      return;
+    const idx = fullDaySteps.findIndex((s) => s.id === step.id);
+    if (idx >= 0) {
+      setGuidedIdx(idx);
+      setGuidedActive(true);
     }
     navigateToGuidedStep(step);
   };
 
   const handleSelectMainTab = (next: MainTab) => {
-    if (
-      data &&
-      !data.activeExam.diagnosticDone &&
-      next !== "diagnostic" &&
-      next !== "guide"
-    ) {
-      setTab("diagnostic");
-      setDiagGateNotice(
-        `Hãy hoàn thành bài Đầu vào ${data.activeExam.name} (15 phút) trước khi mở khóa các chế độ học!`
-      );
-      return;
-    }
+    if (next === "today") setGuidedActive(false);
     setTab(next);
     setDynamicContext(null);
   };
@@ -546,31 +535,32 @@ export default function App() {
   if (!data) {
     return (
       <div className="flex h-dvh items-center justify-center text-[13px] text-[var(--ink-muted)]">
-        Đang mở không gian học...
+        Đang mở không gian tự học Aptis B2...
       </div>
     );
   }
 
   const { activeExam } = data;
-  const grammarRule = inspectedGrammar ? GRAMMAR_TAXONOMY[inspectedGrammar] : null;
 
   const contextTitle =
     dynamicContext?.title ??
     (tab === "today"
-      ? `${activeExam.name} · Ngày ${activeExam.currentDay}/${activeExam.totalDays}`
+      ? `Aptis ESOL B2 · Ngày ${activeExam.currentDay}`
       : tab === "guide"
-        ? `Cẩm nang đề thi & Cách học · ${activeExam.name}`
+        ? "Cẩm nang đề thi Aptis ESOL B2"
         : tab === "exam_room"
-          ? `Phòng thi chuẩn máy tính · ${activeExam.name}`
+          ? "Phòng thi thử Aptis ESOL"
           : tab === "review"
-            ? "Kho thẻ ôn tập FSRS dùng chung"
-            : `${activeExam.name} · Luyện phản xạ (${practiceSkill})`);
+            ? "Kho thẻ ôn tập"
+            : `Luyện kỹ năng (${practiceSkill})`);
 
   const contextPrompt =
     dynamicContext?.prompt ??
-    `Kiểm tra tiến độ ${activeExam.name} (mục tiêu ${activeExam.targetLabel}, Ngày ${activeExam.currentDay}/${activeExam.totalDays}) và tạo thêm đề luyện sát format đi thi giúp tôi.`;
+    `Đang học Aptis ESOL General B2, Ngày ${activeExam.currentDay}.`;
 
   return (
+    <GrammarDocNavContext.Provider value={{ openDocDrawer, openDocInGuide }}>
+    <WordLookupProvider onCardSaved={() => void loadDashboard()}>
     <div className="flex h-dvh w-screen flex-col overflow-hidden bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <CleanTopNav
         activeTab={tab}
@@ -589,13 +579,13 @@ export default function App() {
       {guidedActive && (
         <GuidedSessionBar
           dayNumber={activeExam.currentDay}
-          periodLabel={periodLabel}
-          steps={activeSteps}
+          periodLabel={`Mục tiêu ${INTENSITY_TOTAL_MIN[intensity]}p`}
+          steps={fullDaySteps}
           currentIndex={guidedIdx}
           busy={busy}
           onJumpStep={(i) => {
             setGuidedIdx(i);
-            navigateToGuidedStep(activeSteps[i]);
+            navigateToGuidedStep(fullDaySteps[i]);
           }}
           onNextStep={() => void handleNextGuidedStep()}
           onExit={() => {
@@ -623,10 +613,22 @@ export default function App() {
               handleSelectMainTab("practice");
             }}
             onOpenReview={() => handleSelectMainTab("review")}
+            onOpenContextualReview={() => {
+              setPracticeSkill("contextual_review");
+              setPracticeFocus("contextual_review");
+              handleSelectMainTab("practice");
+            }}
             onOpenExamRoom={() => handleSelectMainTab("exam_room")}
-            onOpenGuide={() => handleSelectMainTab("guide")}
+            onOpenGuide={() => {
+              setGuideDocTarget(null);
+              handleSelectMainTab("guide");
+            }}
+            onOpenGrammarHandbook={() => {
+              setGuideDocTarget({ code: "G01" });
+              handleSelectMainTab("guide");
+            }}
             onChangeDay={(d) => void handleChangeDay(d)}
-            onInspectGrammar={setInspectedGrammar}
+            onInspectGrammar={handleInspectGrammar}
             onLogOfflineMinutes={(m) => void handleLogOfflineMinutes(m)}
           />
         )}
@@ -634,6 +636,7 @@ export default function App() {
         {tab === "guide" && (
           <ExamGuideView
             activeExam={activeExam}
+            initialDocTarget={guideDocTarget}
             onOpenSkill={(sk) => {
               setPracticeSkill(sk);
               setPracticeFocus(null);
@@ -648,6 +651,7 @@ export default function App() {
           <PracticeHubView
             activeSkill={practiceSkill}
             focus={practiceFocus}
+            preferredReviewExId={data.contextualReview?.recommendedExerciseId}
             currentDay={activeExam.currentDay}
             intensity={intensity}
             explainDefaultLang={data.profile.explainDefaultLang}
@@ -655,7 +659,7 @@ export default function App() {
               setPracticeSkill(sk);
               setPracticeFocus(null);
             }}
-            onInspectGrammar={setInspectedGrammar}
+            onInspectGrammar={handleInspectGrammar}
             onProgressUpdated={loadDashboard}
             onContextChange={handleContextChange}
           />
@@ -682,23 +686,14 @@ export default function App() {
           <div className="mx-auto h-full max-w-5xl overflow-y-auto pb-16 md:overflow-hidden md:pb-0">
             <DiagnosticView
               explainDefaultLang={data.profile.explainDefaultLang}
-              gateNotice={
-                !activeExam.diagnosticDone
-                  ? diagGateNotice ??
-                    `Hoàn thành bài Đầu vào ${activeExam.name} 15 phút để mở khóa lộ trình Ngày 1!`
-                  : null
-              }
+              gateNotice={null}
               onSubmitted={loadDashboard}
-              onEnterRoadmap={() => {
-                setDiagGateNotice(null);
-                setTab("today");
-              }}
+              onEnterRoadmap={() => setTab("today")}
             />
           </div>
         )}
       </main>
 
-      {/* Thanh điều hướng dưới đáy cho Điện thoại (< md) */}
       <MobileBottomNav
         activeTab={tab}
         dueReviewCount={data.dueReviewCount}
@@ -737,41 +732,12 @@ export default function App() {
         onReload={loadDashboard}
       />
 
-      <DetailModal
-        open={Boolean(grammarRule)}
-        title={grammarRule ? `${grammarRule.code} · ${grammarRule.nameVi}` : ""}
-        subtitle="Lỗi ngữ pháp nền dùng chung cho mọi kỳ thi"
-        badge="Ngữ pháp"
-        onClose={() => setInspectedGrammar(null)}
-      >
-        {grammarRule && (
-          <div className="space-y-4">
-            <DualLangText
-              en={grammarRule.detailEn}
-              vi={grammarRule.detailVi}
-              defaultLang={data.profile.explainDefaultLang}
-            />
-            <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
-              <div className="rounded-xl border border-red-500/30 bg-[var(--danger-soft)] p-3">
-                <div className="text-[11px] font-semibold uppercase text-[var(--danger)]">
-                  Câu sai thường gặp
-                </div>
-                <p className="mt-1 text-[13px] text-[var(--ink-primary)]">
-                  {grammarRule.wrongExample}
-                </p>
-              </div>
-              <div className="rounded-xl border border-emerald-500/30 bg-[var(--success-soft)] p-3">
-                <div className="text-[11px] font-semibold uppercase text-[var(--success)]">
-                  Cách viết chuẩn B2
-                </div>
-                <p className="mt-1 text-[13px] text-[var(--ink-primary)]">
-                  {grammarRule.rightExample}
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-      </DetailModal>
+      <GrammarReferenceDrawer
+        target={docDrawerTarget}
+        onClose={() => setDocDrawerTarget(null)}
+        onSelectCategory={setDocDrawerTarget}
+        onOpenFullGuide={openDocInGuide}
+      />
 
       <DetailModal
         open={Boolean(inspectedNote)}
@@ -836,7 +802,7 @@ export default function App() {
               inspectedSubmission.grading.upgrades.length > 0 && (
                 <div className="space-y-2">
                   <div className="text-[12px] font-semibold text-[var(--ink-primary)]">
-                    Nâng cấp A2 → B2 (đã tự động lưu vào Kho FSRS chung)
+                    Nâng cấp câu lên mức B2 (đã tự lưu vào Kho ôn thẻ)
                   </div>
                   {inspectedSubmission.grading.upgrades.map((u, idx) => (
                     <div
@@ -853,5 +819,7 @@ export default function App() {
         )}
       </DetailModal>
     </div>
+    </WordLookupProvider>
+    </GrammarDocNavContext.Provider>
   );
 }

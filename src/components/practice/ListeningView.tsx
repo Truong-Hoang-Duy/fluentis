@@ -6,6 +6,7 @@ import { pickNextExercise, staleContentNoticeVi } from "../../lib/exercisePicker
 import type { ExamTrack } from "../../types/vstep";
 import { DualLangText } from "../common/DualLangText";
 import { IconPause, IconPlay, IconVolume } from "../common/Icons";
+import { QuestionDocLinkBar } from "../guide/GrammarReferenceDrawer";
 import type { PracticeFocus } from "../layout/GuidedSessionBar";
 
 interface ListeningViewProps {
@@ -558,7 +559,7 @@ export function ListeningView({
                   <div className="text-[11px] font-semibold text-[var(--ink-muted)]">
                     {exercise.part} · {exercise.level}
                   </div>
-                  <h2 className="mt-0.5 truncate text-[14.5px] font-bold text-[var(--ink-primary)]">
+                  <h2 className="mt-0.5 text-[14.5px] font-bold leading-snug text-[var(--ink-primary)]">
                     {exercise.title}
                   </h2>
                 </div>
@@ -884,6 +885,17 @@ export function ListeningView({
                         en={currentQ.explainEn}
                         vi={currentQ.explainVi}
                         defaultLang={explainDefaultLang}
+                      />
+                      <QuestionDocLinkBar
+                        compact
+                        input={{
+                          prompt: currentQ.prompt,
+                          options: currentQ.options,
+                          answer: currentQ.options[currentQ.correctIndex],
+                          explainEn: currentQ.explainEn,
+                          explainVi: currentQ.explainVi,
+                          skill: "listening",
+                        }}
                       />
                     </div>
                   )}

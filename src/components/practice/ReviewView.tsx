@@ -3,6 +3,7 @@ import { api, type ReviewCardRecord, type ReviewQueueResponse } from "../../lib/
 import { playNeuralSpeech } from "../../lib/audio";
 import { DualLangText } from "../common/DualLangText";
 import { IconVolume } from "../common/Icons";
+import { QuestionDocLinkBar } from "../guide/GrammarReferenceDrawer";
 
 interface ReviewViewProps {
   explainDefaultLang: "en" | "vi";
@@ -344,6 +345,22 @@ export function ReviewView({
                       />
                     </div>
                   </div>
+
+                  {(current.grammarCode ||
+                    current.itemType === "grammar" ||
+                    current.itemType === "mistake") && (
+                    <QuestionDocLinkBar
+                      compact
+                      input={{
+                        code: current.grammarCode,
+                        prompt: current.front.prompt,
+                        answer: current.back.answer,
+                        explainEn: current.back.en,
+                        explainVi: current.back.vi,
+                        skill: current.skill,
+                      }}
+                    />
+                  )}
 
                   <div className="space-y-1.5">
                     <div className="text-center text-[11.5px] text-[var(--ink-muted)]">

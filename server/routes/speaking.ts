@@ -1,10 +1,8 @@
 import { Hono } from "hono";
-import { desc, eq } from "drizzle-orm";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { db } from "../db/client";
-import { coachNotes, exercises, submissions } from "../db/schema";
+import { getCollections } from "../db/client";
 import { getActiveExamTrack, recordStudyProgress } from "../db/examHelpers";
 import { seedDatabaseIfEmpty } from "../db/seedData";
 
@@ -39,21 +37,16 @@ export function resolveLocalRecordingPath(audioUrl: string | null | undefined): 
 
 router.get("/practice/speaking", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const { track } = await getActiveExamTrack(c.req.query("examId"));
 
-  const allRows = await db
-    .select()
-    .from(exercises)
-    .where(eq(exercises.skill, "speaking"))
-    .orderBy(desc(exercises.createdAt));
+  const [allRows, allSubs] = await Promise.all([
+    col.exercises.find({ skill: "speaking" }).sort({ createdAt: -1 }).toArray(),
+    col.submissions.find({}).sort({ createdAt: -1 }).toArray(),
+  ]);
 
   const trackRows = allRows.filter((r) => r.examId === track.id);
   const rows = trackRows.length > 0 ? trackRows : allRows;
-
-  const allSubs = await db
-    .select()
-    .from(submissions)
-    .orderBy(desc(submissions.createdAt));
 
   const items = rows.map((ex) => {
     const history = allSubs
@@ -94,6 +87,7 @@ router.get("/practice/speaking", async (c) => {
 
 router.post("/practice/speaking-submit", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const contentType = c.req.header("content-type") || "";
 
   let exerciseId = "";
@@ -149,7 +143,7 @@ router.post("/practice/speaking-submit", async (c) => {
     return c.json({ error: "Thiếu exerciseId" }, 400);
   }
 
-  const [ex] = await db.select().from(exercises).where(eq(exercises.id, exerciseId));
+  const ex = await col.exercises.findOne({ id: exerciseId });
   if (!ex) {
     return c.json({ error: "Không tìm thấy đề Speaking" }, 404);
   }
@@ -158,7 +152,7 @@ router.post("/practice/speaking-submit", async (c) => {
   const nowIso = new Date().toISOString();
   const subId = `sub-spk-${crypto.randomBytes(4).toString("hex")}`;
 
-  await db.insert(submissions).values({
+  await col.submissions.insertOne({
     id: subId,
     examId: track.id,
     exerciseId: ex.id,
@@ -168,11 +162,7 @@ router.post("/practice/speaking-submit", async (c) => {
     userAnswerJson: JSON.stringify({
       transcript,
       mode,
-      // Transcript do nhận dạng giọng nói của trình duyệt tạo ra: nó hay "đoán đúng" từ bị phát âm sai.
-      // Khi chấm phát âm/độ trôi chảy, hãy NGHE file ghi âm (localAudioPath), đừng chỉ đọc transcript.
       transcriptSource: "browser-asr",
-      gradingNoteVi:
-        "Transcript tự động có thể che lỗi phát âm — chấm phát âm & độ trôi chảy dựa trên file ghi âm.",
     }),
     audioUrl,
     scoreVstep: null,
@@ -183,17 +173,17 @@ router.post("/practice/speaking-submit", async (c) => {
     gradedAt: null,
   });
 
-  await db.insert(coachNotes).values({
+  await col.coachNotes.insertOne({
     id: `note-${crypto.randomBytes(4).toString("hex")}`,
     examId: track.id,
     exerciseId: ex.id,
     submissionId: subId,
     titleVi: `Đã thu Speaking (${track.name}) · ${ex.part}`,
-    summaryEn: `Saved ${durationSec}s recording for ${track.name}. Ask Antigravity in chat to listen, grade (${track.targetLabel}), and build your B2 Shadowing script.`,
-    summaryVi: `Đã lưu bản thu ${durationSec}s (${track.name}). Nhắn chat Antigravity: "Chấm bài nói vừa nộp" để AI nghe file chấm phát âm (${track.targetLabel}) & tạo bản Shadowing B2.`,
-    detailEn: `Submission ${subId} (${ex.title}) with audio ${audioUrl ?? "text-only"} is waiting for Antigravity grading.`,
-    detailVi: `Mã bài nói ${subId} (${ex.title}) đã lưu file thu âm để so sánh tiến bộ và chờ Antigravity nghe chấm trực tiếp.`,
-    badge: "Chờ chấm nói",
+    summaryEn: `Saved ${durationSec}s recording. Ask in Gemini chat to grade and save to MongoDB.`,
+    summaryVi: `Đã lưu bản thu ${durationSec}s vào MongoDB. Vào chat Gemini nhắn "Chấm bài vừa nộp" để chấm và tạo bài mẫu B2.`,
+    detailEn: `Submission ${subId} (${ex.title}) saved.`,
+    detailVi: `Mã bài nói ${subId} (${ex.title}) đã lưu file thu âm và chờ chấm trong chat Gemini.`,
+    badge: "Chờ chấm",
     createdAt: nowIso,
   });
 

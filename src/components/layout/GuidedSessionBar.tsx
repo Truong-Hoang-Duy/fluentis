@@ -1,6 +1,7 @@
 import { Button } from "../ui/Primitives";
 
 export type PracticeSkillTab =
+  | "contextual_review"
   | "video"
   | "vocab"
   | "grammar"
@@ -9,12 +10,13 @@ export type PracticeSkillTab =
   | "writing"
   | "speaking";
 
-export type StudyIntensity = "intensive" | "standard" | "lite";
+export type StudyIntensity = "lite" | "standard" | "intensive";
 
 export type SessionPeriod = "morning" | "afternoon" | "evening" | "all";
 
 /** Chế độ cụ thể sẽ mở trong màn luyện tập khi bấm vào một bước học */
 export type PracticeFocus =
+  | "contextual_review"
   | "vocab_new"
   | "vocab_matching"
   | "vocab_quiz"
@@ -34,10 +36,10 @@ export interface GuidedStep {
   id: string;
   period: "morning" | "afternoon" | "evening";
   title: string;
+  subtitle?: string;
   minutes: number;
   target: "review" | PracticeSkillTab;
   focus?: PracticeFocus;
-  /** Gợi ý ngắn hiện trên thanh dẫn đường */
   hint?: string;
   slotToMark?: "morningStatus" | "afternoonStatus" | "eveningStatus";
 }
@@ -72,7 +74,7 @@ export function GuidedSessionBar({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="shrink-0 rounded-lg bg-[var(--accent)] px-2.5 py-0.5 text-[11px] font-bold text-white shadow-2xs">
-            {periodLabel} · Ngày {dayNumber}
+            Ngày {dayNumber} · {periodLabel}
           </span>
           <span className="truncate text-[12.5px] font-bold text-[var(--ink-primary)]">
             Bước {currentIndex + 1}/{steps.length}: {current.title}
@@ -108,18 +110,19 @@ export function GuidedSessionBar({
 
         <div className="flex shrink-0 items-center gap-1.5">
           <Button variant="ghost" size="xs" onClick={onExit}>
-            Đóng chuỗi
+            Về trang chính
           </Button>
           <Button variant="primary" size="xs" disabled={busy} onClick={onNextStep}>
-            {isLast ? `✓ Hoàn tất ${periodLabel}!` : "Xong bước này · Tiếp →"}
+            {isLast ? "✓ Hoàn thành hôm nay!" : "Xong bước này · Tiếp →"}
           </Button>
         </div>
       </div>
 
-      <div className="truncate text-[11px] text-[var(--ink-secondary)]">
-        {current.hint ? `${current.hint} · ` : ""}
-        Phút học được tính theo thời gian bạn thật sự thao tác, không tính theo số bước đã bấm.
-      </div>
+      {current.hint && (
+        <div className="truncate text-[11.5px] text-[var(--ink-secondary)]">
+          💡 {current.hint}
+        </div>
+      )}
     </div>
   );
 }

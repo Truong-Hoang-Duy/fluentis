@@ -1,0 +1,12 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: fluentis-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - fluentis_mongo_data:/data/db
+
+volumes:
+  fluentis_mongo_data:

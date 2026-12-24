@@ -7,6 +7,7 @@ import {
 } from "../../lib/coreGrammarBank";
 import type { GrammarCode } from "../../types/vstep";
 import { DualLangText } from "../common/DualLangText";
+import { QuestionDocLinkBar } from "../guide/GrammarReferenceDrawer";
 
 // Ngân hàng câu nằm ở src/lib/coreGrammarBank.ts (dùng chung với server/DB)
 export { APTIS_CORE_GRAMMAR_BANK, type CoreGrammarMcqItem };
@@ -63,6 +64,7 @@ export function CoreGrammarMcqStage({
         kind: "mcq",
         correctCount: correct,
         totalCount: bank.length,
+        answers: nextAnswers,
         missedItems: [],
         durationSec: Math.max(0, Math.round((Date.now() - startedAtRef.current) / 1000)),
       });
@@ -173,12 +175,26 @@ export function CoreGrammarMcqStage({
         </div>
 
         {answered && (
-          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 p-3.5">
-            <DualLangText
-              en={item.explainEn}
-              vi={item.explainVi}
-              defaultLang={explainDefaultLang}
-              compact
+          <div className="space-y-2.5">
+            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/60 p-3.5">
+              <DualLangText
+                en={item.explainEn}
+                vi={item.explainVi}
+                defaultLang={explainDefaultLang}
+                compact
+              />
+            </div>
+
+            <QuestionDocLinkBar
+              input={{
+                code: item.code,
+                prompt: item.prompt,
+                options: item.options,
+                answer: item.options[item.correctIndex],
+                explainEn: item.explainEn,
+                explainVi: item.explainVi,
+                skill: "grammar",
+              }}
             />
           </div>
         )}

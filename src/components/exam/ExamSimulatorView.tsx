@@ -17,6 +17,7 @@ import { pickNextExercise } from "../../lib/exercisePicker";
 import { playNeuralSpeech, stopActiveSpeech } from "../../lib/audio";
 import type { ExamTrack } from "../../types/vstep";
 import { IconVolume } from "../common/Icons";
+import { QuestionDocLinkBar } from "../guide/GrammarReferenceDrawer";
 import { Badge, Button, Dropdown, SegmentedControl } from "../ui/Primitives";
 
 /** Mã nguồn của đề Reading 4 Parts dựng sẵn (để biết lần làm đầu hay làm lại) */
@@ -851,9 +852,23 @@ export function ExamSimulatorView({
                     </div>
 
                     {finished && (
-                      <p className="mt-4 rounded-xl bg-[var(--bg-subtle)] p-3 text-[12.5px] text-[var(--ink-secondary)]">
-                        Giải thích: {q.explainVi}
-                      </p>
+                      <div className="mt-4 space-y-2.5">
+                        <p className="rounded-xl bg-[var(--bg-subtle)] p-3 text-[12.5px] text-[var(--ink-secondary)]">
+                          Giải thích: {q.explainVi}
+                        </p>
+                        <QuestionDocLinkBar
+                          compact
+                          input={{
+                            code: q.code,
+                            prompt: q.prompt,
+                            options: q.options,
+                            answer: q.options[q.correctIndex],
+                            explainEn: q.explainEn,
+                            explainVi: q.explainVi,
+                            skill: "grammar",
+                          }}
+                        />
+                      </div>
                     )}
 
                     {/* Thanh đánh số câu ở đáy chuẩn máy thi */}

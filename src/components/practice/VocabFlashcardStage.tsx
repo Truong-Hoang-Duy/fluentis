@@ -16,6 +16,10 @@ interface VocabFlashcardStageProps {
   onBatchComplete?: () => void;
 }
 
+function escapeRx(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function buildMaskHint(term: string): string {
   return term
     .split(" ")
@@ -24,6 +28,46 @@ function buildMaskHint(term: string): string {
       return `${word[0]}${"_".repeat(Math.min(word.length - 1, 7))}`;
     })
     .join("  ");
+}
+
+/** Tạo câu ví dụ điền khuyết cho mặt trước thẻ để học từ trong ngữ cảnh thay vì học từ trơ trọi */
+function buildClozeExample(exampleEn: string, term: string): string | null {
+  if (!exampleEn || !term) return null;
+  const exactRx = new RegExp(`\\b${escapeRx(term.trim())}\\b`, "i");
+  if (exactRx.test(exampleEn)) {
+    return exampleEn.replace(exactRx, "_______");
+  }
+  const firstWord = term.trim().split(/\s+/)[0];
+  if (firstWord && firstWord.length >= 4) {
+    const stem = firstWord.slice(0, -1);
+    const flexRx = new RegExp(`\\b${escapeRx(stem)}\\w*\\b`, "i");
+    if (flexRx.test(exampleEn)) {
+      return exampleEn.replace(flexRx, "_______");
+    }
+  }
+  return null;
+}
+
+/** Che tự động các gốc từ trong gợi ý A2 nếu trùng với đáp án (VD: che 'member' khi đáp án là 'membership') */
+function buildSafeA2Hint(a2Equivalent: string, term: string): string {
+  const termWords = term
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((w) => w.length >= 4);
+  return a2Equivalent
+    .split(/(\s+)/)
+    .map((tok) => {
+      const clean = tok.replace(/[^a-zA-Z]/g, "").toLowerCase();
+      if (clean.length < 4) return tok;
+      const leaksRoot = termWords.some(
+        (tw) =>
+          tw.includes(clean.slice(0, 4)) ||
+          clean.includes(tw.slice(0, 4))
+      );
+      if (!leaksRoot) return tok;
+      return `${tok[0]}${"_".repeat(Math.max(3, clean.length - 1))}`;
+    })
+    .join("");
 }
 
 export function VocabFlashcardStage({
@@ -42,6 +86,8 @@ export function VocabFlashcardStage({
   );
   const [copiedReps, setCopiedReps] = useState(0);
   const [typed, setTyped] = useState("");
+  const [frontGuess, setFrontGuess] = useState("");
+  const [hintLevel, setHintLevel] = useState<0 | 1 | 2>(0);
   const [skippedCopy, setSkippedCopy] = useState(defaultCopyTarget === 0);
   const [showExampleVi, setShowExampleVi] = useState(false);
   const [ratingBusy, setRatingBusy] = useState(false);
@@ -71,6 +117,8 @@ export function VocabFlashcardStage({
     setFlipped(false);
     setCopiedReps(0);
     setTyped("");
+    setFrontGuess("");
+    setHintLevel(0);
     setSkippedCopy(defaultCopyTarget === 0);
     setShowExampleVi(false);
   }, [defaultCopyTarget]);
@@ -208,7 +256,7 @@ export function VocabFlashcardStage({
                   : "bg-[var(--bg-subtle)] text-[var(--ink-secondary)]"
               }`}
             >
-              {card.kind === "phrase" ? "Cụm từ / Collocation B2" : "Từ đơn B1–B2"}
+              {card.kind === "phrase" ? "Cụm từ hay đi cùng nhau (B2)" : "Từ đơn B1–B2"}
             </span>
             <span className="text-[11.5px] text-[var(--ink-muted)]">{card.pos}</span>
           </div>
@@ -246,31 +294,86 @@ export function VocabFlashcardStage({
 
         {/* Nội dung mặt trước / mặt sau */}
         {!flipped ? (
-          <div className="my-auto flex flex-col items-center justify-center gap-3 text-center">
+          <div className="my-auto mx-auto flex w-full max-w-xl flex-col items-center justify-center gap-3 text-center">
             <div className="text-[11.5px] font-medium uppercase tracking-wide text-[var(--ink-muted)]">
-              Nhớ lại từ / cụm từ tiếng Anh tương ứng
+              Đoán từ / cụm từ trong câu ngữ cảnh
             </div>
-            <h2 className="max-w-xl text-[22px] font-bold leading-snug text-[var(--ink-primary)]">
-              {card.meaningVi}
-            </h2>
-            {card.a2Equivalent && (
-              <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-1.5 text-[12.5px] text-[var(--ink-secondary)]">
-                Cách diễn đạt A2 cũ: <strong className="text-[var(--ink-primary)]">{card.a2Equivalent}</strong>
+
+            {buildClozeExample(card.exampleEn, card.term) && (
+              <div className="w-full rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-4 py-3 text-[15.5px] font-medium leading-relaxed text-[var(--ink-primary)]">
+                "{buildClozeExample(card.exampleEn, card.term)}"
               </div>
             )}
-            <div className="font-mono-num pt-1 text-[15px] tracking-widest text-[var(--ink-muted)]">
-              {buildMaskHint(card.term)}
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setFlipped(true);
-                speakEnglish(card.term);
+
+            <h2 className="max-w-xl text-[21px] font-bold leading-snug text-[var(--ink-primary)]">
+              {card.meaningVi}
+            </h2>
+
+            {/* Gợi ý ẩn mặc định để không làm lộ đáp án (như 'being a member' -> 'membership') */}
+            {hintLevel >= 1 && card.a2Equivalent && (
+              <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-3 py-1.5 text-[12.5px] text-[var(--ink-secondary)]">
+                Gợi ý diễn đạt A2:{" "}
+                <strong className="text-[var(--ink-primary)]">
+                  {buildSafeA2Hint(card.a2Equivalent, card.term)}
+                </strong>
+              </div>
+            )}
+            {hintLevel >= 2 && (
+              <div className="font-mono-num text-[15px] tracking-widest text-[var(--ink-muted)]">
+                {buildMaskHint(card.term)}
+              </div>
+            )}
+
+            {/* Gõ đoán trực tiếp ngay mặt trước — nếu đúng tự lật & hoàn thành lượt chép */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (frontGuess.trim().toLowerCase() === normalizedTarget) {
+                  setCopiedReps(copyTarget);
+                  setFlipped(true);
+                  speakEnglish(card.term);
+                } else {
+                  setFlipped(true);
+                  speakEnglish(card.term);
+                }
               }}
-              className="mt-2 cursor-pointer rounded-lg bg-[var(--accent)] px-5 py-2 text-[13px] font-semibold text-white transition hover:opacity-90"
+              className="mt-1 flex w-full max-w-md gap-2"
             >
-              Lật xem đáp án (Space)
-            </button>
+              <input
+                type="text"
+                value={frontGuess}
+                onChange={(e) => setFrontGuess(e.target.value)}
+                placeholder="Gõ thử từ tiếng Anh vào đây rồi Enter..."
+                autoComplete="off"
+                spellCheck={false}
+                className="flex-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-[13.5px] text-[var(--ink-primary)] outline-none focus:border-[var(--accent)]"
+              />
+              <button
+                type="submit"
+                className="cursor-pointer rounded-lg bg-[var(--accent)] px-4 py-2 text-[12.5px] font-semibold text-white transition hover:opacity-90"
+              >
+                {frontGuess.trim() ? "Kiểm tra ↵" : "Lật xem"}
+              </button>
+            </form>
+
+            <div className="flex items-center gap-3 pt-0.5 text-[12px]">
+              {hintLevel < 2 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setHintLevel((h) =>
+                      h === 0 ? (card.a2Equivalent ? 1 : 2) : 2
+                    )
+                  }
+                  className="cursor-pointer font-medium text-[var(--accent)] hover:underline"
+                >
+                  💡 {hintLevel === 0 ? "Xem gợi ý nhẹ" : "Hiện gợi ý chữ đầu"}
+                </button>
+              )}
+              <span className="text-[var(--ink-muted)]">
+                hoặc bấm phím <kbd className="rounded border px-1 text-[10.5px]">Space</kbd> để xem đáp án
+              </span>
+            </div>
           </div>
         ) : (
           <div className="my-auto grid grid-cols-1 gap-4 lg:grid-cols-12">

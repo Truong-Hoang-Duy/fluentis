@@ -2,14 +2,12 @@ import "dotenv/config";
 import fs from "node:fs";
 
 const API_URL = (process.env.VSTEP_API_URL || "http://127.0.0.1:3001").replace(/\/$/, "");
-const SECRET = process.env.AGENT_SECRET || "vstep-local-secret-change-in-prod";
 
 async function callApi(path: string, method = "GET", body?: unknown) {
   const res = await fetch(`${API_URL}${path}`, {
     method,
     headers: {
       "Content-Type": "application/json",
-      "x-agent-secret": SECRET,
     },
     body: body ? JSON.stringify(body) : undefined,
   });

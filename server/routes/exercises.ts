@@ -1,9 +1,7 @@
 import { Hono } from "hono";
-import { desc, eq } from "drizzle-orm";
 import crypto from "node:crypto";
 import { z } from "zod";
-import { db } from "../db/client";
-import { exercises, submissions } from "../db/schema";
+import { getCollections } from "../db/client";
 import { getActiveExamTrack } from "../db/examHelpers";
 import { seedDatabaseIfEmpty } from "../db/seedData";
 
@@ -11,17 +9,16 @@ const router = new Hono();
 
 router.get("/exercises", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const { track } = await getActiveExamTrack(c.req.query("examId"));
   const skill = c.req.query("skill");
   const dayParam = c.req.query("day");
 
-  const allRows = skill
-    ? await db.select().from(exercises).where(eq(exercises.skill, skill)).orderBy(desc(exercises.createdAt))
-    : dayParam
-      ? await db.select().from(exercises).where(eq(exercises.dayNumber, Number(dayParam)))
-      : await db.select().from(exercises).orderBy(desc(exercises.createdAt));
+  const filter: Record<string, unknown> = { examId: track.id };
+  if (skill) filter.skill = skill;
+  if (dayParam !== undefined) filter.dayNumber = Number(dayParam);
 
-  const rows = allRows.filter((e) => e.examId === track.id);
+  const rows = await col.exercises.find(filter).sort({ createdAt: -1 }).toArray();
 
   return c.json({
     exercises: rows.map((e) => ({
@@ -59,6 +56,7 @@ const createSubmissionSchema = z.object({
 
 router.post("/submissions", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const body = await c.req.json();
   const parsed = createSubmissionSchema.safeParse(body);
   if (!parsed.success) {
@@ -69,7 +67,7 @@ router.post("/submissions", async (c) => {
   const now = new Date().toISOString();
   const id = `sub-${crypto.randomBytes(4).toString("hex")}`;
 
-  await db.insert(submissions).values({
+  await col.submissions.insertOne({
     id,
     examId: track.id,
     exerciseId: parsed.data.exerciseId,

@@ -1,7 +1,6 @@
-import { and, asc, eq, ne } from "drizzle-orm";
 import crypto from "node:crypto";
-import { db } from "./client";
-import { exercises, reviewItems, submissions } from "./schema";
+import { getCollections } from "./client";
+import { lookupIpa } from "./ipaDictionary";
 
 function safeJson<T>(raw: string | null | undefined, fallback: T): T {
   if (!raw) return fallback;
@@ -17,24 +16,15 @@ export interface AttemptInfo {
   lastAt: string | null;
 }
 
-/** Khóa riêng cho từng bộ nối từ (1 bài vocab có thể chứa nhiều bộ Matching). */
 export function matchingSetAttemptKey(exerciseId: string, taskTitle: string): string {
   return `${exerciseId}::${taskTitle}`;
 }
 
-/**
- * exerciseId → số lần đã làm + lần gần nhất.
- * Bài đã gặp trong Phòng thi (mock) cũng tính là "đã làm" qua `sourceExerciseIds`,
- * để bài đó không còn được coi là bài mới khi luyện tập.
- */
 export async function getAttemptMap(): Promise<Map<string, AttemptInfo>> {
-  const rows = await db
-    .select({
-      exerciseId: submissions.exerciseId,
-      createdAt: submissions.createdAt,
-      userAnswerJson: submissions.userAnswerJson,
-    })
-    .from(submissions);
+  const col = await getCollections();
+  const rows = await col.submissions
+    .find({}, { projection: { exerciseId: 1, createdAt: 1, userAnswerJson: 1 } })
+    .toArray();
 
   const map = new Map<string, AttemptInfo>();
   const bump = (id: string, at: string) => {
@@ -70,10 +60,6 @@ export function attemptOf(map: Map<string, AttemptInfo>, id: string): AttemptInf
   return map.get(id) ?? { count: 0, lastAt: null };
 }
 
-// ---------------------------------------------------------------------------
-// Kho từ mới (Từ mới hôm nay)
-// ---------------------------------------------------------------------------
-
 export interface PoolWord {
   id: string;
   kind: "word" | "phrase";
@@ -89,7 +75,6 @@ export interface PoolWord {
   sourceExerciseId: string;
 }
 
-/** Phải khớp đúng định dạng cardKey mà VocabFlashcardStage gửi lên /practice/fsrs-rate. */
 export function vocabCardKey(cardId: string, term: string): string {
   return `vocab:${cardId}:${term}`;
 }
@@ -117,7 +102,7 @@ function normalizeCompactWord(w: CompactWordEntry, sourceExerciseId: string): Po
     kind: isPhrase ? "phrase" : "word",
     term: w.term.trim(),
     pos: w.pos ?? (isPhrase ? "phrase" : "word"),
-    phonetic: w.phonetic ?? "",
+    phonetic: w.phonetic?.trim() || lookupIpa(w.term),
     a2Equivalent: w.a2Equivalent ?? "",
     meaningVi: w.meaningVi,
     exampleEn: w.exampleEn,
@@ -132,24 +117,19 @@ function normalizeCompactWord(w: CompactWordEntry, sourceExerciseId: string): Po
   };
 }
 
-/**
- * Gom mọi thẻ từ (content.cards) và danh sách từ gọn (content.wordList) của kỳ thi,
- * theo thứ tự bài được tạo (gói cũ học trước), rồi tách thành từ CHƯA học và ĐÃ học.
- * "Đã học" = đã có thẻ FSRS tương ứng (được tạo khi chấm thẻ ở bước Từ mới hôm nay).
- */
 export async function getVocabPool(examId: string): Promise<{
   fresh: PoolWord[];
   learned: Array<PoolWord & { learnedAt: string }>;
 }> {
-  const rows = await db
-    .select()
-    .from(exercises)
-    .where(and(eq(exercises.skill, "vocab"), eq(exercises.examId, examId)))
-    .orderBy(asc(exercises.createdAt), asc(exercises.id));
+  const col = await getCollections();
+  const rows = await col.exercises
+    .find({ skill: "vocab", examId })
+    .sort({ createdAt: 1, id: 1 })
+    .toArray();
 
-  const reviewRows = await db
-    .select({ id: reviewItems.id, createdAt: reviewItems.createdAt })
-    .from(reviewItems);
+  const reviewRows = await col.reviewItems
+    .find({}, { projection: { id: 1, createdAt: 1 } })
+    .toArray();
   const learnedAt = new Map(reviewRows.map((r) => [r.id, r.createdAt]));
 
   const fresh: PoolWord[] = [];
@@ -163,14 +143,18 @@ export async function getVocabPool(examId: string): Promise<{
     }>(ex.contentJson, {});
 
     const words: PoolWord[] = [
-      ...(content.cards ?? []).map((c) => ({ ...c, sourceExerciseId: ex.id })),
+      ...(content.cards ?? []).map((c) => ({
+        ...c,
+        phonetic: c.phonetic?.trim() || lookupIpa(c.term),
+        sourceExerciseId: ex.id,
+      })),
       ...(content.wordList ?? []).map((w) => normalizeCompactWord(w, ex.id)),
     ];
 
     for (const w of words) {
       if (!w?.id || !w.term) continue;
       const termKey = w.term.trim().toLowerCase();
-      if (seenTerms.has(termKey)) continue; // trùng từ giữa các gói → chỉ học 1 lần
+      if (seenTerms.has(termKey)) continue;
       seenTerms.add(termKey);
 
       const fsrsId = fsrsIdForCardKey(vocabCardKey(w.id, w.term));
@@ -183,10 +167,6 @@ export async function getVocabPool(examId: string): Promise<{
   return { fresh, learned };
 }
 
-// ---------------------------------------------------------------------------
-// Kho bài còn mới theo kỹ năng
-// ---------------------------------------------------------------------------
-
 export interface ContentStockItem {
   skill: "vocab" | "grammar" | "listening" | "reading" | "writing" | "speaking";
   labelVi: string;
@@ -198,10 +178,10 @@ export async function computeContentStock(
   examId: string,
   attemptMap: Map<string, AttemptInfo>
 ): Promise<{ items: ContentStockItem[]; newWords: number }> {
-  const rows = await db
-    .select()
-    .from(exercises)
-    .where(and(eq(exercises.examId, examId), ne(exercises.slot, "diagnostic")));
+  const col = await getCollections();
+  const rows = await col.exercises
+    .find({ examId, slot: { $ne: "diagnostic" } })
+    .toArray();
 
   const counter: Record<ContentStockItem["skill"], { total: number; fresh: number }> = {
     vocab: { total: 0, fresh: 0 },
@@ -217,7 +197,6 @@ export async function computeContentStock(
     if (!(skill in counter)) continue;
 
     if (skill === "vocab") {
-      // Với từ vựng, "bài" = từng bộ nối từ Matching (kho từ mới đếm riêng ở newWords)
       const content = safeJson<{ matchingSets?: Array<{ taskTitle: string }> }>(
         ex.contentJson,
         {}

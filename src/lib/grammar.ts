@@ -7,9 +7,9 @@ export const GRAMMAR_TAXONOMY: Record<GrammarCode, GrammarRuleDef> = {
     shortEn: "Match verb tense to the time signal (past, present, or ongoing experience).",
     shortVi: "Chia đúng thì theo mốc thời gian (quá khứ, hiện tại hay kéo dài tới nay).",
     detailEn:
-      "In VSTEP Writing & Speaking, tense slips quickly pull Grammar below B2. Use Past Simple for finished times (last year, yesterday), Present Simple for habits/facts, and Present Perfect for unfinished periods (since 2022, recently).",
+      "In B2 exams (Aptis, VSTEP, IELTS), tense slips quickly pull Grammar below B2. Use Past Simple for finished times (last year, yesterday), Present Simple for habits/facts, Present Perfect for unfinished periods (since 2022, recently), and Past Perfect before another past time (by the time we arrived).",
     detailVi:
-      "Trong Writing & Speaking VSTEP, sai thì làm điểm Grammar tụt dưới B2 rất nhanh. Dùng Quá khứ đơn cho mốc đã chấm dứt (last year, yesterday), Hiện tại đơn cho sự thật/thói quen, và Hiện tại hoàn thành cho việc kéo dài đến hiện tại (since, recently, for 3 years).",
+      "Sai thì là lỗi kéo tụt điểm Ngữ pháp nhanh nhất. Dùng Quá khứ đơn cho mốc đã chấm dứt (last year, yesterday), Hiện tại hoàn thành cho việc kéo dài đến hiện tại (since, for, recently), và Quá khứ hoàn thành cho việc xảy ra trước một mốc quá khứ khác (by the time + V2, had + V3).",
     wrongExample: "Last month, I change my job to a tech company.",
     rightExample: "Last month, I changed my job to a tech company.",
   },
@@ -57,7 +57,7 @@ export const GRAMMAR_TAXONOMY: Record<GrammarCode, GrammarRuleDef> = {
     detailEn:
       "Time rule: 'at' + exact hour (at 7 PM), 'on' + day/date (on Sunday), 'in' + month/year/season (in June 2027). Also remember fixed pairs: spend time ON, focus ON, depend ON, interested IN.",
     detailVi:
-      "Quy tắc thời gian: 'at' + giờ, 'on' + thứ/ngày, 'in' + tháng/năm/mùa (in June 2027). Nhớ các cặp cố định hay thi VSTEP: focus ON, depend ON, interested IN, suffer FROM.",
+      "Quy tắc thời gian: 'at' + giờ, 'on' + thứ/ngày, 'in' + tháng/năm/mùa (in June 2027). Nhớ các cặp cố định hay thi: focus ON, depend ON, responsible FOR, interested IN, look forward TO + V-ing.",
     wrongExample: "Students should focus in their long-term goals.",
     rightExample: "Students should focus on their long-term goals.",
   },
@@ -91,9 +91,9 @@ export const GRAMMAR_TAXONOMY: Record<GrammarCode, GrammarRuleDef> = {
     shortEn: "Use 'which / who / that' to combine short A2 sentences into B2 complex sentences.",
     shortVi: "Dùng 'which / who / that' để gộp câu đơn A2 thành câu phức chuẩn B2.",
     detailEn:
-      "Examiners at VLU look for complex sentences to award 6.0+ in Grammar. Using 'which' to refer to a whole clause (', which helps...') is one of the easiest B2 upgrades.",
+      "Examiners look for complex sentences to award B2+ in Grammar. Using 'which' after a comma to refer to a whole clause (', which helps...') is one of the easiest B2 upgrades.",
     detailVi:
-      "Giám khảo chấm B2 rất chú ý mật độ câu phức. Cấu trúc ', which helps...' (điều mà giúp...) là cách nâng điểm Grammar từ 4.5 lên 6.0+ nhanh và an toàn nhất.",
+      "Giám khảo chấm B2 rất chú ý mật độ câu phức. Cấu trúc ', which helps...' (điều mà giúp...) là cách nâng điểm Grammar lên chuẩn B2 nhanh và tự nhiên nhất (nhớ không dùng 'that' sau dấu phẩy!).",
     wrongExample: "Public parks reduce heat. This improves citizens' health.",
     rightExample: "Public parks reduce urban heat, which significantly improves citizens' health.",
   },
@@ -111,13 +111,13 @@ export const GRAMMAR_TAXONOMY: Record<GrammarCode, GrammarRuleDef> = {
   },
   G10: {
     code: "G10",
-    nameVi: "Collocation (dịch từng từ)",
+    nameVi: "Cụm từ hay đi cùng nhau (tránh dịch từng chữ)",
     shortEn: "Use natural English word combinations instead of word-by-word Vietnamese translation.",
-    shortVi: "Dùng cụm từ tự nhiên của người bản xứ thay vì ghép từ theo tiếng Việt.",
+    shortVi: "Dùng cụm từ hay đi cùng nhau theo cách người bản xứ nói, thay vì dịch từng chữ từ tiếng Việt.",
     detailEn:
       "Avoid literal traps like 'make a photo' (take a photo), 'heavy traffic jam' (heavy traffic / severe traffic congestion), or 'knowledge is opened' (broaden one's horizons).",
     detailVi:
-      "Tránh dịch từng chữ như 'open knowledge' (→ broaden one's horizons), 'make homework' (→ do homework), 'big traffic jam' (→ severe traffic congestion). Dùng đúng collocation giúp Vocabulary lên B2 rất nhanh.",
+      "Tránh dịch từng chữ như 'open knowledge' (→ broaden one's horizons), 'make homework' (→ do homework), 'big traffic jam' (→ severe traffic congestion). Dùng đúng cụm từ đi cặp tự nhiên (collocation) giúp Vocabulary lên B2 rất nhanh.",
     wrongExample: "Traveling helps young people open their knowledge.",
     rightExample: "Traveling helps young people broaden their horizons.",
   },

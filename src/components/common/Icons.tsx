@@ -37,6 +37,19 @@ export function IconVolume(props: IconProps) {
   );
 }
 
+export function IconTranslate(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14" {...base} {...props}>
+      <path d="m5 8 6 6" />
+      <path d="m4 14 6-6 2-3" />
+      <path d="M2 5h12" />
+      <path d="M7 2h1" />
+      <path d="m22 22-5-10-5 10" />
+      <path d="M14 18h6" />
+    </svg>
+  );
+}
+
 export function IconSidebarLeft(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" width="14" height="14" {...base} {...props}>
@@ -231,6 +244,15 @@ export function IconCompass(props: IconProps) {
     <svg viewBox="0 0 24 24" width="15" height="15" {...base} {...props}>
       <circle cx="12" cy="12" r="9.5" />
       <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+    </svg>
+  );
+}
+
+export function IconX(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" {...base} {...props}>
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
     </svg>
   );
 }

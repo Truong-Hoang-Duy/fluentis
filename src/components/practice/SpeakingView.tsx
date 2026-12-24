@@ -85,7 +85,7 @@ export function SpeakingView({
   const [openedFresh, setOpenedFresh] = useState(true);
   const [selectionNote, setSelectionNote] = useState<string | null>(null);
   const choiceKeyRef = useRef<string | null>(null);
-  const [showHints, setShowHints] = useState(false);
+  const [showHints, setShowHints] = useState(true);
   const [yourIdea, setYourIdea] = useState("");
   const [rightTab, setRightTab] = useState<"studio" | "history" | "shadowing">("studio");
   const [shadowRate, setShadowRate] = useState<0.85 | 1.0>(1.0);
@@ -443,6 +443,7 @@ export function SpeakingView({
   const handleSubmitAudio = async () => {
     if (!exercise || !recordedBlob || submitting) return;
     setSubmitting(true);
+    setSubmitBanner("Đang lưu bản ghi âm...");
     try {
       const audioBase64 = await blobToDataUrl(recordedBlob);
       const res = await api.submitSpeaking({
@@ -453,7 +454,7 @@ export function SpeakingView({
         durationSec: Math.max(2, recordDuration),
       });
       setSubmitBanner(
-        `Đã lưu & gửi file (${res.submissionId}). Nhắn chat Antigravity: "Chấm bài vừa nộp"!`
+        `Đã lưu bản thu (${res.submissionId})! Quay lại chat nhắn: "Chấm bài vừa nộp".`
       );
       await loadSpeaking();
       onProgressUpdated();
@@ -916,18 +917,16 @@ export function SpeakingView({
                 <div className="flex items-center justify-center gap-2">
                   {phase === "idle" || phase === "recorded" ? (
                     <>
-                      {prepSec > 0 && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setCountdown(prepSec);
-                            setPhase("prep");
-                          }}
-                          className="cursor-pointer rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
-                        >
-                          Đếm chuẩn bị ({prepSec}s) → bíp
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCountdown(prepSec > 0 ? prepSec : 30);
+                          setPhase("prep");
+                        }}
+                        className="cursor-pointer rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]"
+                      >
+                        Tập chuẩn bị ({prepSec > 0 ? prepSec : 30}s) → bíp
+                      </button>
                       <button
                         type="button"
                         onClick={() => void beepThenRecord()}
@@ -981,39 +980,30 @@ export function SpeakingView({
                     <div className="flex min-h-0 flex-1 flex-col">
                       <div className="mb-1 text-[11px] text-[var(--ink-muted)]">
                         <span>
-                          Nội dung máy nghe được — <strong>đừng dùng để tự đánh giá phát âm</strong>:
-                          nhận dạng giọng nói hay tự "đoán đúng" từ bạn phát âm sai. Antigravity sẽ nghe
-                          file ghi âm để chấm phát âm.
+                          Bản nháp lời nói (file ghi âm được lưu lại để nghe chấm phát âm trong
+                          chat).
                         </span>
                       </div>
                       <textarea
                         value={capturedTranscript}
                         onChange={(e) => setCapturedTranscript(e.target.value)}
-                        placeholder="Nếu trình duyệt không hỗ trợ nhận diện giọng nói tự động, bạn có thể bỏ trống — Antigravity vẫn nghe trực tiếp file âm thanh của bạn!"
+                        placeholder="Trình duyệt tự ghi nhận lời nói ở đây (bạn có thể để trống — file âm thanh vẫn được lưu lại để chấm)."
                         className="thin-scroll flex-1 resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5 text-[12.5px] leading-relaxed text-[var(--ink-primary)] outline-none focus:border-[var(--accent)]"
                       />
                     </div>
                   </>
                 ) : (
                   <div className="my-auto rounded-lg border border-dashed border-[var(--border-hairline)] p-4 text-center text-[12px] text-[var(--ink-muted)]">
-                    {prepSec > 0 ? (
-                      <>
-                        Bấm <strong>Đếm chuẩn bị</strong> (ghi 2–3 từ khóa mỗi câu hỏi), hết giờ máy bíp và tự
-                        ghi âm.
-                      </>
-                    ) : (
-                      <>
-                        Như phòng thi: bấm <strong>Nghe bíp & nói ngay</strong> — không có thời gian chuẩn bị.
-                      </>
-                    )}{" "}
-                    Sau khi dừng, bạn nghe lại được giọng mình và gửi file cho Antigravity chấm phát âm.
+                    Mới tập: bấm <strong>Tập chuẩn bị</strong> để đọc trước gợi ý bên trái, hết giờ
+                    máy bíp và tự thu âm. Khi quen rồi bấm <strong>Nghe bíp & nói ngay</strong> như
+                    đi thi thật, sau đó bấm <strong>Chấm bài</strong> rồi nhắn trong chat.
                   </div>
                 )}
               </div>
 
               <div className="flex items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2.5">
                 <span className="truncate text-[11.5px] text-[var(--ink-muted)]">
-                  {submitBanner ?? "File .webm lưu lại trong Lịch sử để bạn so sánh tiến bộ."}
+                  {submitBanner ?? 'Bấm "Chấm bài" để lưu bản thu, rồi nhắn trong chat: "Chấm bài vừa nộp".'}
                 </span>
                 <button
                   type="button"
@@ -1021,7 +1011,7 @@ export function SpeakingView({
                   onClick={handleSubmitAudio}
                   className="shrink-0 cursor-pointer rounded-lg bg-[var(--success)] px-4 py-1.5 text-[12.5px] font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
                 >
-                  {submitting ? "Đang lưu..." : "Gửi Antigravity nghe chấm"}
+                  {submitting ? "Đang lưu..." : "Chấm bài"}
                 </button>
               </div>
             </div>
@@ -1111,7 +1101,8 @@ export function SpeakingView({
                         </div>
                       ) : (
                         <p className="text-[12px] text-[var(--ink-muted)]">
-                          Lượt thu này đang chờ Antigravity nghe chấm. Sang chat gõ "Chấm bài vừa nộp".
+                          Lượt thu này đang chờ chấm. Quay lại chat nhắn "Chấm bài vừa nộp" để nhận
+                          điểm và bản mẫu B2.
                         </p>
                       )}
                     </div>

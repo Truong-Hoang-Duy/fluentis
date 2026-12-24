@@ -1,69 +1,36 @@
 import { Hono } from "hono";
-import { and, asc, desc, eq } from "drizzle-orm";
 import crypto from "node:crypto";
 import { createEmptyCard } from "ts-fsrs";
 import { z } from "zod";
-import { db } from "../db/client";
-import {
-  coachNotes,
-  examDailyPlans,
-  examTracks,
-  exercises,
-  grammarErrorLogs,
-  reviewItems,
-  submissions,
-} from "../db/schema";
+import { getCollections } from "../db/client";
 import { getActiveExamTrack, mapExamTrackRow } from "../db/examHelpers";
 import { computeContentStock, getAttemptMap } from "../db/contentHelpers";
 import { seedDatabaseIfEmpty } from "../db/seedData";
 import { resolveLocalRecordingPath } from "./speaking";
-import { formatExamScoreFull, getExamCefrBadge } from "../../src/lib/examUtils";
+import { applyGradingResult } from "../services/gradingStore";
 
 const agent = new Hono();
 
-// Bảo vệ toàn bộ /api/agent/* bằng AGENT_SECRET
-agent.use("*", async (c, next) => {
-  const expected = process.env.AGENT_SECRET || "vstep-local-secret-change-in-prod";
-  const provided = c.req.header("x-agent-secret");
-  if (!provided || provided !== expected) {
-    return c.json({ error: "Unauthorized: thiếu hoặc sai x-agent-secret" }, 401);
-  }
+agent.use("*", async (_c, next) => {
   await seedDatabaseIfEmpty();
   await next();
 });
 
 agent.get("/status", async (c) => {
+  const col = await getCollections();
   const { profile, track } = await getActiveExamTrack(c.req.query("examId"));
-  const allTracks = await db.select().from(examTracks).orderBy(asc(examTracks.sortOrder));
-
-  const pending = await db
-    .select()
-    .from(submissions)
-    .where(eq(submissions.status, "pending_grading"))
-    .orderBy(desc(submissions.createdAt));
-
-  const [todayPlan] = await db
-    .select()
-    .from(examDailyPlans)
-    .where(
-      and(
-        eq(examDailyPlans.examId, track.id),
-        eq(examDailyPlans.dayNumber, track.currentDay)
-      )
-    );
-
-  const errors = await db
-    .select()
-    .from(grammarErrorLogs)
-    .where(eq(grammarErrorLogs.resolved, 0));
+  const [allTracks, pending, todayPlan, errors, contentStock] = await Promise.all([
+    col.examTracks.find({}).sort({ sortOrder: 1 }).toArray(),
+    col.submissions.find({ status: "pending_grading" }).sort({ createdAt: -1 }).toArray(),
+    col.examDailyPlans.findOne({ examId: track.id, dayNumber: track.currentDay }),
+    col.grammarErrorLogs.find({ resolved: 0 }).toArray(),
+    getAttemptMap().then((m) => computeContentStock(track.id, m)),
+  ]);
 
   const errorCounts: Record<string, number> = {};
   for (const e of errors) {
     errorCounts[e.code] = (errorCounts[e.code] ?? 0) + 1;
   }
-
-  // Kho bài còn MỚI (chưa làm) theo kỹ năng → biết cần tạo thêm bài gì cho tuần tới
-  const contentStock = await computeContentStock(track.id, await getAttemptMap());
 
   return c.json({
     activeExam: track,
@@ -78,16 +45,14 @@ agent.get("/status", async (c) => {
 });
 
 agent.get("/submissions/pending", async (c) => {
-  const pending = await db
-    .select()
-    .from(submissions)
-    .where(eq(submissions.status, "pending_grading"))
-    .orderBy(desc(submissions.createdAt));
+  const col = await getCollections();
+  const [pending, allEx, allTracks] = await Promise.all([
+    col.submissions.find({ status: "pending_grading" }).sort({ createdAt: -1 }).toArray(),
+    col.exercises.find({}).toArray(),
+    col.examTracks.find({}).toArray(),
+  ]);
 
-  const allEx = await db.select().from(exercises);
   const exMap = new Map(allEx.map((e) => [e.id, e]));
-
-  const allTracks = await db.select().from(examTracks);
   const trackMap = new Map(allTracks.map((t) => [t.id, mapExamTrackRow(t)]));
 
   return c.json({
@@ -135,6 +100,7 @@ const pushExerciseSchema = z.object({
 });
 
 agent.post("/exercises", async (c) => {
+  const col = await getCollections();
   const body = await c.req.json();
   const parsed = pushExerciseSchema.safeParse(body);
   if (!parsed.success) {
@@ -145,46 +111,42 @@ agent.post("/exercises", async (c) => {
   const now = new Date().toISOString();
   const id = parsed.data.id || `ex-${track.id}-${crypto.randomBytes(3).toString("hex")}`;
 
-  await db
-    .insert(exercises)
-    .values({
-      id,
-      examId: track.id,
-      dayNumber: parsed.data.dayNumber ?? null,
-      slot: parsed.data.slot,
-      skill: parsed.data.skill,
-      part: parsed.data.part,
-      level: parsed.data.level,
-      accent: parsed.data.accent ?? null,
-      title: parsed.data.title,
-      summaryVi: parsed.data.summaryVi,
-      estimatedMinutes: parsed.data.estimatedMinutes,
-      contentJson: JSON.stringify(parsed.data.content),
-      audioUrl: parsed.data.audioUrl ?? null,
-      source: "antigravity",
-      createdAt: now,
-    })
-    .onConflictDoUpdate({
-      target: exercises.id,
-      set: {
+  await col.exercises.updateOne(
+    { id },
+    {
+      $set: {
         examId: track.id,
         title: parsed.data.title,
         summaryVi: parsed.data.summaryVi,
         contentJson: JSON.stringify(parsed.data.content),
         audioUrl: parsed.data.audioUrl ?? null,
       },
-    });
+      $setOnInsert: {
+        id,
+        dayNumber: parsed.data.dayNumber ?? null,
+        slot: parsed.data.slot,
+        skill: parsed.data.skill,
+        part: parsed.data.part,
+        level: parsed.data.level,
+        accent: parsed.data.accent ?? null,
+        estimatedMinutes: parsed.data.estimatedMinutes,
+        source: "antigravity",
+        createdAt: now,
+      },
+    },
+    { upsert: true }
+  );
 
-  await db.insert(coachNotes).values({
+  await col.coachNotes.insertOne({
     id: `note-${crypto.randomBytes(4).toString("hex")}`,
     examId: track.id,
     exerciseId: id,
     submissionId: null,
     titleVi: `Đề mới (${track.name}): ${parsed.data.title}`,
-    summaryEn: `Added a new ${parsed.data.level} ${parsed.data.skill} drill for ${track.name} (${parsed.data.estimatedMinutes}m).`,
-    summaryVi: `Antigravity vừa đẩy đề ${track.name} · ${parsed.data.skill} (${parsed.data.level}, ${parsed.data.estimatedMinutes}p): ${parsed.data.summaryVi}`,
-    detailEn: `Exercise ID: ${id} (${track.name}). Ready to practice immediately on the web.`,
-    detailVi: `Mã đề: ${id} (${track.name}). Bạn có thể mở và luyện ngay trên khung chính.`,
+    summaryEn: `Added a new ${parsed.data.level} ${parsed.data.skill} drill.`,
+    summaryVi: `Đã thêm bài ${track.name} · ${parsed.data.skill}: ${parsed.data.summaryVi}`,
+    detailEn: `Exercise ID: ${id}.`,
+    detailVi: `Mã đề: ${id}.`,
     badge: `Đề ${track.name}`,
     createdAt: now,
   });
@@ -260,122 +222,29 @@ agent.post("/grade", async (c) => {
     return c.json({ error: "Cần truyền score (hoặc scoreVstep)" }, 400);
   }
 
-  const [sub] = await db.select().from(submissions).where(eq(submissions.id, data.submissionId));
-  if (!sub) {
-    return c.json({ error: "Không tìm thấy submission" }, 404);
+  try {
+    const result = await applyGradingResult({
+      submissionId: data.submissionId,
+      score: numericScore,
+      cefrLevel: data.cefrLevel,
+      summaryEn: data.summaryEn,
+      summaryVi: data.summaryVi,
+      detailEn: data.detailEn,
+      detailVi: data.detailVi,
+      criteria: data.criteria,
+      grammarErrors: data.grammarErrors,
+      upgrades: data.upgrades,
+      modelAnswerB2: data.modelAnswerB2,
+      updateSkillEstimates: data.updateSkillEstimates,
+      graderLabel: "Antigravity",
+    });
+    return c.json(result);
+  } catch (err) {
+    return c.json(
+      { error: err instanceof Error ? err.message : "Không thể chấm bài" },
+      404
+    );
   }
-
-  const { track } = await getActiveExamTrack(sub.examId);
-  const computedCefr =
-    data.cefrLevel ?? getExamCefrBadge(numericScore, track.examFamily) ?? undefined;
-
-  const now = new Date().toISOString();
-  const gradingPayload = {
-    summaryEn: data.summaryEn,
-    summaryVi: data.summaryVi,
-    detailEn: data.detailEn ?? data.summaryEn,
-    detailVi: data.detailVi ?? data.summaryVi,
-    cefrLevel: computedCefr,
-    criteria: data.criteria,
-    grammarCodes: data.grammarErrors?.map((g) => g.code) ?? [],
-    inlineDiffs: data.grammarErrors ?? [],
-    upgrades: data.upgrades ?? [],
-    modelAnswerB2: data.modelAnswerB2,
-  };
-
-  await db
-    .update(submissions)
-    .set({
-      status: "graded",
-      scoreVstep: numericScore,
-      cefrLevel: computedCefr ?? null,
-      gradingJson: JSON.stringify(gradingPayload),
-      gradedAt: now,
-    })
-    .where(eq(submissions.id, data.submissionId));
-
-  const emptyCard = createEmptyCard(new Date());
-
-  // Tự động ghi nhận lỗi ngữ pháp G01-G10 và tạo thẻ Luyện lại (FSRS dùng chung mọi kỳ thi)
-  if (data.grammarErrors && data.grammarErrors.length > 0) {
-    for (const err of data.grammarErrors) {
-      await db.insert(grammarErrorLogs).values({
-        id: `err-${crypto.randomBytes(4).toString("hex")}`,
-        code: err.code,
-        submissionId: data.submissionId,
-        wrongSentence: err.wrong,
-        fixedSentence: err.right,
-        noteEn: err.noteEn,
-        noteVi: err.noteVi,
-        resolved: 0,
-        createdAt: now,
-      });
-
-      await db.insert(reviewItems).values({
-        id: `rev-${crypto.randomBytes(4).toString("hex")}`,
-        itemType: "grammar",
-        skill: "grammar",
-        grammarCode: err.code,
-        frontJson: JSON.stringify({ label: `Sửa lỗi ${err.code}`, prompt: err.wrong }),
-        backJson: JSON.stringify({ answer: err.right, en: err.noteEn, vi: err.noteVi }),
-        fsrsStateJson: JSON.stringify(emptyCard),
-        nextReviewAt: now,
-        createdAt: now,
-      });
-    }
-  }
-
-  if (data.upgrades && data.upgrades.length > 0) {
-    for (const up of data.upgrades) {
-      await db.insert(reviewItems).values({
-        id: `rev-${crypto.randomBytes(4).toString("hex")}`,
-        itemType: "upgrade",
-        skill: "writing",
-        grammarCode: null,
-        frontJson: JSON.stringify({ label: "Nâng cấp A2 → B2", prompt: up.a2 }),
-        backJson: JSON.stringify({ answer: up.b2, en: up.noteEn, vi: up.noteVi }),
-        fsrsStateJson: JSON.stringify(emptyCard),
-        nextReviewAt: now,
-        createdAt: now,
-      });
-    }
-  }
-
-  if (data.updateSkillEstimates) {
-    await db
-      .update(examTracks)
-      .set({
-        ...data.updateSkillEstimates,
-        updatedAt: now,
-      })
-      .where(eq(examTracks.id, track.id));
-  }
-
-  const formattedScore = formatExamScoreFull(numericScore, track);
-
-  await db.insert(coachNotes).values({
-    id: `note-${crypto.randomBytes(4).toString("hex")}`,
-    examId: track.id,
-    exerciseId: sub.exerciseId,
-    submissionId: data.submissionId,
-    titleVi: `Antigravity đã chấm (${track.name}) · ${formattedScore}`,
-    summaryEn: data.summaryEn,
-    summaryVi: data.summaryVi,
-    detailEn: data.detailEn ?? data.summaryEn,
-    detailVi: data.detailVi ?? data.summaryVi,
-    badge: formattedScore,
-    createdAt: now,
-  });
-
-  return c.json({
-    ok: true,
-    examId: track.id,
-    submissionId: data.submissionId,
-    score: numericScore,
-    cefrLevel: computedCefr ?? null,
-    scoreFormatted: formattedScore,
-    addedReviewCount: (data.grammarErrors?.length ?? 0) + (data.upgrades?.length ?? 0),
-  });
 });
 
 const reviewItemSchema = z.object({
@@ -390,6 +259,7 @@ const reviewItemSchema = z.object({
 });
 
 agent.post("/review-items", async (c) => {
+  const col = await getCollections();
   const body = await c.req.json();
   const parsed = reviewItemSchema.safeParse(body);
   if (!parsed.success) {
@@ -398,7 +268,7 @@ agent.post("/review-items", async (c) => {
   const d = parsed.data;
   const now = new Date().toISOString();
   const id = `rev-${crypto.randomBytes(4).toString("hex")}`;
-  await db.insert(reviewItems).values({
+  await col.reviewItems.insertOne({
     id,
     itemType: d.itemType,
     skill: d.skill,

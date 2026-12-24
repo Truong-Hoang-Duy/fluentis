@@ -5,6 +5,7 @@ import type {
   StudyIntensity,
 } from "../layout/GuidedSessionBar";
 import { SegmentedControl } from "../ui/Primitives";
+import { ContextualReviewStage } from "./ContextualReviewStage";
 import { VocabGrammarView } from "./VocabGrammarView";
 import { ListeningView } from "./ListeningView";
 import { ReadingView } from "./ReadingView";
@@ -14,8 +15,8 @@ import { VideoImmersionView } from "./VideoImmersionView";
 
 interface PracticeHubViewProps {
   activeSkill: PracticeSkillTab;
-  /** Chế độ cần mở (do bước học trong lịch quyết định); null = mặc định của từng màn */
   focus: PracticeFocus | null;
+  preferredReviewExId?: string | null;
   currentDay: number;
   intensity: StudyIntensity;
   explainDefaultLang: "en" | "vi";
@@ -26,18 +27,19 @@ interface PracticeHubViewProps {
 }
 
 const SKILL_PILLS: Array<{ id: PracticeSkillTab; label: string }> = [
-  { id: "vocab", label: "Từ vựng" },
+  { id: "contextual_review", label: "Ôn bài cũ & Từ" },
   { id: "grammar", label: "Ngữ pháp" },
-  { id: "listening", label: "Nghe" },
+  { id: "vocab", label: "Từ vựng" },
   { id: "reading", label: "Đọc" },
+  { id: "listening", label: "Nghe" },
   { id: "writing", label: "Viết" },
   { id: "speaking", label: "Nói" },
-  { id: "video", label: "🎬 Video (tuỳ chọn)" },
 ];
 
 export function PracticeHubView({
   activeSkill,
   focus,
+  preferredReviewExId,
   currentDay,
   intensity,
   explainDefaultLang,
@@ -51,16 +53,26 @@ export function PracticeHubView({
       <div className="mb-2.5 flex shrink-0 flex-wrap items-center justify-between gap-2">
         <SegmentedControl
           items={SKILL_PILLS}
-          value={activeSkill}
+          value={activeSkill === "video" ? "vocab" : activeSkill}
           onChange={onSelectSkill}
         />
 
         <span className="hidden text-[11.5px] font-medium text-[var(--ink-muted)] md:inline">
-          Mỗi màn tự mở bài chưa làm trước · Ngày {currentDay}
+          Tự động mở bài mới chưa làm · Ngày {currentDay}
         </span>
       </div>
 
       <div className="min-h-0 flex-1 lg:overflow-hidden">
+        {activeSkill === "contextual_review" && (
+          <ContextualReviewStage
+            preferredExerciseId={preferredReviewExId}
+            explainDefaultLang={explainDefaultLang}
+            onProgressUpdated={onProgressUpdated}
+            onContextChange={onContextChange}
+            onStartDailyPractice={(sk) => onSelectSkill(sk ?? "grammar")}
+          />
+        )}
+
         {activeSkill === "video" && (
           <VideoImmersionView
             onProgressUpdated={onProgressUpdated}

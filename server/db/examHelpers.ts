@@ -1,34 +1,25 @@
-import { and, eq } from "drizzle-orm";
-import { db } from "./client";
-import { examDailyPlans, examTracks, learnerProfile } from "./schema";
+import { getCollections } from "./client";
+import type { ExamTrackDoc } from "./schema";
 import type { ExamFamily, ExamStatus, ExamTrack } from "../../src/types/vstep";
 import { calendarPlanDay, isValidDateStr, todayLocalStr } from "../../src/lib/examUtils";
 
-/** Ngày lịch của người học: ưu tiên ngày trình duyệt gửi lên (đúng múi giờ), không có thì lấy giờ máy chủ. */
 export function resolveTodayStr(clientToday?: unknown): string {
   return isValidDateStr(clientToday) ? clientToday : todayLocalStr();
 }
 
-/**
- * Tự chuyển ngày học theo lịch (Ngày 1 = ngày bắt đầu lộ trình).
- * Chỉ đồng bộ 1 lần mỗi ngày lịch: nếu hôm nay bạn tự bấm ‹ › để xem ngày khác,
- * lựa chọn đó được giữ tới hết hôm nay; sang ngày mới sẽ tự về đúng ngày theo lịch.
- */
 export async function syncTrackDayWithCalendar(
   track: ExamTrack,
   todayStr: string
 ): Promise<ExamTrack> {
-  const [row] = await db
-    .select({ daySyncedOn: examTracks.daySyncedOn })
-    .from(examTracks)
-    .where(eq(examTracks.id, track.id));
+  const col = await getCollections();
+  const row = await col.examTracks.findOne({ id: track.id });
   if (row?.daySyncedOn === todayStr) return track;
 
   const day = calendarPlanDay(track.sprintStartDate, todayStr, track.totalDays);
-  await db
-    .update(examTracks)
-    .set({ currentDay: day, daySyncedOn: todayStr })
-    .where(eq(examTracks.id, track.id));
+  await col.examTracks.updateOne(
+    { id: track.id },
+    { $set: { currentDay: day, daySyncedOn: todayStr } }
+  );
   return { ...track, currentDay: day };
 }
 
@@ -66,7 +57,7 @@ export const DEFAULT_TOPICS_BY_FAMILY: Record<
   ],
 };
 
-export function mapExamTrackRow(row: typeof examTracks.$inferSelect): ExamTrack {
+export function mapExamTrackRow(row: ExamTrackDoc): ExamTrack {
   return {
     id: row.id,
     name: row.name,
@@ -94,17 +85,17 @@ export function mapExamTrackRow(row: typeof examTracks.$inferSelect): ExamTrack 
   };
 }
 
-export async function getActiveExamTrack(requestedExamId?: string | null): Promise<{
-  profile: typeof learnerProfile.$inferSelect;
-  track: ExamTrack;
-}> {
-  const [profile] = await db.select().from(learnerProfile).where(eq(learnerProfile.id, 1));
+export async function getActiveExamTrack(requestedExamId?: string | null) {
+  const col = await getCollections();
+  const profile = await col.learnerProfile.findOne({ id: 1 });
   const targetId = requestedExamId || profile?.activeExamId || "aptis";
 
-  let [trackRow] = await db.select().from(examTracks).where(eq(examTracks.id, targetId));
+  let trackRow = await col.examTracks.findOne({ id: targetId });
   if (!trackRow) {
-    const allTracks = await db.select().from(examTracks);
-    trackRow = allTracks[0];
+    trackRow = await col.examTracks.findOne({}, { sort: { sortOrder: 1 } });
+  }
+  if (!trackRow || !profile) {
+    throw new Error("Dữ liệu khởi tạo chưa sẵn sàng");
   }
 
   return {
@@ -118,65 +109,56 @@ export async function ensureDailyPlansForTrack(
   totalDays: number,
   examFamily: string
 ) {
-  const existing = await db
-    .select({ dayNumber: examDailyPlans.dayNumber })
-    .from(examDailyPlans)
-    .where(eq(examDailyPlans.examId, examId));
+  const col = await getCollections();
+  const existing = await col.examDailyPlans
+    .find({ examId }, { projection: { dayNumber: 1 } })
+    .toArray();
 
   const existingSet = new Set(existing.map((r) => r.dayNumber));
   const topics =
     DEFAULT_TOPICS_BY_FAMILY[examFamily] ?? DEFAULT_TOPICS_BY_FAMILY.default;
   const third = Math.max(1, Math.floor(totalDays / 3));
 
+  const toInsert = [];
   for (let day = 1; day <= totalDays; day++) {
     if (existingSet.has(day)) continue;
     const phase = day <= third ? 1 : day <= third * 2 ? 2 : 3;
     const topic = topics[(day - 1) % topics.length];
-    await db
-      .insert(examDailyPlans)
-      .values({
-        id: `${examId}:${day}`,
-        examId,
-        dayNumber: day,
-        phase,
-        topicEn: topic.en,
-        topicVi: topic.vi,
-        morningStatus: "pending",
-        afternoonStatus: "pending",
-        eveningStatus: "pending",
-        liteMode: 0,
-        minutesSpent: 0,
-        bonusDrills: 0,
-        completedAt: null,
-      })
-      .onConflictDoNothing();
+    toInsert.push({
+      id: `${examId}:${day}`,
+      examId,
+      dayNumber: day,
+      phase,
+      topicEn: topic.en,
+      topicVi: topic.vi,
+      morningStatus: "pending",
+      afternoonStatus: "pending",
+      eveningStatus: "pending",
+      liteMode: 0,
+      minutesSpent: 0,
+      bonusDrills: 0,
+      completedAt: null,
+    });
+  }
+
+  if (toInsert.length > 0) {
+    await col.examDailyPlans.insertMany(toInsert, { ordered: false }).catch(() => {});
   }
 }
 
-/**
- * Ghi nhận tiến độ của một buổi học.
- * Phút học KHÔNG còn được cộng ở đây theo kiểu ước lượng: phút học thật do đồng hồ học
- * phía trình duyệt đo (thời gian có thao tác) và gửi qua PATCH /api/daily/:day.
- * `addedMinutes` chỉ dùng cho trường hợp đặc biệt (mặc định 0).
- */
 export async function recordStudyProgress(opts: {
   examId: string;
   dayNumber: number;
   addedMinutes?: number;
   markSlot?: "morning" | "afternoon" | "evening";
   forceBonusOnAlreadyDone?: boolean;
-  /** Ghi nhận 1 "bài thêm" (VD: làm Phòng thi thử) mà không cộng phút. */
   addBonus?: boolean;
 }) {
-  const [plan] = await db
-    .select()
-    .from(examDailyPlans)
-    .where(
-      and(
-        eq(examDailyPlans.examId, opts.examId),
-        eq(examDailyPlans.dayNumber, opts.dayNumber)
-      )
-    );
+  const col = await getCollections();
+  const plan = await col.examDailyPlans.findOne({
+    examId: opts.examId,
+    dayNumber: opts.dayNumber,
+  });
 
   if (!plan) return;
 
@@ -185,7 +167,6 @@ export async function recordStudyProgress(opts: {
   let nextMorning = plan.morningStatus;
   let nextAfternoon = plan.afternoonStatus;
   let nextEvening = plan.eveningStatus;
-  // "Bài thêm" chỉ được tính khi làm thêm bài ở buổi đã hoàn thành (không tự cộng khi vượt mốc phút)
   let addBonus = opts.addBonus ? 1 : 0;
 
   if (opts.markSlot === "morning") {
@@ -204,15 +185,17 @@ export async function recordStudyProgress(opts: {
     nextAfternoon !== "pending" &&
     nextEvening !== "pending";
 
-  await db
-    .update(examDailyPlans)
-    .set({
-      minutesSpent: nextMin,
-      morningStatus: nextMorning,
-      afternoonStatus: nextAfternoon,
-      eveningStatus: nextEvening,
-      bonusDrills: plan.bonusDrills + addBonus,
-      completedAt: allDone ? plan.completedAt ?? new Date().toISOString() : plan.completedAt,
-    })
-    .where(eq(examDailyPlans.id, plan.id));
+  await col.examDailyPlans.updateOne(
+    { id: plan.id },
+    {
+      $set: {
+        minutesSpent: nextMin,
+        morningStatus: nextMorning,
+        afternoonStatus: nextAfternoon,
+        eveningStatus: nextEvening,
+        bonusDrills: plan.bonusDrills + addBonus,
+        completedAt: allDone ? plan.completedAt ?? new Date().toISOString() : plan.completedAt,
+      },
+    }
+  );
 }

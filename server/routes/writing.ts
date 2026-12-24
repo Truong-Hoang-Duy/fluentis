@@ -1,9 +1,7 @@
 import { Hono } from "hono";
-import { desc, eq } from "drizzle-orm";
 import crypto from "node:crypto";
 import { z } from "zod";
-import { db } from "../db/client";
-import { coachNotes, exercises, submissions } from "../db/schema";
+import { getCollections } from "../db/client";
 import { getActiveExamTrack, recordStudyProgress } from "../db/examHelpers";
 import { seedDatabaseIfEmpty } from "../db/seedData";
 
@@ -20,21 +18,16 @@ function safeJson<T>(raw: string | null | undefined, fallback: T): T {
 
 router.get("/practice/writing", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const { track } = await getActiveExamTrack(c.req.query("examId"));
 
-  const allRows = await db
-    .select()
-    .from(exercises)
-    .where(eq(exercises.skill, "writing"))
-    .orderBy(desc(exercises.createdAt));
+  const [allRows, allSubs] = await Promise.all([
+    col.exercises.find({ skill: "writing" }).sort({ createdAt: -1 }).toArray(),
+    col.submissions.find({}).sort({ createdAt: -1 }).toArray(),
+  ]);
 
   const trackRows = allRows.filter((r) => r.examId === track.id);
   const rows = trackRows.length > 0 ? trackRows : allRows;
-
-  const allSubs = await db
-    .select()
-    .from(submissions)
-    .orderBy(desc(submissions.createdAt));
 
   const mapSubmission = (sub: (typeof allSubs)[number]) => ({
     id: sub.id,
@@ -57,7 +50,6 @@ router.get("/practice/writing", async (c) => {
   const items = rows.map((ex) => {
     const exSubs = allSubs.filter((s) => s.exerciseId === ex.id);
     const latestSub = exSubs[0] ?? null;
-    // Bài đã chấm gần nhất → dùng cho bước "Viết lại theo nhận xét"
     const latestGraded = exSubs.find((s) => s.status === "graded") ?? null;
     return {
       id: ex.id,
@@ -89,12 +81,12 @@ const writingSubmitSchema = z.object({
   wordCount: z.number().int().min(1),
   scaffoldLevel: z.union([z.literal(1), z.literal(2), z.literal(3)]).default(1),
   durationSec: z.number().int().min(0).default(0),
-  // Bài viết lại theo nhận xét của bài đã chấm trước đó (mã submission gốc)
   rewriteOf: z.string().min(1).optional(),
 });
 
 router.post("/practice/writing-submit", async (c) => {
   await seedDatabaseIfEmpty();
+  const col = await getCollections();
   const body = await c.req.json();
   const parsed = writingSubmitSchema.safeParse(body);
   if (!parsed.success) {
@@ -102,7 +94,7 @@ router.post("/practice/writing-submit", async (c) => {
   }
 
   const d = parsed.data;
-  const [ex] = await db.select().from(exercises).where(eq(exercises.id, d.exerciseId));
+  const ex = await col.exercises.findOne({ id: d.exerciseId });
   if (!ex) return c.json({ error: "Không tìm thấy đề Writing" }, 404);
 
   const { track } = await getActiveExamTrack(ex.examId);
@@ -110,7 +102,7 @@ router.post("/practice/writing-submit", async (c) => {
   const subId = `sub-write-${crypto.randomBytes(4).toString("hex")}`;
   const isRewrite = Boolean(d.rewriteOf);
 
-  await db.insert(submissions).values({
+  await col.submissions.insertOne({
     id: subId,
     examId: track.id,
     exerciseId: ex.id,
@@ -133,24 +125,16 @@ router.post("/practice/writing-submit", async (c) => {
     gradedAt: null,
   });
 
-  await db.insert(coachNotes).values({
+  await col.coachNotes.insertOne({
     id: `note-${crypto.randomBytes(4).toString("hex")}`,
     examId: track.id,
     exerciseId: ex.id,
     submissionId: subId,
     titleVi: `${isRewrite ? "Đã nộp bài VIẾT LẠI" : "Đã nộp Writing"} (${track.name}) · ${ex.part}`,
-    summaryEn: `Submitted ${d.wordCount} words for ${track.name}${
-      isRewrite ? ` (rewrite of ${d.rewriteOf})` : ""
-    }. Ask Antigravity in chat to grade on the ${track.targetLabel} rubric.`,
-    summaryVi: `Đã nộp bài viết ${track.name} (${d.wordCount} từ)${
-      isRewrite ? ` — bản viết lại của ${d.rewriteOf}` : ""
-    }. Nhắn chat Antigravity: "Chấm bài vừa nộp" để nhận điểm (${track.targetLabel}), sửa lỗi Diff G01–G11 và nâng cấp câu B2.`,
-    detailEn: `Submission ${subId} (${ex.title}) is waiting in queue for Antigravity grading.${
-      isRewrite ? ` Compare it with ${d.rewriteOf} and say which feedback was applied.` : ""
-    }`,
-    detailVi: `Mã bài nộp ${subId} (${ex.title}) đang chờ Antigravity chấm trực tiếp theo tiêu chí ${track.name}.${
-      isRewrite ? ` Đây là bản viết lại — hãy so với ${d.rewriteOf} và chỉ ra lỗi nào đã sửa được.` : ""
-    }`,
+    summaryEn: `Submitted ${d.wordCount} words. Ask in Gemini chat to grade and save to MongoDB.`,
+    summaryVi: `Đã lưu bài viết (${d.wordCount} từ) vào MongoDB. Vào chat Gemini nhắn "Chấm bài vừa nộp" để chấm và lưu kết quả.`,
+    detailEn: `Submission ${subId} (${ex.title}) saved.`,
+    detailVi: `Mã bài nộp ${subId} (${ex.title}) đang chờ chấm trong chat Gemini.`,
     badge: isRewrite ? "Chờ chấm (viết lại)" : "Chờ chấm",
     createdAt: nowIso,
   });

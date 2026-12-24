@@ -189,6 +189,21 @@ export interface CoachNote {
   createdAt: string;
 }
 
+export interface ContextualReviewSummary {
+  /** Tổng số bài/đề đã từng làm có thể mở ôn lại theo ngữ cảnh */
+  completedCount: number;
+  /** Số đề đã làm nhưng CHƯA ôn lại lần nào sau lần làm gần nhất */
+  unreviewedCount: number;
+  /** Mã bài ưu tiên ôn nhất (bài mới làm hôm qua/sáng nay chưa ôn, hoặc bài gần nhất) */
+  recommendedExerciseId: string | null;
+  recommendedTitle: string | null;
+  recommendedSkill: SkillType | null;
+  /** Hôm nay đã làm ít nhất 1 đề thực chiến mới chưa */
+  practicedTodayCount: number;
+  /** Hôm nay đã hoàn thành phiên ôn bài cũ nào chưa */
+  reviewedTodayCount: number;
+}
+
 export interface DashboardResponse {
   activeExam: ExamTrack;
   examTracks: ExamTrack[];
@@ -210,6 +225,7 @@ export interface DashboardResponse {
   topGrammarWeaknesses: GrammarWeaknessStat[];
   grammarErrorTotals?: { unresolved: number; resolved: number };
   contentStock?: ContentStock;
+  contextualReview?: ContextualReviewSummary;
   /** Ngày lịch (YYYY-MM-DD) server đã dùng để đồng bộ ngày học */
   calendarToday?: string;
   coachNotes: CoachNote[];

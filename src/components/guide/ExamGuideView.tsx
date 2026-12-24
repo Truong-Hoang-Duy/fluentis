@@ -25,15 +25,17 @@ import {
 import type { PracticeSkillTab } from "../layout/GuidedSessionBar";
 import { AptisPhotoScene } from "../practice/AptisPhotoScene";
 import { Badge, Button, SegmentedControl } from "../ui/Primitives";
+import { GrammarHandbookSection, type DocTarget } from "./GrammarReferenceDrawer";
 
 interface ExamGuideViewProps {
   activeExam: ExamTrack;
+  initialDocTarget?: DocTarget | null;
   onOpenSkill: (skill: PracticeSkillTab) => void;
   onOpenExamRoom: () => void;
   onOpenReview: () => void;
 }
 
-type GuideSection = "formats" | "schedule" | "templates";
+type GuideSection = "grammar_docs" | "formats" | "schedule" | "templates";
 type ExamPaperFilter = "all" | "core" | "reading" | "listening" | "writing" | "speaking";
 
 interface PaperBlueprint {
@@ -89,7 +91,7 @@ const APTIS_BLUEPRINTS: PaperBlueprint[] = [
         partName: "Part 2 · Vocabulary (25 câu · Chia làm 5 Task, mỗi Task nối 5 câu với 10 từ)",
         uiFormatVi: "Mỗi dòng có 1 nút Dropdown xổ xuống gồm 10 từ cho sẵn (dư 5 từ gây nhiễu).",
         whatAppearsVi:
-          "4 dạng cố định luôn ra: (1) Nối từ đồng nghĩa (Word matching: buy = purchase), (2) Nối định nghĩa với từ, (3) Điền từ vào câu hoàn chỉnh, (4) Kết hợp từ tự nhiên (Collocations: heavy rain, make an effort).",
+          "4 dạng cố định luôn ra: (1) Nối từ cùng nghĩa (buy = purchase), (2) Nối từ với lời giải thích nghĩa, (3) Điền từ vào câu hoàn chỉnh, (4) Ghép cụm từ hay đi cùng nhau (Collocations: heavy rain, make an effort).",
         howToAceVi:
           "Xác định Từ loại (Động từ / Tính từ / Danh từ) trước rồi nối các cặp biết chắc 100% trước để loại dần phương án nhiễu.",
         samplePreview: {
@@ -378,11 +380,14 @@ const QUICK_TEMPLATES = [
 
 export function ExamGuideView({
   activeExam,
+  initialDocTarget,
   onOpenSkill,
   onOpenExamRoom,
   onOpenReview,
 }: ExamGuideViewProps) {
-  const [section, setSection] = useState<GuideSection>("formats");
+  const [section, setSection] = useState<GuideSection>(
+    initialDocTarget ? "grammar_docs" : "formats"
+  );
   const [paperFilter, setPaperFilter] = useState<ExamPaperFilter>("all");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [speechState, setSpeechState] = useState<SpeechRuntimeState>({
@@ -390,6 +395,10 @@ export function ExamGuideView({
     activeText: null,
     accent: null,
   });
+
+  useEffect(() => {
+    if (initialDocTarget) setSection("grammar_docs");
+  }, [initialDocTarget]);
 
   useEffect(() => subscribeSpeechState(setSpeechState), []);
 
@@ -474,19 +483,30 @@ export function ExamGuideView({
             </div>
           </div>
 
-          {/* Thanh chuyển 3 chuyên mục chính của trang /huong-dan */}
+          {/* Thanh chuyển 4 chuyên mục chính của trang /huong-dan */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/55 px-5 py-3">
             <SegmentedControl
               value={section}
               onChange={setSection}
               items={[
+                { id: "grammar_docs", label: "📚 Tài liệu Ngữ pháp & Cấu trúc" },
                 { id: "formats", label: "📋 Các dạng bài sẽ ra (5 Bài thi)" },
-                { id: "schedule", label: "⏰ Cách học 120p/ngày (Sáng · Chiều · Tối)" },
+                { id: "schedule", label: "⏰ Nhịp học Luyện đề & Ôn bài" },
                 { id: "templates", label: "⚡ Khung mẫu & Tranh B2 tương tác" },
               ]}
             />
           </div>
         </section>
+
+        {/* =====================================================================
+            MỤC 0: KHO TÀI LIỆU NGỮ PHÁP & CẤU TRÚC BIÊN SOẠN SẴN (G01–G11)
+           ===================================================================== */}
+        {section === "grammar_docs" && (
+          <GrammarHandbookSection
+            initialTarget={initialDocTarget}
+            onPracticeGrammar={() => onOpenSkill("grammar")}
+          />
+        )}
 
         {/* =====================================================================
             MỤC 1: CHI TIẾT TẤT CẢ CÁC DẠNG BÀI SẼ RA TRONG PHÒNG THI

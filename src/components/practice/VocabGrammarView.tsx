@@ -36,11 +36,11 @@ type SubFormat =
   | "grammar_abc"
   | "grammar_clinic";
 
-/** Số từ mới mỗi ngày theo cường độ học (khuyến nghị 10–15 từ/ngày) */
+/** Số từ mới mỗi ngày theo quỹ thời gian (30p → 8 từ · 60p → 10 từ · 90p → 12 từ) */
 const DAILY_NEW_WORDS: Record<StudyIntensity, number> = {
-  intensive: 12,
+  lite: 8,
   standard: 10,
-  lite: 6,
+  intensive: 12,
 };
 
 function formatFromFocus(
@@ -66,6 +66,22 @@ function formatFromFocus(
 type VocabExercise = Awaited<ReturnType<typeof api.getVocabGrammar>>["vocabExercises"][number];
 type GrammarExercise = Awaited<ReturnType<typeof api.getVocabGrammar>>["grammarExercises"][number];
 
+function pickFreshMatching(
+  withSets: VocabExercise[],
+  excludeExId?: string
+): { ex: VocabExercise; setIdx: number; isFresh: boolean } | null {
+  for (const ex of withSets) {
+    if (excludeExId && ex.id === excludeExId) continue;
+    const sets = ex.content.matchingSets ?? [];
+    const attempted = ex.attemptedSetTitles ?? [];
+    const freshIdx = sets.findIndex((s) => !attempted.includes(s.taskTitle));
+    if (freshIdx >= 0) return { ex, setIdx: freshIdx, isFresh: true };
+  }
+  if (excludeExId) return null;
+  const fallback = withSets[0];
+  return fallback ? { ex: fallback, setIdx: 0, isFresh: false } : null;
+}
+
 export function VocabGrammarView({
   initialCategory = "vocab",
   focus,
@@ -82,6 +98,10 @@ export function VocabGrammarView({
   const [loading, setLoading] = useState(true);
   const [vocabExercises, setVocabExercises] = useState<VocabExercise[]>([]);
   const [grammarExercises, setGrammarExercises] = useState<GrammarExercise[]>([]);
+  const [matchingSelection, setMatchingSelection] = useState<{
+    exId: string;
+    initSetIdx: number;
+  } | null>(null);
   const [newBatch, setNewBatch] = useState<PoolWordRecord[]>([]);
   const [recentWords, setRecentWords] = useState<PoolWordRecord[]>([]);
   const [freshWordsTotal, setFreshWordsTotal] = useState(0);
@@ -100,6 +120,15 @@ export function VocabGrammarView({
     setVocabExercises(vg.vocabExercises);
     setGrammarExercises(vg.grammarExercises);
 
+    const withSets = vg.vocabExercises.filter(
+      (e) => (e.content.matchingSets ?? []).length > 0
+    );
+    setMatchingSelection((prev) => {
+      if (prev && withSets.some((e) => e.id === prev.exId)) return prev;
+      const pick = pickFreshMatching(withSets);
+      return pick ? { exId: pick.ex.id, initSetIdx: pick.setIdx } : null;
+    });
+
     const today = todayLocalStr();
     const learnedTodayCount = nw.recent.filter(
       (w) => w.learnedAt && todayLocalStr(new Date(w.learnedAt)) === today
@@ -112,36 +141,67 @@ export function VocabGrammarView({
     setBatchDone(false);
   }, [dailyQuota]);
 
+  const refreshVocabExercises = useCallback(async () => {
+    const vg = await api.getVocabGrammar();
+    setVocabExercises(vg.vocabExercises);
+  }, []);
+
   useEffect(() => {
     setLoading(true);
     loadAll().finally(() => setLoading(false));
   }, [loadAll]);
 
-  // ---------- Chọn bộ nối từ CHƯA làm (theo thứ tự gói cũ trước) ----------
-  const matchingPick = useMemo(() => {
-    const withSets = vocabExercises.filter(
-      (e) => (e.content.matchingSets ?? []).length > 0
-    );
-    for (const ex of withSets) {
-      const sets = ex.content.matchingSets ?? [];
-      const attempted = ex.attemptedSetTitles ?? [];
-      const freshIdx = sets.findIndex((s) => !attempted.includes(s.taskTitle));
-      if (freshIdx >= 0) return { ex, setIdx: freshIdx, isFresh: true };
+  // ---------- Danh sách gói nối từ & gói đang mở (khóa theo lựa chọn để chấm điểm không bị nhảy/mất báo cáo) ----------
+  const matchingExercises = useMemo(
+    () => vocabExercises.filter((e) => (e.content.matchingSets ?? []).length > 0),
+    [vocabExercises]
+  );
+
+  const activeMatchingEx = useMemo(() => {
+    if (matchingExercises.length === 0) return null;
+    if (matchingSelection) {
+      const found = matchingExercises.find((e) => e.id === matchingSelection.exId);
+      if (found) return found;
     }
-    const fallback = withSets[0];
-    return fallback ? { ex: fallback, setIdx: 0, isFresh: false } : null;
-  }, [vocabExercises]);
+    return pickFreshMatching(matchingExercises)?.ex ?? matchingExercises[0];
+  }, [matchingExercises, matchingSelection]);
+
+  const nextFreshOtherMatching = useMemo(() => {
+    if (!activeMatchingEx) return null;
+    return pickFreshMatching(matchingExercises, activeMatchingEx.id);
+  }, [activeMatchingEx, matchingExercises]);
 
   const freshMatchingSets = useMemo(
     () =>
-      vocabExercises.reduce((sum, ex) => {
+      matchingExercises.reduce((sum, ex) => {
         const attempted = ex.attemptedSetTitles ?? [];
         return (
           sum + (ex.content.matchingSets ?? []).filter((s) => !attempted.includes(s.taskTitle)).length
         );
       }, 0),
-    [vocabExercises]
+    [matchingExercises]
   );
+
+  const selectMatchingExercise = (ex: VocabExercise) => {
+    const sets = ex.content.matchingSets ?? [];
+    const attempted = ex.attemptedSetTitles ?? [];
+    const freshIdx = sets.findIndex((s) => !attempted.includes(s.taskTitle));
+    setMatchingSelection({ exId: ex.id, initSetIdx: freshIdx >= 0 ? freshIdx : 0 });
+  };
+
+  const handleAdvanceMatchingExercise = () => {
+    if (nextFreshOtherMatching) {
+      setMatchingSelection({
+        exId: nextFreshOtherMatching.ex.id,
+        initSetIdx: nextFreshOtherMatching.setIdx,
+      });
+      return;
+    }
+    if (!activeMatchingEx || matchingExercises.length <= 1) return;
+    const curIdx = matchingExercises.findIndex((e) => e.id === activeMatchingEx.id);
+    const nextEx = matchingExercises[(curIdx + 1) % matchingExercises.length];
+    if (nextEx) selectMatchingExercise(nextEx);
+  };
 
   // ---------- Trắc nghiệm tốc độ: ôn các từ vừa học 7 ngày qua ----------
   const quizCards: VocabCardItem[] = useMemo(() => {
@@ -188,7 +248,7 @@ export function VocabGrammarView({
           {
             id: "vocab_matching",
             label: `Nối từ Core (còn ${freshMatchingSets} bộ mới)`,
-            show: Boolean(matchingPick),
+            show: Boolean(activeMatchingEx),
           },
           {
             id: "vocab_quiz",
@@ -199,7 +259,11 @@ export function VocabGrammarView({
 
   const mcqItems = (mcqPick.item?.content.mcqItems ?? []) as CoreGrammarMcqItem[];
   const clinicDrills = (clinicPick.item?.content.drills ?? []) as GrammarDrillItem[];
-  const matchingSets = (matchingPick?.ex.content.matchingSets ?? []) as VocabMatchingSet[];
+  const matchingSets = (activeMatchingEx?.content.matchingSets ?? []) as VocabMatchingSet[];
+  const activeMatchingInitSetIdx =
+    activeMatchingEx && matchingSelection?.exId === activeMatchingEx.id
+      ? matchingSelection.initSetIdx
+      : 0;
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3 lg:overflow-hidden">
@@ -212,6 +276,39 @@ export function VocabGrammarView({
             .filter((b) => b.show)
             .map((b) => ({ id: b.id, label: b.label }))}
         />
+
+        {format === "vocab_matching" && matchingExercises.length > 1 && activeMatchingEx && (
+          <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
+            {matchingExercises.map((ex, idx) => {
+              const active = ex.id === activeMatchingEx.id;
+              const sets = ex.content.matchingSets ?? [];
+              const attempted = ex.attemptedSetTitles ?? [];
+              const freshInPack = sets.filter((s) => !attempted.includes(s.taskTitle)).length;
+              return (
+                <button
+                  key={ex.id}
+                  type="button"
+                  title={ex.title}
+                  onClick={() => selectMatchingExercise(ex)}
+                  className={`cursor-pointer whitespace-nowrap rounded-lg border px-2.5 py-1 text-[11.5px] font-medium transition ${
+                    active
+                      ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                      : "border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                  }`}
+                >
+                  Gói {idx + 1}
+                  {freshInPack > 0 ? (
+                    <span className="ml-1.5 rounded bg-[var(--success-soft)] px-1 text-[10px] font-bold text-[var(--success)]">
+                      {freshInPack} mới
+                    </span>
+                  ) : (
+                    <span className="ml-1 text-[10.5px] text-[var(--success)]">✓</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <div className="min-h-0 flex-1 lg:overflow-hidden">
@@ -260,25 +357,24 @@ export function VocabGrammarView({
             </div>
           ))}
 
-        {format === "vocab_matching" && matchingPick && (
+        {format === "vocab_matching" && activeMatchingEx && (
           <div className="flex h-full min-h-0 flex-col gap-2">
-            {!matchingPick.isFresh && (
-              <div className="shrink-0 rounded-lg bg-[var(--gold-soft)] px-3 py-1.5 text-[11.5px] text-[var(--gold)]">
-                Đã hết bộ nối từ mới — đang mở lại bộ cũ (chỉ để ôn, không tính vào điểm ước tính).
-                Nhờ Antigravity tạo thêm bộ matchingSets mới.
-              </div>
-            )}
             <div className="min-h-0 flex-1">
               <AptisVocabMatchingStage
-                key={`${matchingPick.ex.id}-${matchingPick.setIdx}`}
-                exerciseId={matchingPick.ex.id}
+                key={activeMatchingEx.id}
+                exerciseId={activeMatchingEx.id}
                 sets={matchingSets}
-                initialSetIdx={matchingPick.setIdx}
-                attemptedSetTitles={matchingPick.ex.attemptedSetTitles ?? []}
+                initialSetIdx={activeMatchingInitSetIdx}
+                attemptedSetTitles={activeMatchingEx.attemptedSetTitles ?? []}
+                freshSetsTotal={freshMatchingSets}
+                hasNextFreshExercise={Boolean(nextFreshOtherMatching)}
+                onNextExercise={
+                  matchingExercises.length > 1 ? handleAdvanceMatchingExercise : undefined
+                }
                 explainDefaultLang={explainDefaultLang}
                 onProgressUpdated={() => {
                   onProgressUpdated();
-                  void loadAll();
+                  void refreshVocabExercises();
                 }}
                 onContextChange={onContextChange}
               />
